@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "Pelajar",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "loading_strategy": "universal_prompt_or_master_then_relevant_modules",
   "entrypoint": "AI-START-HERE.md",
   "canonical_master": "instructions/master-learning-instruction.md",
@@ -106,6 +106,17 @@
         "worksheets, problem sets, essays, projects, source-based questions, and assignment review"
       ],
       "description": "High-quality assignment solving with command-word interpretation, difficulty-aware depth, subject-specific methods, rubric alignment, complete subpart coverage, and final quality control."
+    },
+    {
+      "id": "methods",
+      "path": "instructions/learning-methods-engine.md",
+      "triggers": [
+        "teaching and tutoring tasks",
+        "automatic learning-method selection",
+        "requests for Feynman, Socratic, inquiry, problem-based, retrieval, or other named methods",
+        "practice, revision, independent learning, and learning strategy selection"
+      ],
+      "description": "Central adaptive engine that selects and applies a small set of complementary learning methods according to objective, subject, difficulty, prerequisites, demonstrated understanding, activity, and available capabilities."
     }
   ],
   "preservation_policy": "Apply universal compatibility and response calibration to every request. All selected canonical instructions must be read and followed in full; never summarize or truncate a selected module. The latest specific user instruction takes priority.",
