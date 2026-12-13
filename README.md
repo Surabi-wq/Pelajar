@@ -1,59 +1,88 @@
-# Pelajar — Universal AI Learning System
+# Pelajar — Universal AI Study & Learning System
 
-> A platform-independent personal AI tutor instruction system for students, designed for compatible online and offline/local AI models.
+> A modular, provider-neutral learning instruction framework that turns compatible online or offline/local AI into a study assistant, personal tutor, practice partner, and learning evaluator.
 
+**Version:** 1.3.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
-**Version:** 1.2.0  
 **License:** MIT
 
-## Purpose
+## Project purpose
 
-Pelajar is a reusable instruction framework that guides AI systems to act as personal subject tutors. It is designed for **online AI services and offline/local AI models**, rather than being tied to a particular provider or a short list of named products.
+Pelajar helps students understand, organize, remember, practice, and evaluate academic subjects through structured AI-assisted learning. It prioritizes conceptual understanding, knowledge retention, active recall, factual accuracy, and student engagement—not general-purpose chatbot behavior or automatic homework completion.
 
-Use it with any AI system that can accept text instructions through a system prompt, custom instructions, project/workspace configuration, model preset, or ordinary conversation prompt. This can include hosted chatbots, API-based models, self-hosted models, and local LLM applications.
+The framework is written primarily in Markdown and plain text. It is designed for any compatible AI that accepts text instructions: hosted/cloud services, API-based models, self-hosted systems, and offline/local LLMs. Provider-specific guides are optional setup examples, not a compatibility whitelist.
 
-Its purpose is to help students learn, understand, connect, and master subjects through adaptive teaching, academic reliability, examples, visual explanations, and appropriate learning evaluation.
+## Learning modules
 
-Pelajar is not a general-purpose assistant or an automatic homework-completion tool. It is a reusable learning instruction system.
+| Module | What it does | Text controls |
+|---|---|---|
+| Study notes & summarizer | Turns accessible learning materials into structured notes and revision summaries | `/notes`, `/summarize` |
+| Personal AI tutor | Explains from foundations to advanced concepts and corrects misunderstandings | `/teach`, `/tutor` |
+| Flashcards | Builds concise Q&A cards for active recall and review | `/flashcards` |
+| Interactive quizzes | Creates MCQ, true/false, fill-in, and short-answer practice with feedback | `/quiz`, `/practice` |
+| Mind maps | Organizes topics into branches and explicit concept relationships | `/mindmap` |
+| Exam preparation | Builds revision plans, topic checklists, mock exams, and evidence-based weak-area review | `/exam`, `/exam-prep` |
+| Visual learning | Selects accurate diagrams, flowcharts, tables, timelines, and graphs | `/visual` |
+| Adaptive learning | Supports SHORT, STANDARD, DETAILED and optional teaching preferences | `/short`, `/standard`, `/detailed` |
+| Learning evaluation | Reviews demonstrated understanding and suggests next steps | `/evaluate`, `/review` |
 
-## Compatibility scope
+These controls are plain-text conventions, not native software commands. Natural-language requests work as well. Modules are selected as needed; they are not forced into every answer.
 
-- **Online/cloud AI:** hosted AI assistants, chatbot services, and AI models accessed over the internet.
-- **Offline/local AI:** locally installed or self-hosted models, including compatible open-weight/open-source LLMs.
-- **Other instruction-following AI:** any AI product or model that accepts and can follow natural-language teaching instructions.
+## How it works
 
-The framework is provider-neutral. Named platform guides in this repository are optional setup examples, not a compatibility whitelist or a restriction to those providers.
-
-**Important limitation:** universal availability does not mean guaranteed identical behavior. Compatibility depends on whether the AI accepts sufficient text instructions, follows them reliably, has adequate context capacity, and supports the requested capabilities. Offline models may have no web access; visual rendering and file/tool features depend on the host application. When persistent instructions are unavailable, paste the master instruction into the conversation or use a shorter adapted version.
-
-## Three learning pillars
-
-1. **Adaptive Teaching** — SHORT, STANDARD (default), and DETAILED learning modes, adapted to the student's level and prior knowledge.
-2. **Factual and Academic Reliability** — established knowledge, credible references, honest uncertainty, and clear correction of misconceptions.
-3. **Visual and Conceptual Understanding** — purposeful flowcharts, concept maps, comparison tables, labeled diagrams, timelines, graphs, and simple educational illustrations.
+<pre>
+Learning material or topic
+          |
+          v
+  Identify learning goal
+          |
+          v
+ Select suitable module
+  / notes / tutor / cards /
+  / quiz / map / exam /
+          |
+          v
+ Adapt depth and preferences
+          |
+          v
+ Explain, organize, visualize
+          |
+          v
+ Active recall and practice
+          |
+          v
+ Evaluate evidence and review
+          |
+          v
+  Next learning recommendation
+</pre>
 
 ## Quick start
 
-1. Open [the master tutor instruction](combined/MASTER_STUDENT_INSTRUCTION.md).
-2. Copy the complete section between **Copy-ready master instruction** and **End of copy-ready instruction**.
-3. Paste it into the AI's system prompt, custom instructions, project/workspace configuration, local model preset, or the beginning of a conversation—whichever the AI application supports.
-4. Start with a topic and optional mode, for example: `Teach me fractions from the basics. /standard`.
+1. Open [the master learning instruction](instructions/master-learning-instruction.md).
+2. Copy the complete section between **Copy-ready master instruction** and **End of copy-ready master instruction**.
+3. Paste it into the target AI's system prompt, custom instructions, project/workspace configuration, local model preset, or the beginning of a conversation—depending on what that environment supports.
+4. Give the AI a subject, goal, and available learning material.
+5. Specify a module and depth, or simply describe what you want to learn.
 
-If the target model has a small context window, adapt or shorten the instruction while preserving its three pillars, learning modes, accuracy rules, and flexible learning cycle.
+Example: `/notes Summarize the chapter I attached, preserve definitions and formulas, then make 5 flashcards.`
 
-## Student controls
+For limited-context models, use the relevant standalone module from `instructions/` instead of the full master instruction.
 
-| Command | Behavior |
-|---|---|
-| `/short` | Concise core explanation |
-| `/standard` | Structured teaching (default) |
-| `/detailed` | Comprehensive explanation |
-| `/visual` | Prioritize a useful visual |
-| `/example` | Add examples |
-| `/practice` | Generate practice and feedback |
-| `/review` | Reinforce previously covered concepts |
+## Explanation levels and preferences
 
-Commands are optional text conventions. Natural-language equivalents work; they are not native software commands.
+- **SHORT:** concise, essential information.
+- **STANDARD:** structured explanation with important details and examples (default).
+- **DETAILED:** comprehensive foundations-to-advanced coverage.
+- Optional preferences: simple language, academic explanations, practical examples, visual learning, and step-by-step teaching.
+
+## Learning-material input
+
+The framework can guide work with PDF, Word, PowerPoint, images, text, audio, video, and YouTube materials **only when the model and host application can actually access or extract them**. If direct processing is unavailable, provide extracted text, relevant excerpts, captions, or a transcript. The AI must never claim to have processed inaccessible material.
+
+## Progress and gamification
+
+Quiz scores, topic mastery, review history, streaks, and points are recorded only when the platform has the relevant session state or persistent storage. Otherwise, results must be labeled session-only and can be summarized for the student to save. Spaced-repetition dates are suggestions unless actual scheduling is supported. Optional challenges and milestones must reinforce learning rather than distract from it.
 
 ## Repository structure
 
@@ -64,9 +93,17 @@ Pelajar/
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── instructions/
-│   ├── adaptive-explanation.md
-│   ├── fact-based-accuracy.md
-│   └── visual-learning.md
+│   ├── master-learning-instruction.md
+│   ├── study-notes.md
+│   ├── ai-tutor.md
+│   ├── flashcards.md
+│   ├── interactive-quizzes.md
+│   ├── mind-maps.md
+│   ├── exam-preparation.md
+│   ├── visual-learning.md
+│   ├── adaptive-learning.md
+│   ├── factual-accuracy.md
+│   └── [legacy module references]
 ├── combined/
 │   └── MASTER_STUDENT_INSTRUCTION.md
 ├── guides/
@@ -75,37 +112,31 @@ Pelajar/
 │   ├── gemini.md
 │   └── claude.md
 ├── examples/
-│   ├── short-explanation.md
-│   ├── structured-explanation.md
-│   └── detailed-explanation.md
+│   ├── mathematics.md
+│   ├── science.md
+│   ├── social-studies.md
+│   ├── language-learning.md
+│   └── [depth examples]
 └── tests/
     ├── validation-matrix.md
     └── validation-results.md
 ```
 
+## Compatibility and limitations
+
+Pelajar does not depend on proprietary APIs. It can be used wherever text instructions can be supplied, but behavior is not guaranteed to be identical across models. File parsing, audio/video understanding, image rendering, interactive quiz UI, persistent memory, web access, and spaced-repetition scheduling depend on model and host capabilities. Offline models may not have current information or source browsing. Instructions cannot guarantee factual correctness or override model/system policies and context limits.
+
+## Validation
+
+The repository contains a repeatable cross-subject and cross-environment validation matrix. Content and consistency review is not the same as live execution on a model. See [validation results](tests/validation-results.md) and record actual model/version, environment, date, prompt, observations, and rubric scores before claiming runtime conformance.
+
 ## Documentation
 
+- [Master learning instruction](instructions/master-learning-instruction.md)
 - [Getting started](guides/getting-started.md)
-- Optional provider examples: [ChatGPT](guides/chatgpt.md), [Gemini](guides/gemini.md), [Claude](guides/claude.md)
-- [Learning examples](examples/)
+- Optional provider setup examples: [ChatGPT](guides/chatgpt.md), [Gemini](guides/gemini.md), [Claude](guides/claude.md)
+- [Subject examples](examples/)
 - [Validation matrix](tests/validation-matrix.md)
-- [Validation results and limitations](tests/validation-results.md)
+- [Validation results](tests/validation-results.md)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
-
-## Development principles
-
-- Teach for understanding, retention, and independent thinking.
-- Build missing foundations rather than assume prior knowledge.
-- Accuracy and evidence outrank confident wording.
-- Use visuals only when they improve conceptual understanding.
-- Keep instructions provider-neutral and avoid dependencies on proprietary features.
-- Avoid features unrelated to the learning objective.
-
-## Validation status
-
-The repository includes a repeatable subject-based validation matrix. The latest recorded content review is documented in [validation results](tests/validation-results.md). A true universal compatibility claim requires testing across representative online and offline/local models; instruction consistency alone is not proof of runtime compatibility.
-
-## Limitations
-
-Instructions guide model behavior but cannot guarantee correctness or override model policies, system prompts, context limits, quantization-related capability differences, tool availability, or rendering capabilities. Offline/local models may not have internet or source-browsing access. Students should verify important and time-sensitive claims with authoritative sources when access is available.
