@@ -2,22 +2,25 @@
 
 All notable project changes are documented here.
 
+## [1.1.0] — 2026-12-13
+
+### Refined
+- Repositioned Pelajar as a dedicated personal AI learning tutor system focused on genuine student understanding.
+- Standardized learning modes as SHORT, STANDARD (default), and DETAILED.
+- Added educational-level adaptation, prerequisite teaching, terminology support, and a flexible learning cycle.
+- Added optional /short, /standard, /detailed, /visual, /example, /practice, and /review commands with natural-language equivalents.
+- Strengthened learning evaluation, misconception correction, practice feedback, and independent thinking.
+- Reconciled the master instruction with all three independent modules.
+- Updated onboarding and validation scenarios across mathematics, science, social studies, history, languages, and technology.
+
+### Scope
+- Avoided adding unrelated assistant capabilities or unnecessary technical dependencies.
+- Preserved platform-independent Markdown instructions.
+
+### Validation note
+- Repository content and instruction consistency reviewed in-session.
+- Actual live conformance on ChatGPT, Gemini, and Claude must be recorded separately after executing the test matrix on each platform.
+
 ## [1.0.0] — 2026-12-13
 
-### Added
-- Adaptive Explanation System with SHORT, STRUCTURED, and DETAILED modes.
-- Fact-Based Accuracy System covering evidence quality, uncertainty, citations, and academic reasoning.
-- Student-Friendly Visual Learning System with format selection and accessibility rules.
-- Integrated platform-independent master instruction.
-- Getting-started and platform usage guides.
-- Copy-ready learning examples and validation plan.
-- MIT license and contribution guidance.
-
-### Notes
-- Initial public project baseline.
-- Formal scenario validation is tracked in Stage 3.
-
-## Validation update — 2026-12-13
-
-- Added a validation results report with scenario review outcomes and explicit cross-platform testing limitations.
-- Clarified the master instruction's source-verification wording to prevent false claims about live source checking.
+- Initial public baseline with adaptive explanation, academic accuracy, visual learning, platform guides, examples, and MIT license.
