@@ -71,6 +71,22 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertIn("/normal", master)
         self.assertIn("NORMAL", master)
 
+    def test_homework_mode_is_available_and_concise(self):
+        prompt = pelajar.read_prompt("core", ["homework"])
+        self.assertIn("# Optional module: Homework", prompt)
+        self.assertIn("Adaptive complexity", prompt)
+        self.assertIn("assignment-ready", prompt)
+        self.assertIn("Never invent facts", prompt)
+        self.assertIn("not a separate AI engine", prompt)
+
+    def test_homework_mode_is_registered_in_master_and_manifest(self):
+        master = pelajar.MASTER.read_text(encoding="utf-8")
+        self.assertIn("/homework", master)
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        homework = next(item for item in manifest["modules"] if item["id"] == "homework")
+        self.assertEqual(homework["path"], "instructions/homework-mode.md")
+        self.assertIn("/homework", homework["triggers"])
+
     def test_unknown_module_rejected(self):
         with self.assertRaises(ValueError):
             pelajar.read_prompt("core", ["not-a-module"])
