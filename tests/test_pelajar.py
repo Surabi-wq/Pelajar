@@ -138,13 +138,13 @@ class PromptBuilderTests(unittest.TestCase):
             "7. Independent and Structured Learning": 10,
             "8. Experimental and Contextual Learning": 10,
         }
-        headings = list(re.finditer(r"^### (\\d+\\. .+)$", content, re.MULTILINE))
+        headings = list(re.finditer(r"^### (\d+\. .+)$", content, re.MULTILINE))
         actual_names = []
         actual_counts = {}
         for index, heading in enumerate(headings):
             section_end = headings[index + 1].start() if index + 1 < len(headings) else content.find("This library is a practical selection reference", heading.end())
             section = content[heading.end():section_end]
-            names = re.findall(r"^\\|\\s*([^|]+?)\\s*\\|\\s*[^|]+\\s*\\|$", section, re.MULTILINE)
+            names = re.findall(r"^\|\s*([^|]+?)\s*\|\s*[^|]+\s*\|$", section, re.MULTILINE)
             actual_counts[heading.group(1)] = len(names)
             actual_names.extend(name.strip() for name in names)
         self.assertEqual(actual_counts, expected)
