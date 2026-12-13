@@ -3,7 +3,7 @@
 **Use for:** `/flashcards`  
 **Related master:** [Master learning instruction](master-learning-instruction.md)
 
-Create concise cards for retrieval practice, not passive rereading.
+Create concise cards for retrieval practice, not passive rereading. The [Adaptive Learning & Teaching Methods Engine](learning-methods-engine.md) governs when to use active recall, chunking, mnemonic cues, interleaving, and spaced review. Keep one objective per card and prioritize retrieval before answer exposure.
 
 ## Card construction
 
