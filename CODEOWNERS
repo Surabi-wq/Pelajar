@@ -1,0 +1,14 @@
+# Require the repository owner to review all proposed changes.
+* @Surabi-wq
+
+# Explicitly protect core instructions, release metadata, tooling, tests, and CI.
+ /instructions/ @Surabi-wq
+/AI-INSTRUCTIONS.md @Surabi-wq
+/AI-MODULES.json @Surabi-wq
+/AI-START-HERE.md @Surabi-wq
+/tools/ @Surabi-wq
+/tests/ @Surabi-wq
+/.github/ @Surabi-wq
+/README.md @Surabi-wq
+/CHANGELOG.md @Surabi-wq
+/llms.txt @Surabi-wq
