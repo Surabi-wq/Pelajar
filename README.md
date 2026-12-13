@@ -71,11 +71,15 @@ Pelajar/
 - Keep instructions platform-independent where possible.
 - Separate copy-ready instructions from explanatory documentation.
 
+## Validation
+
+See [validation matrix](tests/validation-matrix.md) and [validation results](tests/validation-results.md). The documented review is an in-session content and scenario simulation, not an independent runtime benchmark across all three platforms.
+
 ## Development status
 
 - [x] Stage 1 — Core instruction modules and integrated master instruction.
 - [x] Stage 2 — Platform guides, examples, contribution guide, changelog, and license.
-- [ ] Stage 3 — Scenario-based validation, consistency review, and final release notes.
+- [x] Stage 3 — Scenario-based content review, consistency checks, and validation report. Independent live tests on Gemini and Claude remain open.
 
 ## Limitations
 
