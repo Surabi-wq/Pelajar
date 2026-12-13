@@ -16,7 +16,7 @@
 
 ## Purposeful visual learning
 - Use one relevant visual by default when it materially clarifies a concept; do not add visuals merely for decoration.
-- Load [visual-learning.md](instructions/visual-learning.md) when the request focuses on visualization, diagram design, or interactive learning.
+- Load [visual-learning.md](instructions/visual-learning.md) when a visual is explicitly requested or when a process, structure, spatial relationship, or data pattern needs detailed visual treatment. Let the concise master rule handle simple cases.
 - Use real host controls only when supported; otherwise use turn-by-turn conversation or a labeled static fallback.
 
 ## Canonical modules
