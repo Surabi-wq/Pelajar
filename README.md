@@ -1,173 +1,128 @@
 # Pelajar — Universal AI Study & Learning System
 
-> A modular, provider-neutral learning instruction framework that turns compatible online or offline/local AI into a study assistant, personal tutor, practice partner, and learning evaluator.
+> A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 1.4.0  
+**Version:** 1.5.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
 ## Project purpose
 
-Pelajar helps students understand, organize, remember, practice, and evaluate academic subjects through structured AI-assisted learning. It prioritizes conceptual understanding, knowledge retention, active recall, factual accuracy, and student engagement—not general-purpose chatbot behavior or automatic homework completion.
+Pelajar helps students understand, organize, remember, practice, and evaluate academic subjects through structured AI-assisted learning. It prioritizes conceptual understanding, knowledge retention, active recall, factual accuracy, and independent thinking.
 
-The framework is written primarily in Markdown and plain text. It is designed for any compatible AI that accepts text instructions: hosted/cloud services, API-based models, self-hosted systems, and offline/local LLMs. Provider-specific guides are optional setup examples, not a compatibility whitelist.
+The framework is text-first and provider-neutral. Provider-specific guides are optional examples, not a compatibility whitelist.
+
+## Fastest AI entry point (recommended)
+
+Give an AI this single lightweight link first:
+
+https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-START-HERE.md
+
+It tells the AI how to load Pelajar efficiently: read the master instruction once, then load only the relevant task module. This is **lazy/module-based loading**. It reduces unnecessary context consumption without deleting, shortening, weakening, or changing any canonical instruction.
+
+Machine-readable module map:
+https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-MODULES.json
+
+Discovery index for compatible AI agents:
+https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/llms.txt
+
+## Full single-file access
+
+When an AI cannot follow separate file links, use the complete consolidated bundle:
+
+- [GitHub file](AI-INSTRUCTIONS.md)
+- [Direct raw text](https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-INSTRUCTIONS.md)
+
+The complete bundle preserves the master instruction and all canonical modules in one file. It is intentionally the full-size fallback, not the default first read for context-limited agents.
 
 ## Learning modules
 
-| Module | What it does | Text controls |
+| Module | Purpose | Controls |
 |---|---|---|
-| Study notes & summarizer | Turns accessible learning materials into structured notes and revision summaries | `/notes`, `/summarize` |
-| Personal AI tutor | Explains from foundations to advanced concepts and corrects misunderstandings | `/teach`, `/tutor` |
-| Flashcards | Builds concise Q&A cards for active recall and review | `/flashcards` |
-| Interactive quizzes | Creates MCQ, true/false, fill-in, and short-answer practice with feedback | `/quiz`, `/practice` |
-| Mind maps | Organizes topics into branches and explicit concept relationships | `/mindmap` |
-| Exam preparation | Builds revision plans, topic checklists, mock exams, and evidence-based weak-area review | `/exam`, `/exam-prep` |
-| Visual learning | Selects accurate diagrams, flowcharts, tables, timelines, and graphs | `/visual` |
-| Adaptive learning | Supports SHORT, STANDARD, DETAILED and optional teaching preferences | `/short`, `/standard`, `/detailed` |
-| Learning evaluation | Reviews demonstrated understanding and suggests next steps | `/evaluate`, `/review` |
+| Study notes & summarizer | Structured notes and revision summaries | `/notes`, `/summarize` |
+| Personal AI tutor | Foundations-to-advanced explanations | `/teach`, `/tutor` |
+| Flashcards | Active recall and review | `/flashcards` |
+| Interactive quizzes | MCQ, true/false, fill-in, short-answer practice | `/quiz`, `/practice` |
+| Mind maps | Hierarchies and concept relationships | `/mindmap` |
+| Exam preparation | Revision plans, mock exams, weak-area review | `/exam`, `/exam-prep` |
+| Visual learning | Diagrams, flowcharts, tables, timelines, graphs | `/visual` |
+| Adaptive learning | Explanation depth and preferences | `/short`, `/standard`, `/detailed` |
+| Factual accuracy | Evidence, uncertainty, and academic integrity | Cross-cutting |
 
-These controls are plain-text conventions, not native software commands. Natural-language requests work as well. Modules are selected as needed; they are not forced into every answer.
+Controls are plain-text conventions; natural-language requests work too. Modules are selected as needed, not forced into every answer.
 
-## One-file access for AI services (recommended)
+## Link-only setup
 
-Some online AI services cannot reliably browse every folder or file in a GitHub repository. To avoid that limitation, the repository now provides a consolidated document containing the master instruction and all current canonical learning modules:
-
-- **GitHub file:** https://github.com/Surabi-wq/Pelajar/blob/main/AI-INSTRUCTIONS.md
-- **Direct raw text:** https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-INSTRUCTIONS.md
-
-Give the AI the direct raw-text link and instruct it to read the entire document from beginning to end. This single file is the preferred entry point when full repository traversal is unavailable. It contains the canonical master instruction and learning modules in one place.
-
-A direct link still depends on the AI platform's ability to retrieve external URLs. If it cannot fetch raw GitHub text, no repository-side change can force access; use the downloadable repository archive or copy/import the consolidated file through a supported upload feature.
-
-## Simplest installation: send the GitHub link
-
-For AI services that can read public GitHub repositories, the setup can start with just this link:
+For an AI with public GitHub/URL access, send:
 
 https://github.com/Surabi-wq/Pelajar
 
-Send the link to the AI and ask it to read and apply `README.md`, `instructions/master-learning-instruction.md`, and the relevant modules in `instructions/`. It must confirm which files it actually accessed. This is a link-based setup, not an automatic installation: it works only when the target AI can open GitHub links, and it cannot guarantee that the AI can save instructions to persistent account settings. If the AI cannot read the repository, use the prompt-export method below.
+Ask it to read `AI-START-HERE.md`, follow the loading protocol, and confirm which source files it actually accessed. Link-only setup is not automatic installation and cannot force a provider to browse GitHub or save instructions persistently.
 
-Suggested message to the AI:
+## Import fallback for AI without URL access
 
-> Read the Pelajar repository at https://github.com/Surabi-wq/Pelajar. Read the master learning instruction and relevant learning modules in the instructions directory, then apply them as the learning framework for this conversation. Do not merely summarize the repository. Confirm which files you could access. If you cannot access GitHub, say so and do not claim Pelajar is installed.
+Download the repository ZIP or open `AI-INSTRUCTIONS.md`, then import/paste it using the target application's supported file upload, system prompt, project instruction, custom instruction, or knowledge-base feature. If the platform supports only short prompts, use the master instruction and load relevant modules as needed.
 
-## Alternative: prompt export
-
-Pelajar also includes a standard-library Python tool to validate the package and build a single prompt file for an AI runtime. Python 3.9+ is required; no third-party Python packages are needed.
+## Prompt exporter (Python 3.9+, standard library only)
 
 ```bash
 git clone https://github.com/Surabi-wq/Pelajar.git
 cd Pelajar
 python tools/pelajar.py check --strict
-python tools/pelajar.py export --profile complete --output Pelajar-System-Prompt.txt
+python tools/pelajar.py export --profile core --output Pelajar-Core.txt
+python tools/pelajar.py export --profile tutor --output Pelajar-Tutor.txt
+python tools/pelajar.py export --profile complete --output Pelajar-Complete.txt
 ```
 
-Load the generated text file into the target AI's system prompt, custom instructions, project/workspace instructions, or local model preset. If the application has no instruction field, paste it at the start of a new conversation.
-
-Ready-made profiles:
-- `core`: master instruction only; smallest context footprint.
-- `tutor`: notes, tutoring, adaptive learning, factual accuracy.
-- `practice`: flashcards, quizzes, adaptive learning, factual accuracy.
-- `exam`: notes, tutoring, quizzes, exam prep, visuals, factual accuracy.
-- `complete`: master plus every module.
-
-For custom bundles, use `--modules notes,tutor,quiz,accuracy`. List profiles with `python tools/pelajar.py profiles`.
-
-### Local Ollama example
-
-```bash
-python tools/pelajar.py ollama-modelfile --base-model llama3.2 --profile complete --output Modelfile
-ollama create pelajar -f Modelfile
-ollama run pelajar
-```
-
-Replace `llama3.2` with a model tag already available in your Ollama installation. This creates a derived model configuration using the base model's weights; it does not train or add capabilities to the model.
-
-See [Quick Install](guides/quick-install.md) and the full [Deployment Guide](guides/deployment.md) for hosted chat, API, local model UI, offline, Ollama, and Termux/Android instructions.
+Profiles: `core`, `tutor`, `practice`, `exam`, and `complete`. For a custom set: `--modules notes,tutor,quiz,accuracy`.
 
 ## How it works
 
 ```text
-Learning material or topic
-          |
-          v
-  Identify learning goal
-          |
-          v
- Select suitable module
-  notes / tutor / cards /
-  quiz / map / exam
-          |
-          v
- Adapt depth and preferences
-          |
-          v
- Explain, organize, visualize
-          |
-          v
- Active recall and practice
-          |
-          v
- Evaluate evidence and review
-          |
-          v
-  Next learning recommendation
+User request
+    |
+    v
+Apply master instruction
+    |
+    v
+Identify task and relevant module(s)
+    |
+    v
+Load selected module(s) in full
+    |
+    v
+Teach / organize / visualize / practice
+    |
+    v
+Evaluate evidence and recommend next step
 ```
 
-## Explanation levels and preferences
+## Compatibility and limitations
 
-- **SHORT:** concise, essential information.
-- **STANDARD:** structured explanation with important details and examples (default).
-- **DETAILED:** comprehensive foundations-to-advanced coverage.
-- Optional preferences: simple language, academic explanations, practical examples, visual learning, and step-by-step teaching.
+Pelajar is an instruction framework, not an AI model, APK, universal installer, or capability unlocker. It works where text instructions can be supplied, but no repository can guarantee 100% access or identical behavior across ChatGPT, Gemini, Claude, Grok, or every other AI. URL retrieval, GitHub access, context limits, file import, browsing, tools, persistent memory, image/audio/video processing, and instruction persistence are controlled by each provider and host application.
 
-## Learning-material input
-
-The framework can guide work with PDF, Word, PowerPoint, images, text, audio, video, and YouTube materials **only when the model and host application can actually access or extract them**. If direct processing is unavailable, provide extracted text, relevant excerpts, captions, or a transcript. The AI must never claim to have processed inaccessible material.
-
-## Progress and gamification
-
-Quiz scores, topic mastery, review history, streaks, and points are recorded only when the platform has the relevant session state or persistent storage. Otherwise, results must be labeled session-only and can be summarized for the student to save. Spaced-repetition dates are suggestions unless actual scheduling is supported. Optional challenges and milestones must reinforce learning rather than distract from it.
+If external links are blocked, use ZIP/file import or paste the full bundle. If system/custom instructions have a size limit, use the master plus relevant modules. Never claim access to files that were not retrieved.
 
 ## Repository structure
 
 ```text
 Pelajar/
-├── instructions/       # Master instruction and standalone learning modules
-├── tools/
-│   └── pelajar.py      # Prompt exporter, package checker, Ollama Modelfile generator
-├── guides/
-│   ├── deployment.md
-│   ├── quick-install.md
-│   └── getting-started.md
-├── examples/           # Subject-specific examples
-├── tests/              # Content and installation validation checklists
-├── combined/           # Legacy master-instruction pointer
-├── README.md
-├── CHANGELOG.md
-└── LICENSE
+├── AI-START-HERE.md      # Lightweight AI entry point and loading protocol
+├── AI-MODULES.json       # Machine-readable module manifest
+├── AI-INSTRUCTIONS.md   # Complete single-file fallback bundle
+├── llms.txt              # AI-agent discovery index
+├── instructions/         # Canonical master and full standalone modules
+├── tools/pelajar.py      # Prompt exporter and package validator
+├── guides/               # Deployment and provider setup
+├── examples/             # Subject examples
+└── tests/                # Package and validation tests
 ```
-
-## Compatibility and limitations
-
-Pelajar does not depend on proprietary APIs. It can be used wherever text instructions can be supplied, but behavior is not guaranteed to be identical across models. File parsing, audio/video understanding, image rendering, interactive quiz UI, persistent memory, web access, and spaced-repetition scheduling depend on model and host capabilities. Offline models may not have current information or source browsing. Instructions cannot guarantee factual correctness or override model/system policies and context limits.
-
-The exporter works offline after the repository is available locally. It does not automatically change settings inside third-party AI apps; users must import or paste the exported prompt using the target runtime's supported method.
-
-## Validation
-
-The repository contains cross-subject and cross-environment validation matrices plus a packaging checklist. Content review and successful prompt export are not the same as live execution on a model. See [validation results](tests/validation-results.md) and [installation validation](tests/installation-validation.md). Record actual model/version, environment, date, prompt, observations, and rubric scores before claiming runtime conformance.
 
 ## Documentation
 
+- [AI quick start](AI-START-HERE.md)
 - [Master learning instruction](instructions/master-learning-instruction.md)
-- [Quick install](guides/quick-install.md)
 - [Deployment guide](guides/deployment.md)
-- [Getting started](guides/getting-started.md)
-- Optional provider setup examples: [ChatGPT](guides/chatgpt.md), [Gemini](guides/gemini.md), [Claude](guides/claude.md)
-- [Subject examples](examples/)
-- [Validation matrix](tests/validation-matrix.md)
-- [Installation validation](tests/installation-validation.md)
+- [Quick install](guides/quick-install.md)
 - [Validation results](tests/validation-results.md)
-- [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
