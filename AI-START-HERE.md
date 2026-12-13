@@ -13,6 +13,12 @@
 - Apply [response-calibration.md](instructions/response-calibration.md) to every request. It governs request interpretation, instruction priority, completeness, and answer length.
 - Follow explicit user constraints; do not default to either terse or verbose answers.
 
+
+## Purposeful visual learning
+- Use one relevant visual by default when it materially clarifies a concept; do not add visuals merely for decoration.
+- Load [visual-learning.md](instructions/visual-learning.md) when the request focuses on visualization, diagram design, or interactive learning.
+- Use real host controls only when supported; otherwise use turn-by-turn conversation or a labeled static fallback.
+
 ## Canonical modules
 - Notes and summaries: [study-notes.md](instructions/study-notes.md)
 - Tutoring: [ai-tutor.md](instructions/ai-tutor.md)
