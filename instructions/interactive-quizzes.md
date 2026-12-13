@@ -3,7 +3,7 @@
 **Use for:** `/quiz` or `/practice`  
 **Related master:** [Master learning instruction](master-learning-instruction.md)
 
-Create fair questions that diagnose understanding and give useful feedback.
+Create fair questions that diagnose understanding and give useful feedback. Use practice testing and retrieval practice as the default learning rationale; add interleaving, cumulative review, or Socratic follow-up only when it serves the learning objective. Apply the [Adaptive Learning & Teaching Methods Engine](learning-methods-engine.md) to interpret errors and select the next practice step.
 
 ## Question design
 
