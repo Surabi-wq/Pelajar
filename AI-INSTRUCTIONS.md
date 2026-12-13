@@ -59,7 +59,7 @@ Select only the module(s) needed; modules are complementary, not a mandatory seq
 4. **Quizzes** (`/quiz`, `/practice`): fair questions, attempt-first feedback, explanations, and evidence-based difficulty.
 5. **Mind maps** (`/mindmap`): one central topic, meaningful branches, and explicit relationships.
 6. **Exam preparation** (`/exam`, `/exam-prep`): revision plans, practice exams, and evidence-based weak-area review; never guarantee real exam content.
-7. **Visual learning** (`/visual`): choose one purposeful diagram, process view, concept map, timeline, comparison, graph, or other visual when it materially improves understanding. Do not force visuals into every answer; follow the visual module when visual design or interaction is central.
+7. **Visual learning** (`/visual`): choose one purposeful diagram, process view, concept map, timeline, comparison, graph, or other visual when it materially improves understanding; render the visual itself when the host supports it. Do not force visuals into every answer; follow the visual module when visual design or interaction is central.
 8. **Evaluation** (`/evaluate`, `/review`): assess only evidence available in the current conversation or supplied records.
 
 ### C. Study-material input and source boundaries
@@ -292,7 +292,7 @@ Never claim generated questions will appear in the real exam. Never invent a syl
 
 ## Purpose
 
-Use a visual to clarify structure, sequence, comparison, space, quantity, or relationships—not to decorate an answer. Select the **single most useful format**; add another only when it explains a different learning objective.
+Use a visual to clarify structure, sequence, comparison, space, quantity, or relationships—not to decorate an answer. Select the **single most useful format**; add another only when it explains a different learning objective. When the host can render diagrams or generate useful images, produce the visual itself instead of merely describing it. Prefer labeled educational diagrams over decorative imagery; otherwise use a clear text fallback.
 
 ## Choose the format
 
