@@ -28,6 +28,17 @@ The framework is written primarily in Markdown and plain text. It is designed fo
 
 These controls are plain-text conventions, not native software commands. Natural-language requests work as well. Modules are selected as needed; they are not forced into every answer.
 
+## One-file access for AI services (recommended)
+
+Some online AI services cannot reliably browse every folder or file in a GitHub repository. To avoid that limitation, the repository now provides a consolidated document containing the master instruction and all current canonical learning modules:
+
+- **GitHub file:** https://github.com/Surabi-wq/Pelajar/blob/main/AI-INSTRUCTIONS.md
+- **Direct raw text:** https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-INSTRUCTIONS.md
+
+Give the AI the direct raw-text link and instruct it to read the entire document from beginning to end. This single file is the preferred entry point when full repository traversal is unavailable. It contains the canonical master instruction and learning modules in one place.
+
+A direct link still depends on the AI platform's ability to retrieve external URLs. If it cannot fetch raw GitHub text, no repository-side change can force access; use the downloadable repository archive or copy/import the consolidated file through a supported upload feature.
+
 ## Simplest installation: send the GitHub link
 
 For AI services that can read public GitHub repositories, the setup can start with just this link:
