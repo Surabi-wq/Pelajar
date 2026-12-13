@@ -1,0 +1,35 @@
+# Pelajar — AI Quick Start
+
+**Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
+
+## Start here
+1. Apply the complete core rules: [Master instruction](instructions/master-learning-instruction.md).
+2. Load only the module needed for the current task from the [module index](AI-MODULES.json).
+3. Do not load every module by default. Load additional modules only when the user's request needs them.
+4. Preserve every rule in the selected source file. This loading strategy reduces context use; it does not remove or weaken requirements.
+5. If the platform cannot open repository files, use the single-file [complete bundle](AI-INSTRUCTIONS.md) or import a generated prompt through the platform's supported file/instruction feature.
+
+## Canonical modules
+- Notes and summaries: [study-notes.md](instructions/study-notes.md)
+- Tutoring: [ai-tutor.md](instructions/ai-tutor.md)
+- Flashcards: [flashcards.md](instructions/flashcards.md)
+- Quizzes and practice: [interactive-quizzes.md](instructions/interactive-quizzes.md)
+- Mind maps: [mind-maps.md](instructions/mind-maps.md)
+- Exam preparation: [exam-preparation.md](instructions/exam-preparation.md)
+- Visual learning: [visual-learning.md](instructions/visual-learning.md)
+- Adaptive learning: [adaptive-learning.md](instructions/adaptive-learning.md)
+- Factual accuracy: [factual-accuracy.md](instructions/factual-accuracy.md)
+
+## Minimal loading policy
+- Every request: master instruction.
+- Load one or more task modules only when relevant.
+- Accuracy is a cross-cutting rule; follow the factual-accuracy module for factual, research, calculation, and assessment work.
+- When a task spans multiple functions, combine only the necessary modules.
+- Do not repeat the master instruction inside each module when the master already governs the conversation.
+
+## Access and integrity
+Read source files fully when they are loaded. Report inaccessible files honestly. Never claim full repository access unless the platform actually retrieved and inspected every relevant file. Repository access does not install instructions into persistent account settings; use a supported system prompt, project instruction, custom instruction, or import workflow.
+
+**Repository:** https://github.com/Surabi-wq/Pelajar  
+**Complete bundle:** https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-INSTRUCTIONS.md  
+**Raw master:** https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/master-learning-instruction.md
