@@ -42,6 +42,25 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertIn("Response Calibration & Instruction Fidelity", prompt)
         self.assertIn("# Optional module: Tutor", prompt)
 
+    def test_tutor_profile_includes_visual_support(self):
+        prompt = pelajar.read_prompt("tutor")
+        self.assertIn("# Optional module: Visual", prompt)
+        self.assertIn("Interaction levels", prompt)
+
+    def test_visual_module_distinguishes_real_interaction_and_fallback(self):
+        content = (ROOT / "instructions" / "visual-learning.md").read_text(encoding="utf-8")
+        for phrase in ("Native interaction", "Conversation interaction", "Static fallback", "mobile"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
+    def test_quiz_and_flashcard_modules_are_honest_about_controls(self):
+        quiz = (ROOT / "instructions" / "interactive-quizzes.md").read_text(encoding="utf-8")
+        cards = (ROOT / "instructions" / "flashcards.md").read_text(encoding="utf-8")
+        self.assertIn("Conversation-only fallback", quiz)
+        self.assertIn("Do not call the worksheet a clickable quiz", quiz)
+        self.assertIn("Conversation-only fallback", cards)
+        self.assertIn("Do not reveal both sides", cards)
+
     def test_unknown_module_rejected(self):
         with self.assertRaises(ValueError):
             pelajar.read_prompt("core", ["not-a-module"])
