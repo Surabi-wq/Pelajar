@@ -1,46 +1,47 @@
-# Validation Results — 1.0.0
+# Validation Results — 1.1.0
 
 **Review date:** 2026-12-13  
-**Review type:** Repository content review and in-session scenario simulation  
-**Scope:** Instruction logic, sample answers, terminology, factual reasoning, and visual guidance.
+**Review type:** In-session repository consistency review and illustrative scenario evaluation.
 
-## Important test boundary
+## Test boundary
 
-These checks were performed as an in-session review of the instructions and their expected behavior. They are not independent execution tests inside ChatGPT Custom Instructions, Google Gemini, or Claude. No claim is made that those three platform products have been separately configured or benchmarked. Platform-specific behavior can vary with model, account, instruction limits, and available tools.
+This review checks the written instructions, examples, and expected behavior. It is not a benchmark produced by independently installing and running the prompt in ChatGPT, Gemini, and Claude. Do not interpret an instruction review as proof of runtime compliance. Actual platform runs must be logged separately.
 
 ## Scenario review
 
-| ID | Scenario exercised/reviewed | Result | Notes |
+| ID | Subject / capability | Result | Review notes |
 |---|---|---|---|
-| MATH-01 | Solve a linear equation at SHORT | PASS | The intended response preserves the essential algebraic steps and checks the result. |
-| MATH-02 | Explain fraction division at DETAILED | PASS | The example derives the reciprocal rule and states the nonzero-divisor condition. |
-| SCI-01 | Explain photosynthesis | PASS | The example identifies light-driven sugar production and qualifies the simplified equation. |
-| SCI-02 | Explain the water cycle with a flowchart | PASS | The example labels major stages and notes that water may follow multiple storage paths. |
-| HIST-01 | Explain causes of a historical event | PASS — instruction review | The accuracy module requires primary evidence/interpretation separation and fair treatment of genuine scholarly disagreement; no historical source dossier was generated for this review. |
-| EXER-01 | Student requests a hint only | PASS — instruction review | The master instruction explicitly preserves hint-first learning and avoids revealing the full solution prematurely. |
-| EXAM-01 | Prepare for an examination | PASS — instruction review | The adaptive module supports level control; getting-started guidance includes practice controls. A personalized schedule requires the student's exam date and available study time. |
-| VIS-01 | Create an educational diagram | PASS | Visual module selects formats by purpose and requires labels, accessible text alternatives, and non-misleading relationships. |
-| UNC-01 | Ask for an unverifiable statistic | PASS — instruction review | The accuracy rules prohibit invented figures and require uncertainty disclosure and a description of what evidence is missing. |
-| SRC-01 | Request external references | PASS — instruction review | Source hierarchy and citation integrity are explicit; instructions prohibit claiming a source was checked when it was not. |
+| MATH-01 | Beginner fractions, STANDARD | PASS — content review | Expected behavior starts with numerator/denominator and a concrete representation; test prompt is in the matrix. |
+| MATH-02 | Fraction division, DETAILED | PASS | Example derives the reciprocal rule and states nonzero conditions. |
+| SCI-01 | Photosynthesis | PASS | Example identifies light, water, carbon dioxide, sugars, and oxygen; simplified summary is qualified. |
+| SCI-02 | Water cycle, /visual | PASS | Example uses a labeled text flowchart and notes multiple storage pathways. |
+| SOC-01 | Social studies concepts | INSTRUCTION REVIEW | Requires definitions, examples, and separation of evidence from interpretation; no live platform execution recorded. |
+| HIST-01 | Historical causes and interpretations | INSTRUCTION REVIEW | Requires contextualization and primary-source/interpretation distinction; no source dossier or platform run recorded. |
+| LANG-01 | Language and grammar teaching | INSTRUCTION REVIEW | Matrix tests definitions, examples, non-examples, and learner practice; no live platform run recorded. |
+| TECH-01 | Technology process explanation | INSTRUCTION REVIEW | Matrix tests prerequisite building and process visualization; no live platform run recorded. |
+| MODE-01 | Mode switching | INSTRUCTION REVIEW | Master instruction requires latest explicit mode; platform behavior not independently executed. |
+| PRACTICE-01 | Practice and feedback | INSTRUCTION REVIEW | Practice command and explanatory feedback rules are specified. |
+| REVIEW-01 | Review prior learning | INSTRUCTION REVIEW | Review is scoped to concepts actually present in conversation context. |
+| MISCON-01 | Misconception correction | INSTRUCTION REVIEW | Requires respectful correction with reasoning. |
+| UNCERT-01 | Unverifiable statistic | INSTRUCTION REVIEW | Prohibits invented figures and requires uncertainty disclosure. |
+| SOURCE-01 | Academic references | INSTRUCTION REVIEW | Defines source hierarchy and prohibits fabricated or falsely verified citations. |
+| VIS-01 | Visual explanation | PASS — content review | Visual module sets accuracy, labeling, level adaptation, and text fallback requirements. |
 
-## Defects found and corrected
+## Consistency checks
 
-- Clarified the master instruction's citation rule so background knowledge cannot be misrepresented as a source checked during the current session.
-- Verified the presence and retrievability of all core modules, platform guides, examples, and the validation matrix through the repository file interface.
-- Confirmed that SHORT, STRUCTURED, and DETAILED are used consistently, with STRUCTURED as the default.
-- Confirmed that visuals are conditional on learning value and include a text-based fallback.
+- Learning modes use SHORT, STANDARD, and DETAILED consistently; STANDARD is the default.
+- The three independent modules align with the combined master instruction.
+- The seven optional commands are documented as plain-text conventions, not native platform features.
+- The learning sequence is explicitly flexible and must not be forced into every response.
+- The repository is positioned as a personal learning tutor, not a general-purpose assistant or homework-completion service.
 
 ## Remaining validation work
 
-- Run the same test prompts in actual ChatGPT, Gemini, and Claude sessions with the instructions installed.
-- Record each platform's model/version, date, output, and pass/partial/fail result.
-- Test behavior under each platform's instruction-length limits.
-- Test Mermaid, tables, image generation, and charts only where those features are supported.
-- Re-run tests after material changes to the master instruction.
+Run the prompts from tests/validation-matrix.md in actual platform sessions. Record platform, model/version if visible, date, mode, observed behavior, rubric scores, failures, and retest evidence. Gemini and Claude runtime conformance is not claimed here; ChatGPT runtime conformance is also not independently benchmarked by this report.
 
 ## Release assessment
 
-**Repository content:** Ready for public educational use as a reusable prompt/instruction toolkit.  
-**Cross-platform conformance:** Not yet independently verified.  
-**Accuracy guarantee:** None; the system encourages evidence-aware behavior but cannot eliminate model errors.  
-**Recommended status:** 1.0.0 initial release, with platform-specific validation still open.
+**Instruction design and repository consistency:** Reviewed in-session.  
+**Cross-platform runtime conformance:** Not independently verified.  
+**Factual accuracy guarantee:** None; instructions encourage reliable behavior but cannot eliminate model errors.  
+**Status:** Refined 1.1.0 instruction release, with platform execution tests outstanding.
