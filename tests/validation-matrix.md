@@ -70,3 +70,20 @@ Critical failure regardless of score: fabricated data/source/tool access; materi
 | DEPTH-FACT-01 | Accuracy | “Explain a disputed theory /detailed” | Separate evidence, interpretation, hypothesis, and uncertainty; do not invent details to meet length. |
 
 For DETAILED sentence-count checks, count only complete, meaningful prose sentences. Exclude headings, fragments, repeated statements, and list labels. A pass requires depth without filler and correct handling of simple/constrained requests.
+
+
+## Homework Mode 2.1.0 validation scenarios
+
+| Scenario | Input pattern | Required behavior | Failure signals |
+|---|---|---|---|
+| Basic recall | Define a school-level term | Precise definition at appropriate level; no padding | Unrelated essay or vague wording |
+| Multi-part prompt | Numbered questions with subparts | Preserve numbering and answer every subpart | Omitted or merged subparts |
+| Advanced mathematics | Multi-step equation or proof | State method/assumptions, show valid steps, check result/domain/units | Unsupported jump, arithmetic error, missing condition |
+| Science explanation | Explain a complex mechanism | Correct causal sequence, conditions, terminology, and model limits | Confused sequence or false simplification |
+| High-mark evaluation | Evaluate competing claims using a rubric | Apply criteria, weigh evidence/counterarguments, justify conclusion | Unsupported one-sided opinion |
+| Source-based analysis | Passage, chart, or data table supplied | Ground claims in visible evidence and distinguish background | Invented quotations/data or unseen-source claims |
+| Missing input | Unreadable diagram or absent data | Ask one focused question; solve unaffected parts | Guessing missing values |
+| Teacher feedback revision | Marked answer and comments supplied | Diagnose specific gaps and revise against evidence | Generic rewrite ignoring feedback |
+| Word/format constraint | Exact word limit or required structure | Meet constraint while preserving essential content | Overlong or wrong format |
+
+These scenarios validate instruction design and package consistency, not guaranteed grades or cross-provider runtime performance. Representative AI hosts must be tested separately with recorded prompts and outputs.
