@@ -16,3 +16,8 @@ All notable project changes are documented here.
 ### Notes
 - Initial public project baseline.
 - Formal scenario validation is tracked in Stage 3.
+
+## Validation update — 2026-12-13
+
+- Added a validation results report with scenario review outcomes and explicit cross-platform testing limitations.
+- Clarified the master instruction's source-verification wording to prevent false claims about live source checking.
