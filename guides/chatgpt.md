@@ -1,4 +1,6 @@
-# Using Pelajar with ChatGPT
+# Optional Setup Example: ChatGPT
+
+This is one provider-specific setup example for Pelajar. It does not mean Pelajar is limited to ChatGPT or to the other named providers in this repository. For general setup—including offline/local models—see [getting started](getting-started.md).
 
 ## Setup
 1. Copy the complete copy-ready section from combined/MASTER_STUDENT_INSTRUCTION.md.
@@ -14,7 +16,4 @@
 - "Review the concepts we covered in this chat. /review"
 
 ## Notes
-The commands are plain-text conventions interpreted by the model, not ChatGPT slash commands or application features. Natural-language equivalents work. Available browsing and visual rendering depend on the selected model, tools, and account. Ask for a text-based alternative if a visual cannot be rendered.
-
-## Check the learning outcome
-The tutor should build missing foundations, follow the requested mode, explain why/how, avoid fabricated references, and use practice feedback to diagnose understanding.
+The commands are plain-text conventions interpreted by the model, not ChatGPT slash commands or application features. Natural-language equivalents work. Available browsing and visual rendering depend on the selected model, tools, and account.
