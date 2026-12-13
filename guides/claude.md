@@ -1,4 +1,6 @@
-# Using Pelajar with Claude
+# Optional Setup Example: Claude
+
+This is one provider-specific setup example for Pelajar. It does not mean Pelajar is limited to Claude or to the other named providers in this repository. For general setup—including offline/local models—see [getting started](getting-started.md).
 
 ## Setup
 1. Copy the complete copy-ready section from combined/MASTER_STUDENT_INSTRUCTION.md.
@@ -15,7 +17,4 @@
 - "Review the key concepts from this lesson. /review"
 
 ## Notes
-The commands are plain text, not native Claude slash commands. Natural-language equivalents work. Project features, context limits, browsing, and visual output vary by product and plan. The instruction cannot enable unavailable tools.
-
-## Check the learning outcome
-A useful response should establish prerequisites, use accurate terminology, connect concepts, cite only verifiable sources, and give explanatory feedback rather than only marking an answer right or wrong.
+The commands are plain text, not native Claude slash commands. Natural-language equivalents work. Project features, context limits, browsing, and visual output vary by product and plan.
