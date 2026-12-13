@@ -34,6 +34,7 @@ PROFILES = {
     "tutor": ["response-calibration", "universal-compatibility", "notes", "tutor", "visual", "adaptive", "accuracy"],
     "practice": ["response-calibration", "universal-compatibility", "flashcards", "quiz", "adaptive", "accuracy"],
     "exam": ["response-calibration", "universal-compatibility", "notes", "tutor", "quiz", "exam", "visual", "accuracy"],
+    "homework": ["response-calibration", "universal-compatibility", "homework", "accuracy", "adaptive", "visual"],
     "complete": list(MODULES),
 }
 
