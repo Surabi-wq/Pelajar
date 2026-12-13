@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "Pelajar",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "loading_strategy": "master_then_relevant_modules",
   "entrypoint": "AI-START-HERE.md",
   "canonical_master": "instructions/master-learning-instruction.md",
@@ -86,6 +86,14 @@
       "triggers": [
         "all user requests",
         "response length and instruction fidelity"
+      ]
+    },
+    {
+      "id": "homework",
+      "path": "instructions/homework-mode.md",
+      "triggers": [
+        "/homework",
+        "natural-language requests for concise, assignment-ready answers"
       ]
     }
   ],
