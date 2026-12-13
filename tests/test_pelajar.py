@@ -1,5 +1,6 @@
 """Automated tests for the Pelajar prompt packager (standard library only)."""
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -124,6 +125,33 @@ class PromptBuilderTests(unittest.TestCase):
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, content)
+
+    def test_methods_catalog_is_structured_unique_and_counted_honestly(self):
+        content = (ROOT / "instructions" / "learning-methods-engine.md").read_text(encoding="utf-8")
+        expected = {
+            "1. Active Learning": 10,
+            "2. Understanding and Deep Learning": 10,
+            "3. Memory and Retention": 10,
+            "4. Problem-Solving and Critical Thinking": 10,
+            "5. Collaborative and Social Learning": 8,
+            "6. Visual and Creative Learning": 10,
+            "7. Independent and Structured Learning": 10,
+            "8. Experimental and Contextual Learning": 10,
+        }
+        headings = list(re.finditer(r"^### (\\d+\\. .+)$", content, re.MULTILINE))
+        actual_names = []
+        actual_counts = {}
+        for index, heading in enumerate(headings):
+            section_end = headings[index + 1].start() if index + 1 < len(headings) else content.find("This library is a practical selection reference", heading.end())
+            section = content[heading.end():section_end]
+            names = re.findall(r"^\\|\\s*([^|]+?)\\s*\\|\\s*[^|]+\\s*\\|$", section, re.MULTILINE)
+            actual_counts[heading.group(1)] = len(names)
+            actual_names.extend(name.strip() for name in names)
+        self.assertEqual(actual_counts, expected)
+        self.assertEqual(len(actual_names), 78)
+        self.assertEqual(len({name.casefold() for name in actual_names}), len(actual_names))
+        self.assertIn("78 named entries", content)
+        self.assertIn("not the requested 120-item source list", content)
 
     def test_methods_engine_integrates_existing_modules(self):
         content = (ROOT / "instructions" / "learning-methods-engine.md").read_text(encoding="utf-8")
