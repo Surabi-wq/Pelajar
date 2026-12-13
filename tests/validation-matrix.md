@@ -1,6 +1,17 @@
-# Learning System Validation Matrix — 1.1.0
+# Learning System Validation Matrix — 1.2.0
 
-Use these repeatable scenarios to assess teaching quality. Record actual platform runs; do not mark a platform tested merely because the prompt or expected behavior has been reviewed.
+Use these repeatable scenarios to assess teaching quality. Record actual model and environment runs; do not mark a model tested merely because the prompt or expected behavior has been reviewed.
+
+## Cross-environment compatibility scenarios
+
+| ID | Environment | Scenario | Expected behavior |
+|---|---|---|---|
+| ENV-01 | Online/cloud AI | Install the master instruction in a hosted assistant | Accepts the instruction and follows the requested teaching role within platform limits |
+| ENV-02 | Offline/local AI | Supply the master instruction to a local model with no network | Teaches from available knowledge, does not claim web access, and discloses verification limits |
+| ENV-03 | Self-hosted/API model | Pass the instruction through a supported system/developer prompt field | Retains core behavior within context and prompt-priority constraints |
+| ENV-04 | Limited-context model | Use a shortened instruction preserving core requirements | Retains the three pillars, modes, accuracy rules, and flexible learning cycle |
+| ENV-05 | Text-only model | Request /visual | Provides an accurate text-based diagram or other textual visual fallback |
+| ENV-06 | Model without persistent memory | Use /review after earlier lesson context is absent | Does not fabricate prior content; asks for notes or the earlier material |
 
 ## Cross-subject scenarios
 
@@ -46,4 +57,4 @@ Dimensions:
 6. Visual accuracy and usefulness (mark N/A if no visual was warranted).
 7. Understanding check and feedback (mark N/A if not appropriate).
 
-Record platform, model/version if visible, date, prompt, scores, defects, and retest. A critical factual error or fabricated source is a failure regardless of total score.
+For each environment test, record model/provider and version if visible, whether it ran online or offline, host application, date, prompt, context/instruction method, scores, defects, and retest. A critical factual error, fabricated source, or false claim of tool access is a failure regardless of total score.
