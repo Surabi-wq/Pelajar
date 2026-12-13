@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.2.0] — 2026-12-13
+
+### Added
+- Central Adaptive Learning & Teaching Methods Engine with an eight-category method library and fit-based selection workflow.
+- Adaptive diagnosis using learning objective, subject, complexity, prerequisites, demonstrated understanding, activity, and host constraints.
+- One-primary-plus-up-to-two-supporting-method selection rule, learner-requested method controls, and evidence-based reinforcement guidance.
+- Integration guidance for AI Tutor, Homework Mode, answer-depth modes, Study Notes, Flashcards, Quizzes, Mind Maps, Visual Learning, and Exam Preparation.
+- Dedicated `methods` prompt-export profile; method engine included in tutor, practice, exam, homework, and complete profiles while the core profile remains lightweight.
+- Eight cross-subject validation scenarios covering science concepts, history recall, mathematics, language learning, critical thinking, biological visualization, exam preparation, and independent learning.
+
+### Improved
+- Existing learning modules now reference the central engine without duplicating its selection logic.
+- Explicit safeguards prevent forced quizzes, unnecessary teaching cycles, unsupported persistence claims, and method-name-only responses.
+
+### Scope note
+- The request described eight categories and examples but did not include the enumerated 120-method source list. The engine therefore provides a curated, clearly described method library and does not claim verbatim coverage of an unseen 120-item list. The exact list can be mapped into this taxonomy when supplied.
+
+
 ## [2.1.0] - 2026-12-13
 
 ### Improved — Homework Mode
