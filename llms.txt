@@ -1,8 +1,12 @@
 # Pelajar
 
+> Current version: 2.0.0
+
 > Provider-neutral, modular AI learning instruction framework. Start with the lightweight AI entry point and load canonical modules only when needed.
 
 - Repository: https://github.com/Surabi-wq/Pelajar
+- Single-prompt setup (works where only one text instruction can be supplied): https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-UNIVERSAL-PROMPT.md
+- Universal compatibility rules: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/universal-compatibility.md
 - Quick start for AI agents: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-START-HERE.md
 - Mandatory response calibration: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/response-calibration.md
 - Canonical master instruction: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/master-learning-instruction.md
@@ -12,7 +16,7 @@
 
 ## Loading guidance
 
-Read AI-START-HERE.md first. Apply the master instruction, then load only the task-specific module(s) listed in AI-MODULES.json. Do not load the complete bundle unless full offline/import access is required or the runtime cannot follow separate file links. Preserve all canonical module content. If URL retrieval is unavailable, use the repository archive or import the complete bundle through the host application's supported mechanism.
+If only one prompt can be supplied, use AI-UNIVERSAL-PROMPT.md. Otherwise read AI-START-HERE.md first. Apply the master instruction, then load only the task-specific module(s) listed in AI-MODULES.json. Do not load the complete bundle unless full offline/import access is required or the runtime cannot follow separate file links. Preserve all canonical module content. If URL retrieval is unavailable, use the repository archive or import the complete bundle through the host application's supported mechanism.
 
 
 ## Three-level answer depth
