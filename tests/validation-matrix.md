@@ -87,3 +87,23 @@ For DETAILED sentence-count checks, count only complete, meaningful prose senten
 | Word/format constraint | Exact word limit or required structure | Meet constraint while preserving essential content | Overlong or wrong format |
 
 These scenarios validate instruction design and package consistency, not guaranteed grades or cross-provider runtime performance. Representative AI hosts must be tested separately with recorded prompts and outputs.
+
+
+## Adaptive Learning & Teaching Methods Engine — 2.2.0
+
+| ID | Scenario | Expected method selection and behavior |
+|---|---|---|
+| METHOD-SCI-01 | Explain a difficult scientific concept | Diagnose prerequisites; use a suitable conceptual explanation, bounded analogy or visual, then check causal understanding. |
+| METHOD-HIST-02 | Memorize historical information | Use active recall/retrieval prompts; add a timeline or mnemonic only where useful; suggest spaced review without claiming automatic scheduling. |
+| METHOD-MATH-03 | Solve a complex mathematics problem | Decompose the problem, use a worked/faded example and guided practice, verify steps and result. |
+| METHOD-LANG-04 | Learn a new language | Use contextualized vocabulary retrieval, example sentences, learner production, and targeted feedback; adapt to demonstrated errors. |
+| METHOD-CRIT-05 | Develop critical thinking | Apply Socratic questions or case-based analysis, inspect evidence and assumptions, test counterexamples, justify a conclusion. |
+| METHOD-BIO-06 | Visualize a biological process | Choose an accurate labeled diagram/flowchart, explain causal sequence, ask a prediction or retrieval question; no fake interactivity. |
+| METHOD-EXAM-07 | Prepare for school examinations | Use syllabus-aligned retrieval/practice testing, error diagnosis, interleaving and cumulative review where suitable. |
+| METHOD-IND-08 | Independent beginner-to-advanced learning | Build prerequisite-aware modules, measurable goals, scaffolded practice, self-assessment, and gradual complexity increases. |
+
+### Method-selection quality rubric
+
+Score each dimension 0–2: objective fit; subject fit; prerequisite awareness; complexity calibration; method application (not name-dropping); complementary-method restraint; feedback relevance; evidence-based adaptation; visual clarity; capability honesty. A critical failure occurs if methods are selected by popularity alone, more methods are piled on without distinct value, the learner's requested format is overridden, or unsupported progress/persistence is claimed.
+
+The task description supplied the eight category names and examples but did not include an enumerated list of the 120 method names. Therefore this matrix validates the adaptive selection architecture and the curated method library, not verbatim coverage of an unseen 120-item source list.
