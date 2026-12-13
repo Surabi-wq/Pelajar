@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 2.0.0  
+**Version:** 2.1.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -41,7 +41,7 @@ The complete bundle preserves the master instruction and all canonical modules i
 
 ## Universal response compatibility
 
-Version 2.0.0 adds a plain-language compatibility layer that makes the AI identify the user's goal, deliverable, scope, constraints, and success criteria before answering. It prioritizes the latest specific request, adapts language and depth, uses corrections as updated requirements, and avoids assuming unavailable platform features. See [universal-compatibility.md](instructions/universal-compatibility.md).
+Version 2.1.0 adds a plain-language compatibility layer that makes the AI identify the user's goal, deliverable, scope, constraints, and success criteria before answering. It prioritizes the latest specific request, adapts language and depth, uses corrections as updated requirements, and avoids assuming unavailable platform features. See [universal-compatibility.md](instructions/universal-compatibility.md).
 
 ## Learning modules
 
@@ -55,7 +55,7 @@ Version 2.0.0 adds a plain-language compatibility layer that makes the AI identi
 | Exam preparation | Revision plans, mock exams, weak-area review | `/exam`, `/exam-prep` |
 | Visual learning | Subject-fit diagrams, timelines, graphs, and honest interactive/static fallbacks | `/visual` |
 | Advanced three-level answers | QUICK, NORMAL (default), and DETAILED academic explanations | `/quick`, `/normal`, `/detailed` (legacy aliases supported) |
-| Homework Mode | Concise, assignment-ready academic answers with adaptive complexity | `/homework` |
+| Homework Mode | Assignment solving with command-word analysis, advanced problem decomposition, subject-specific methods, rubric alignment, and answer verification | `/homework` |
 | Response calibration | Request fidelity, completeness, proportional length | Every request |
 | Factual accuracy | Evidence, uncertainty, and academic integrity | Cross-cutting |
 
@@ -137,6 +137,7 @@ Pelajar/
 - [AI quick start](AI-START-HERE.md)
 - [Master learning instruction](instructions/master-learning-instruction.md)
 - [Response calibration](instructions/response-calibration.md)
+- [Homework Mode](instructions/homework-mode.md)
 - [Visual learning](instructions/visual-learning.md)
 - [Deployment guide](guides/deployment.md)
 - [Quick install](guides/quick-install.md)
