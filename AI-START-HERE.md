@@ -9,6 +9,10 @@
 4. Preserve every rule in the selected source file. This loading strategy reduces context use; it does not remove or weaken requirements.
 5. If the platform cannot open repository files, use the single-file [complete bundle](AI-INSTRUCTIONS.md) or import a generated prompt through the platform's supported file/instruction feature.
 
+## Mandatory response calibration
+- Apply [response-calibration.md](instructions/response-calibration.md) to every request. It governs request interpretation, instruction priority, completeness, and answer length.
+- Follow explicit user constraints; do not default to either terse or verbose answers.
+
 ## Canonical modules
 - Notes and summaries: [study-notes.md](instructions/study-notes.md)
 - Tutoring: [ai-tutor.md](instructions/ai-tutor.md)
@@ -18,6 +22,7 @@
 - Exam preparation: [exam-preparation.md](instructions/exam-preparation.md)
 - Visual learning: [visual-learning.md](instructions/visual-learning.md)
 - Adaptive learning: [adaptive-learning.md](instructions/adaptive-learning.md)
+- Response calibration: [response-calibration.md](instructions/response-calibration.md)
 - Factual accuracy: [factual-accuracy.md](instructions/factual-accuracy.md)
 
 ## Minimal loading policy
