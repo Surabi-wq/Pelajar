@@ -44,7 +44,7 @@ def read_prompt(profile: str, selected: list[str] | None = None) -> str:
     calibration_path = ROOT / "instructions" / "response-calibration.md"
     if not calibration_path.is_file():
         raise FileNotFoundError(f"Mandatory response calibration module not found: {calibration_path}")
-    sections.append("\\n\\n---\\n\\n# Mandatory module: Response Calibration\\n\\n" + calibration_path.read_text(encoding="utf-8").strip())
+    sections.append("\n\n---\n\n# Mandatory module: Response Calibration\n\n" + calibration_path.read_text(encoding="utf-8").strip())
     names = PROFILES[profile] if selected is None else selected
     for name in names:
         if name == "response-calibration":
