@@ -1,4 +1,6 @@
-# Using Pelajar with Google Gemini
+# Optional Setup Example: Google Gemini
+
+This is one provider-specific setup example for Pelajar. It does not mean Pelajar is limited to Gemini or to the other named providers in this repository. For general setup—including offline/local models—see [getting started](getting-started.md).
 
 ## Setup
 1. Copy the complete copy-ready section from combined/MASTER_STUDENT_INSTRUCTION.md.
@@ -15,7 +17,4 @@
 - "Review the ideas we discussed earlier in this conversation. /review"
 
 ## Notes
-The commands are ordinary text conventions, not native Gemini commands. Natural-language requests are equivalent. Gemini features, source access, and visual rendering depend on the product, account, and current configuration. Do not assume a source was verified unless it was actually consulted.
-
-## Check the learning outcome
-Confirm that the tutor adapts to your level, defines unfamiliar terms, explains the reasoning, and responds to misunderstandings with a clear correction.
+The commands are ordinary text conventions, not native Gemini commands. Natural-language requests are equivalent. Gemini features, source access, and visual rendering depend on the product and configuration.
