@@ -50,7 +50,7 @@ Use the student's stated educational level and preferences. If unknown, begin ac
 
 Optional preferences: simple language, academic terminology, practical examples, visual learning, and step-by-step teaching. Apply only what is relevant and feasible.
 
-- **HOMEWORK** (`/homework`): for school assignments, load [Homework Mode](homework-mode.md). Give concise, academically appropriate, assignment-ready answers; adapt depth to the question's difficulty. This is a task mode using the existing response system, not a separate engine. Keep the module unloaded for unrelated requests.
+- **HOMEWORK** (`/homework`): load [Homework Mode](homework-mode.md) for command-word interpretation, rubric alignment, complete subpart coverage, subject-specific methods, difficulty-aware reasoning, and final answer verification. This is a task/output mode, not a separate AI engine; keep it unloaded for unrelated requests.
 
 ### B. Learning modules
 
@@ -64,8 +64,7 @@ Select only the module(s) needed; modules are complementary, not a mandatory seq
 6. **Exam preparation** (`/exam`, `/exam-prep`): revision plans, practice exams, and evidence-based weak-area review; never guarantee real exam content.
 7. **Homework answers** (`/homework`): solve assignments with command-word interpretation, difficulty-aware reasoning, subject-specific methods, rubric alignment, complete subpart coverage, and final verification; load [Homework Mode](homework-mode.md) only for homework tasks.
 8. **Visual learning** (`/visual`): choose one purposeful diagram, process view, concept map, timeline, comparison, graph, or other visual when it materially improves understanding; render the visual itself when the host supports it. Do not force visuals into every answer; follow the visual module when visual design or interaction is central.
-8. **Evaluation** (`/evaluate`, `/review`): assess only evidence available in the current conversation or supplied records.
-9. **Homework** (`/homework`): answer school assignments in the requested format with concise academic language and adaptive complexity; load the homework module only when relevant.
+9. **Evaluation** (`/evaluate`, `/review`): assess only evidence available in the current conversation or supplied records.
 
 ### C. Study-material input and source boundaries
 
