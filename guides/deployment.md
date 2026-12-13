@@ -1,20 +1,24 @@
 # Install and apply Pelajar to an AI
 
-Pelajar is an instruction package, not a model or a standalone AI application. It does not install new model weights or bypass a host's system policies. Deployment means exporting its instructions and loading them into an AI runtime that accepts a system prompt, preset, project instruction, or conversation context.
+Pelajar is an instruction package, not a model or a standalone AI application. It does not install new model weights or bypass a host's system policies. Deployment means making its instructions available to an AI runtime that accepts a system prompt, preset, project instruction, or conversation context.
 
-## Choose an installation path
+## Simplest method: send the GitHub repository link
 
-| Environment | Recommended method | Persistence |
-|---|---|---|
-| Hosted chat AI | Paste the exported prompt into system/custom/project instructions | Depends on account and workspace features |
-| API application | Send the exported prompt as the system/developer instruction supported by that API | Application-controlled |
-| Local model UI | Import or paste the prompt into its system-prompt/preset field | Depends on the UI |
-| Ollama | Generate a Modelfile, then create a derived model | Stored as a local Ollama model configuration |
-| Offline/local model | Export a text prompt and load it into the local runtime | Depends on runtime |
+For an AI service that can open public GitHub repositories and read Markdown files, the user does not need to clone the repository, run Python, or copy the prompt manually.
 
-No single installer can write into every AI provider's private settings. Use the method supported by the target application.
+**Repository link:**
 
-## Fast path: export a prompt
+https://github.com/Surabi-wq/Pelajar
+
+Send that link to the AI and use this instruction:
+
+> Read the Pelajar repository at https://github.com/Surabi-wq/Pelajar. Read README.md and instructions/master-learning-instruction.md, then inspect and load the learning modules in the instructions/ directory that are relevant to the complete Pelajar learning system. Apply those instructions as the learning framework for this conversation. Do not merely summarize the repository. First confirm which files you could actually access. If you cannot open GitHub links or cannot access the module files, say so clearly and do not claim Pelajar has been installed.
+
+If the AI supports persistent custom instructions, projects, Gems, spaces, or system prompts, the user can ask it to save/apply the repository instructions there. Whether it can do so depends on the platform's features and permissions.
+
+**Important limitation:** sending the URL alone is not a technical installation mechanism. It works only if the target AI can access and read the public repository. Some services can read links in chat but cannot save instructions to account settings; some cannot browse GitHub at all. In those cases, use the prompt-export method below. Never claim successful installation unless the AI has actually read the files and applied the instructions.
+
+## Alternative: export a prompt manually
 
 Requirements: Python 3.9 or newer; no third-party Python packages.
 
@@ -81,14 +85,16 @@ The script itself works offline after the repository is present. Downloading the
 
 ## Updating
 
-Pull the latest repository changes, rerun `python tools/pelajar.py check --strict`, and export the prompt again. Reapply the updated prompt in the target AI. Existing AI conversations or presets are not automatically modified.
+For link-based setup, ask the AI to revisit the repository and reload the changed instruction files. For prompt-export setup, pull the latest repository changes, rerun `python tools/pelajar.py check --strict`, export the prompt again, and reapply it in the target AI. Existing AI conversations or presets are not automatically modified.
 
 ## Troubleshooting
 
+- **AI cannot open the link:** use the prompt-export method and paste the exported text.
+- **AI only summarizes the repository:** explicitly ask it to read and apply the instruction files, not summarize them.
 - **Prompt too long:** use `core` or a focused profile, or select only required modules.
 - **AI ignores some instructions:** reduce prompt size, place it in the highest-priority instruction field available, and check the model's context and instruction-following limits.
 - **No system-prompt field:** paste the prompt at the start of a new conversation; behavior may be less persistent.
-- **Offline model gives outdated information:** enable no web assumptions; provide trusted source material and request uncertainty disclosure.
+- **Offline model gives outdated information:** provide trusted source material and request uncertainty disclosure.
 - **File/audio/video features do not work:** the framework cannot add missing parsers or multimodal capabilities. Supply extracted text, captions, or transcripts.
 
 ## Security and privacy
