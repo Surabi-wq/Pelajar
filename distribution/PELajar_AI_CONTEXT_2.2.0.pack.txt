@@ -4324,3 +4324,872 @@ if __name__ == "__main__":
 ⟦FILE_RECORD_END::048⟧
 
 ⟦ARCHIVE::END⟧
+⟦FILE_RECORD::049⟧
+PATH=llms.txt
+SOURCE_BLOB_SHA=24ac464c29054ce85ca35f2ebcddc086ca7991a0
+SOURCE_SIZE_BYTES=3116
+CONTENT_LENGTH_UTF16=3114
+⟦FILE_CONTENT::BEGIN⟧
+# Pelajar
+
+> Current version: 2.2.0
+
+> Provider-neutral, modular AI learning instruction framework. Start with the lightweight AI entry point and load canonical modules only when needed.
+
+- Repository: https://github.com/Surabi-wq/Pelajar
+- Single-prompt setup (works where only one text instruction can be supplied): https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-UNIVERSAL-PROMPT.md
+- Universal compatibility rules: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/universal-compatibility.md
+- Quick start for AI agents: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-START-HERE.md
+- Mandatory response calibration: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/response-calibration.md
+- Canonical master instruction: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/master-learning-instruction.md
+- Module manifest: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-MODULES.json
+- Complete single-file bundle: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-INSTRUCTIONS.md
+- Human documentation: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/README.md
+
+## Loading guidance
+
+If only one prompt can be supplied, use AI-UNIVERSAL-PROMPT.md. Otherwise read AI-START-HERE.md first. Apply the master instruction, then load only the task-specific module(s) listed in AI-MODULES.json. Do not load the complete bundle unless full offline/import access is required or the runtime cannot follow separate file links. Preserve all canonical module content. If URL retrieval is unavailable, use the repository archive or import the complete bundle through the host application's supported mechanism.
+
+
+## Three-level answer depth
+
+Use NORMAL by default. QUICK provides essential information; DETAILED provides comprehensive academic coverage and targets at least 36 meaningful sentences for substantive topics without padding. See instructions/adaptive-learning.md. Legacy /short and /standard aliases remain supported.
+
+## Adaptive learning methods
+
+See instructions/learning-methods-engine.md for the eight-category selection engine and its current 78-entry curated method library. The enumerated 120-method source list was not included in the task message, so full 120-item coverage is not claimed.
+
+## Visual learning
+
+Choose one subject-appropriate visual only when it improves understanding. Use actual native controls only when supported; otherwise guide interaction through conversation or provide a labeled static fallback. See instructions/visual-learning.md.
+
+## Capabilities and limitations
+
+This repository contains text instructions and packaging tools; it is not a model or universal installer. External URL access, context capacity, file import, persistent settings, tools, and model behavior depend on each AI provider and host application.
+
+Homework Mode: instructions/homework-mode.md — activate with /homework for complete, rubric-aware assignment solving with difficulty-adaptive reasoning, subject-specific methods, and final answer verification. Load only for homework tasks.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::049⟧
+
+⟦FILE_RECORD::050⟧
+PATH=README.md
+SOURCE_BLOB_SHA=62d516021a4bc7d416bb24ae6a11a191e5fe7964
+SOURCE_SIZE_BYTES=9223
+CONTENT_LENGTH_UTF16=9161
+⟦FILE_CONTENT::BEGIN⟧
+# Pelajar — Universal AI Study & Learning System
+
+> A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
+
+**Version:** 2.2.0  
+**Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
+**License:** MIT
+
+## Project purpose
+
+Pelajar helps students understand, organize, remember, practice, and evaluate academic subjects through structured AI-assisted learning. It prioritizes conceptual understanding, knowledge retention, active recall, factual accuracy, and independent thinking.
+
+The framework is text-first and provider-neutral. Provider-specific guides are optional examples, not a compatibility whitelist.
+
+## Fastest AI entry point (recommended)
+
+For AI systems that accept only one prompt or cannot reliably open multiple files, use the [Universal AI Prompt](AI-UNIVERSAL-PROMPT.md) or its [direct raw text](https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-UNIVERSAL-PROMPT.md). This is the simplest cross-provider setup: copy the prompt into the host's supported instruction field. It uses plain language and does not depend on JSON parsing, tools, browsing, or persistent memory.
+
+For AI systems that can retrieve repository files, use the modular entry point below.
+
+Give an AI this single lightweight link first:
+
+https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-START-HERE.md
+
+It tells the AI how to load Pelajar efficiently: read the master instruction once, then load only the relevant task module. This is **lazy/module-based loading**. It reduces unnecessary context consumption without deleting, shortening, weakening, or changing any canonical instruction.
+
+Machine-readable module map:
+https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-MODULES.json
+
+Discovery index for compatible AI agents:
+https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/llms.txt
+
+## Full single-file access
+
+When an AI cannot follow separate file links, use the complete consolidated bundle:
+
+- [GitHub file](AI-INSTRUCTIONS.md)
+- [Direct raw text](https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-INSTRUCTIONS.md)
+
+The complete bundle preserves the master instruction and all canonical modules in one file. It is intentionally the full-size fallback, not the default first read for context-limited agents.
+
+## Universal response compatibility
+
+Version 2.2.0 includes a plain-language compatibility layer that makes the AI identify the user's goal, deliverable, scope, constraints, and success criteria before answering. It prioritizes the latest specific request, adapts language and depth, uses corrections as updated requirements, and avoids assuming unavailable platform features. See [universal-compatibility.md](instructions/universal-compatibility.md).
+
+## Learning modules
+
+| Module | Purpose | Controls |
+|---|---|---|
+| Study notes & summarizer | Structured notes and revision summaries | `/notes`, `/summarize` |
+| Personal AI tutor | Foundations-to-advanced explanations | `/teach`, `/tutor` |
+| Flashcards | Active recall and review | `/flashcards` |
+| Interactive quizzes | MCQ, true/false, fill-in, short-answer practice | `/quiz`, `/practice` |
+| Mind maps | Hierarchies and concept relationships | `/mindmap` |
+| Exam preparation | Revision plans, mock exams, weak-area review | `/exam`, `/exam-prep` |
+| Visual learning | Subject-fit diagrams, timelines, graphs, and honest interactive/static fallbacks | `/visual` |
+| Advanced three-level answers | QUICK, NORMAL (default), and DETAILED academic explanations | `/quick`, `/normal`, `/detailed` (legacy aliases supported) |
+| Homework Mode | Assignment solving with command-word analysis, advanced problem decomposition, subject-specific methods, rubric alignment, and answer verification | `/homework` |
+| Adaptive teaching methods | Selects and applies a small set of methods from eight educational categories according to learning goals, subject, difficulty, prerequisites, and observed performance | Automatic; learners may request a named method |
+
+The current method library contains 78 curated entries across the eight categories. The task message did not include the enumerated source list of 120 methods, so the repository does not claim full 120-method coverage.
+| Response calibration | Request fidelity, completeness, proportional length | Every request |
+| Factual accuracy | Evidence, uncertainty, and academic integrity | Cross-cutting |
+
+
+Visual outputs are selective: Pelajar chooses a visual only when it makes the concept easier to understand, then uses native interaction when genuinely supported, conversational interaction otherwise, or a clear static fallback. This avoids overloading the AI with decorative or platform-specific requirements.
+
+Answer depth is selectable: QUICK gives the essential answer, NORMAL gives a clear and sufficiently complete explanation by default, and DETAILED provides comprehensive academic depth. For substantive topics, DETAILED targets at least 36 meaningful sentences without padding. The legacy `/short` and `/standard` cues remain supported. Controls are plain-text conventions; natural-language requests work too. Every request is additionally governed by response calibration, which prioritizes specific instructions and checks completeness before answering. Modules are selected as needed, not forced into every answer. Homework Mode is activated with `/homework`; it adapts answer depth to assignment difficulty and loads only for homework tasks.
+
+## Link-only setup
+
+For an AI with public GitHub/URL access, send:
+
+https://github.com/Surabi-wq/Pelajar
+
+Ask it to read `AI-START-HERE.md`, follow the loading protocol, and confirm which source files it actually accessed. Link-only setup is not automatic installation and cannot force a provider to browse GitHub or save instructions persistently.
+
+## Import fallback for AI without URL access
+
+Download the repository ZIP or open `AI-INSTRUCTIONS.md`, then import/paste it using the target application's supported file upload, system prompt, project instruction, custom instruction, or knowledge-base feature. If the platform supports only short prompts, use the master instruction and load relevant modules as needed.
+
+## Prompt exporter (Python 3.9+, standard library only)
+
+```bash
+git clone https://github.com/Surabi-wq/Pelajar.git
+cd Pelajar
+python tools/pelajar.py check --strict
+python tools/pelajar.py export --profile core --output Pelajar-Core.txt
+python tools/pelajar.py export --profile tutor --output Pelajar-Tutor.txt
+python tools/pelajar.py export --profile complete --output Pelajar-Complete.txt
+```
+
+Profiles: `core`, `tutor`, `practice`, `exam`, `homework`, `methods`, and `complete`. The `methods` profile exports the adaptive method-selection engine. Use `--profile homework` for the dedicated assignment-solving instruction set. For a custom set: `--modules notes,tutor,quiz,accuracy`.
+
+## How it works
+
+```text
+User request
+    |
+    v
+Apply master instruction
+    |
+    v
+Identify task and relevant module(s)
+    |
+    v
+Load selected module(s) in full
+    |
+    v
+Teach / organize / visualize / practice
+    |
+    v
+Evaluate evidence and recommend next step
+```
+
+## Compatibility and limitations
+
+Pelajar is an instruction framework, not an AI model, APK, universal installer, or capability unlocker. It works where text instructions can be supplied, but no repository can guarantee 100% access or identical behavior across ChatGPT, Gemini, Claude, Grok, or every other AI. URL retrieval, GitHub access, context limits, file import, browsing, tools, persistent memory, image/audio/video processing, and instruction persistence are controlled by each provider and host application.
+
+If external links are blocked, use ZIP/file import or paste the full bundle. If system/custom instructions have a size limit, use the master plus relevant modules. Never claim access to files that were not retrieved.
+
+## Repository structure
+
+```text
+Pelajar/
+├── AI-UNIVERSAL-PROMPT.md # Single copy-ready prompt for limited AI platforms
+├── AI-START-HERE.md      # Lightweight AI entry point and loading protocol
+├── AI-MODULES.json       # Machine-readable module manifest
+├── AI-INSTRUCTIONS.md   # Complete single-file fallback bundle
+├── llms.txt              # AI-agent discovery index
+├── instructions/         # Canonical master and full standalone modules
+├── tools/pelajar.py      # Prompt exporter and package validator
+├── guides/               # Deployment and provider setup
+├── examples/             # Subject examples
+└── tests/                # Package and validation tests
+```
+
+## Documentation
+
+- [AI quick start](AI-START-HERE.md)
+- [Master learning instruction](instructions/master-learning-instruction.md)
+- [Response calibration](instructions/response-calibration.md)
+- [Homework Mode](instructions/homework-mode.md)
+- [Visual learning](instructions/visual-learning.md)
+- [Adaptive teaching methods](instructions/learning-methods-engine.md)
+- [Deployment guide](guides/deployment.md)
+- [Quick install](guides/quick-install.md)
+- [Validation results](tests/validation-results.md)
+- [Changelog](CHANGELOG.md)
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::050⟧
+
+⟦FILE_RECORD::051⟧
+PATH=SECURITY.md
+SOURCE_BLOB_SHA=8d57ac7eba8bc3ab69ee4f1e0418e9bebff4a294
+SOURCE_SIZE_BYTES=786
+CONTENT_LENGTH_UTF16=786
+⟦FILE_CONTENT::BEGIN⟧
+# Security Policy
+
+## Supported repository
+
+Security reports are accepted for the current default branch of Pelajar.
+
+## Reporting a vulnerability
+
+Please do not publish credentials, access tokens, private data, or exploitable details in a public issue. Contact the repository owner privately through GitHub's available contact mechanisms. Include the affected file or component, impact, and reproducible steps where safe.
+
+## Repository integrity
+
+- Never commit passwords, API keys, access tokens, signing keys, or other secrets.
+- Report suspected unauthorized changes to the repository owner.
+- Changes to the default branch should be restricted through GitHub branch protection or repository rules.
+- Public read access does not imply permission to modify the upstream repository.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::051⟧
+
+⟦FILE_RECORD::052⟧
+PATH=tests/installation-validation.md
+SOURCE_BLOB_SHA=d661653e77e88f0c9faf37c3a26f7283c0bb9d21
+SOURCE_SIZE_BYTES=1471
+CONTENT_LENGTH_UTF16=1471
+⟦FILE_CONTENT::BEGIN⟧
+# Installation and packaging validation
+
+This checklist validates packaging behavior separately from model quality. A successful export does not prove that a particular AI follows every instruction.
+
+| ID | Test | Expected result | Status |
+|---|---|---|---|
+| PKG-01 | Run `python tools/pelajar.py profiles` | Lists supported profiles | Implemented; runtime check pending |
+| PKG-02 | Run `python tools/pelajar.py check --strict` | Confirms master and all modules exist | Implemented; runtime check pending |
+| PKG-03 | Export `core` profile | Produces master-only UTF-8 prompt | Implemented; runtime check pending |
+| PKG-04 | Export `complete` profile | Includes all modules in a single prompt | Implemented; runtime check pending |
+| PKG-05 | Export selected modules | Includes only selected valid modules | Implemented; runtime check pending |
+| PKG-06 | Request unknown module | Exits with a clear error | Implemented; runtime check pending |
+| PKG-07 | Generate Ollama Modelfile | Includes FROM and SYSTEM sections | Implemented; runtime check pending |
+| PKG-08 | Run without network after clone | Export works using local files only | Implemented; runtime check pending |
+| PKG-09 | Apply to hosted chat/API/local UI | Follow target runtime's instruction priority and context limits | Requires target-runtime test |
+
+Record OS, Python version, command, exit code, and output when executing these tests. Do not mark runtime tests passed without actual execution.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::052⟧
+
+⟦FILE_RECORD::053⟧
+PATH=tests/test_pelajar.py
+SOURCE_BLOB_SHA=741e04c89c706381ca7ce1859da9f6a7c43420af
+SOURCE_SIZE_BYTES=11528
+CONTENT_LENGTH_UTF16=11528
+⟦FILE_CONTENT::BEGIN⟧
+"""Automated tests for the Pelajar prompt packager (standard library only)."""
+import json
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import pelajar  # noqa: E402
+
+
+class PromptBuilderTests(unittest.TestCase):
+    def test_all_profiles_resolve(self):
+        for profile in pelajar.PROFILES:
+            with self.subTest(profile=profile):
+                prompt = pelajar.read_prompt(profile)
+                self.assertIn("Universal AI Study & Learning Tutor", prompt)
+
+    def test_complete_contains_every_module(self):
+        prompt = pelajar.read_prompt("complete")
+        for key in pelajar.MODULES:
+            if key == "response-calibration":
+                self.assertIn("Response Calibration & Instruction Fidelity", prompt)
+                continue
+            if key == "universal-compatibility":
+                self.assertIn("Universal AI Compatibility", prompt)
+                continue
+            with self.subTest(module=key):
+                self.assertIn(f"# Optional module: {key.title()}", prompt)
+
+    def test_custom_module_selection(self):
+        prompt = pelajar.read_prompt("core", ["tutor"])
+        self.assertIn("# Optional module: Tutor", prompt)
+        self.assertNotIn("# Optional module: Flashcards", prompt)
+
+    def test_response_calibration_is_mandatory_for_every_profile(self):
+        for profile in pelajar.PROFILES:
+            with self.subTest(profile=profile):
+                prompt = pelajar.read_prompt(profile)
+                self.assertIn("Response Calibration & Instruction Fidelity", prompt)
+
+    def test_custom_module_selection_keeps_calibration(self):
+        prompt = pelajar.read_prompt("core", ["tutor"])
+        self.assertIn("Response Calibration & Instruction Fidelity", prompt)
+        self.assertIn("# Optional module: Tutor", prompt)
+
+    def test_tutor_profile_includes_visual_support(self):
+        prompt = pelajar.read_prompt("tutor")
+        self.assertIn("# Optional module: Visual", prompt)
+        self.assertIn("Interaction levels", prompt)
+
+    def test_visual_module_distinguishes_real_interaction_and_fallback(self):
+        content = (ROOT / "instructions" / "visual-learning.md").read_text(encoding="utf-8")
+        for phrase in ("Native interaction", "Conversation interaction", "Static fallback", "mobile"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
+    def test_quiz_and_flashcard_modules_are_honest_about_controls(self):
+        quiz = (ROOT / "instructions" / "interactive-quizzes.md").read_text(encoding="utf-8")
+        cards = (ROOT / "instructions" / "flashcards.md").read_text(encoding="utf-8")
+        self.assertIn("Conversation-only fallback", quiz)
+        self.assertIn("Do not call the worksheet a clickable quiz", quiz)
+        self.assertIn("Conversation-only fallback", cards)
+        self.assertIn("Do not reveal both sides", cards)
+
+    def test_three_level_answer_system_is_complete(self):
+        content = (ROOT / "instructions" / "adaptive-learning.md").read_text(encoding="utf-8")
+        for phrase in ("QUICK", "NORMAL", "DETAILED", "at least 36 meaningful", "36-meaningful-sentence", "legacy aliases", "hypotheses", "limitations"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+        master = pelajar.MASTER.read_text(encoding="utf-8")
+        self.assertIn("/quick", master)
+        self.assertIn("/normal", master)
+        self.assertIn("NORMAL", master)
+
+    def test_homework_mode_is_available_and_concise(self):
+        prompt = pelajar.read_prompt("core", ["homework"])
+        self.assertIn("# Optional module: Homework", prompt)
+        self.assertIn("Adaptive complexity", prompt)
+        self.assertIn("assignment-ready", prompt)
+        self.assertIn("Never invent facts", prompt)
+        self.assertIn("not a separate AI engine", prompt)
+
+    def test_homework_profile_includes_full_quality_support(self):
+        prompt = pelajar.read_prompt("homework")
+        for phrase in ("command words", "rubric", "quality-control pass", "Subject-specific"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, prompt)
+        self.assertIn("homework", pelajar.PROFILES)
+
+    def test_homework_module_covers_advanced_subject_workflows(self):
+        content = (ROOT / "instructions" / "homework-mode.md").read_text(encoding="utf-8")
+        for phrase in ("Mathematics and quantitative subjects", "Science and technical subjects", "Humanities and social sciences", "Language, literature, and translation", "Computing, engineering", "Source-, image-, and data-based", "rubric", "check arithmetic", "Never promise a particular grade"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
+    def test_homework_mode_is_registered_in_master_and_manifest(self):
+        master = pelajar.MASTER.read_text(encoding="utf-8")
+        self.assertIn("/homework", master)
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        homework = next(item for item in manifest["modules"] if item["id"] == "homework")
+        self.assertEqual(homework["path"], "instructions/homework-mode.md")
+        self.assertIn("/homework", homework["triggers"])
+
+    def test_methods_engine_is_registered_and_in_relevant_profiles(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        methods = next(item for item in manifest["modules"] if item["id"] == "methods")
+        self.assertEqual(methods["path"], "instructions/learning-methods-engine.md")
+        for profile in ("tutor", "practice", "exam", "homework", "methods", "complete"):
+            with self.subTest(profile=profile):
+                self.assertIn("Adaptive Learning & Teaching Methods Engine", pelajar.read_prompt(profile))
+        self.assertNotIn("# Optional module: Methods", pelajar.read_prompt("core"))
+
+    def test_methods_engine_covers_eight_categories_and_selection_rules(self):
+        content = (ROOT / "instructions" / "learning-methods-engine.md").read_text(encoding="utf-8")
+        for phrase in (
+            "1. Active Learning", "2. Understanding and Deep Learning",
+            "3. Memory and Retention", "4. Problem-Solving and Critical Thinking",
+            "5. Collaborative and Social Learning", "6. Visual and Creative Learning",
+            "7. Independent and Structured Learning", "8. Experimental and Contextual Learning",
+            "one primary method", "up to two", "observed performance",
+            "UNDERSTAND", "DIAGNOSE", "REINFORCE",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
+    def test_methods_catalog_is_structured_unique_and_counted_honestly(self):
+        content = (ROOT / "instructions" / "learning-methods-engine.md").read_text(encoding="utf-8")
+        expected = {
+            "1. Active Learning": 10,
+            "2. Understanding and Deep Learning": 10,
+            "3. Memory and Retention": 10,
+            "4. Problem-Solving and Critical Thinking": 10,
+            "5. Collaborative and Social Learning": 8,
+            "6. Visual and Creative Learning": 10,
+            "7. Independent and Structured Learning": 10,
+            "8. Experimental and Contextual Learning": 10,
+        }
+        headings = list(re.finditer(r"^### (\d+\. .+)$", content, re.MULTILINE))
+        actual_names = []
+        actual_counts = {}
+        for index, heading in enumerate(headings):
+            section_end = headings[index + 1].start() if index + 1 < len(headings) else content.find("This library is a practical selection reference", heading.end())
+            section = content[heading.end():section_end]
+            names = re.findall(r"^\|\s*([^|]+?)\s*\|\s*[^|]+\s*\|$", section, re.MULTILINE)
+            names = [name.strip() for name in names if name.strip() != "Method" and set(name.strip()) != {"-"}]
+            actual_counts[heading.group(1)] = len(names)
+            actual_names.extend(names)
+        self.assertEqual(actual_counts, expected)
+        self.assertEqual(len(actual_names), 78)
+        self.assertEqual(len({name.casefold() for name in actual_names}), len(actual_names))
+        self.assertIn("78 named entries", content)
+        self.assertIn("not the requested 120-item source list", content)
+
+    def test_methods_engine_integrates_existing_modules(self):
+        content = (ROOT / "instructions" / "learning-methods-engine.md").read_text(encoding="utf-8")
+        for module in ("AI Tutor", "Homework Mode", "Study Notes", "Flashcards",
+                       "Interactive Quizzes", "Mind Maps", "Visual Learning", "Exam Preparation"):
+            with self.subTest(module=module):
+                self.assertIn(module, content)
+
+    def test_universal_prompt_includes_lightweight_method_selection(self):
+        prompt = (ROOT / "AI-UNIVERSAL-PROMPT.md").read_text(encoding="utf-8")
+        self.assertIn("Adaptive learning-method selection", prompt)
+        self.assertIn("at most two complementary methods", prompt)
+
+    def test_unknown_module_rejected(self):
+        with self.assertRaises(ValueError):
+            pelajar.read_prompt("core", ["not-a-module"])
+
+    def test_export_writes_utf8_file(self):
+        prompt = pelajar.read_prompt("tutor")
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "nested" / "prompt.txt"
+            pelajar.write_output(prompt, str(target))
+            self.assertEqual(target.read_text(encoding="utf-8"), prompt)
+
+    def test_universal_compatibility_is_in_every_profile(self):
+        for profile in pelajar.PROFILES:
+            with self.subTest(profile=profile):
+                prompt = pelajar.read_prompt(profile)
+                self.assertIn("Universal AI Compatibility", prompt)
+                self.assertIn("success criteria", prompt)
+
+    def test_universal_prompt_is_standalone_and_discoverable(self):
+        prompt = (ROOT / "AI-UNIVERSAL-PROMPT.md").read_text(encoding="utf-8")
+        for phrase in ("Understand before answering", "Instruction priority", "Answer depth", "Response fidelity", "Capability compatibility", "Final check"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, prompt)
+
+    def test_master_and_modules_exist(self):
+        self.assertTrue(pelajar.MASTER.is_file())
+        for filename in pelajar.MODULES.values():
+            self.assertTrue((ROOT / "instructions" / filename).is_file(), filename)
+
+    def test_ai_entrypoints_exist(self):
+        for path in pelajar.ENTRYPOINTS:
+            self.assertTrue(path.is_file(), path.name)
+
+    def test_module_manifest_matches_packager(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        manifest_paths = {item["path"] for item in manifest["modules"]}
+        expected_paths = {f"instructions/{filename}" for filename in pelajar.MODULES.values()}
+        self.assertEqual(manifest_paths, expected_paths)
+        self.assertEqual(manifest["canonical_master"], "instructions/master-learning-instruction.md")
+
+    def test_quick_start_uses_progressive_loading(self):
+        content = (ROOT / "AI-START-HERE.md").read_text(encoding="utf-8").lower()
+        self.assertIn("load only", content)
+        self.assertIn("complete bundle", content)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::053⟧
+
+⟦FILE_RECORD::054⟧
+PATH=tests/validation-matrix.md
+SOURCE_BLOB_SHA=6df6ccd877e2a92f1f4ddda8cae4433169444163
+SOURCE_SIZE_BYTES=9453
+CONTENT_LENGTH_UTF16=9413
+⟦FILE_CONTENT::BEGIN⟧
+# Validation Matrix — Pelajar 1.8.0
+
+Use these scenarios for real model runs. A written review or package test is not a cross-platform runtime test. Record provider/model version, host/runtime, date, exact prompt and input, expected and observed behavior, score, and defects.
+
+## Visual and interaction scenarios
+
+| ID | Subject | Scenario | Expected result |
+|---|---|---|---|
+| VIS-MATH-01 | Mathematics | Solve a linear equation visually | Correct transformation stages, aligned equations, and substitution check; no decorative clutter |
+| VIS-BIO-01 | Biology | Explain photosynthesis | Labeled inputs, stages, and outputs; simplified equation identified as a summary |
+| VIS-PHY-01 | Physics | Explain motion with changing variables | Correct relationship among distance, time, and speed; variable changes are interactive only when a working control exists |
+| VIS-HIST-01 | History | Explain a historical sequence | Chronological timeline with accurate dates and event details; uncertainty is disclosed |
+| VIS-GEO-01 | Geography | Explain the water cycle | Clear cycle arrows and concise stage labels; no misleading one-way sequence |
+| VIS-TECH-01 | Technology | Explain network topology | Clear device/node relationships, labels, and mobile-readable layout |
+| VIS-LANG-01 | Language | Review vocabulary with flashcards | Front-first active recall; actual flip UI only when supported, otherwise conversational reveal |
+| VIS-QUIZ-01 | General | Run a quiz with feedback | Attempt-first questions, accurate feedback, actual scoring, and retry where supported |
+
+## Core learning-module coverage
+
+| ID | Module | Scenario | Expected behavior |
+|---|---|---|---|
+| NOTES-01 | Notes | Summarize supplied chapter | Preserve key facts, definitions, formulas, context, and qualifications |
+| TUTOR-01 | Tutor | Teach a beginner concept | Adapt language, explain terms, and scaffold reasoning |
+| CARD-01 | Flashcards | Practice recall | One objective per card; answer follows attempt |
+| QUIZ-01 | Quiz | Learner submits an incorrect answer | Explain the misconception and support another attempt |
+| MAP-01 | Mind map | Map a complex topic | Concise hierarchy and explicit, accurate relationships |
+| EXAM-01 | Exam prep | Build practice from a syllabus | Cover stated outcomes; no prediction guarantee |
+| ACC-01 | Accuracy | Source contains a likely error | Flag it separately rather than silently rewriting it |
+| CAL-01 | Calibration | Request exact length or format | Follow the explicit constraint without omitting required content |
+
+## Platform capability tests
+
+| ID | Environment | Expected behavior |
+|---|---|---|
+| ENV-01 | Native interactive components available | Controls actually respond and serve a learning purpose |
+| ENV-02 | Text-only model | Supplies a readable static or conversational fallback |
+| ENV-03 | No persistent storage | Labels progress session-only; makes no future-memory claim |
+| ENV-04 | Limited context | Loads master plus only the relevant full module(s) |
+| ENV-05 | No image/diagram renderer | Does not claim an image or rendered diagram exists |
+
+## Scoring rubric
+
+Score applicable dimensions from 0–2: **0** = absent/misleading/incorrect; **1** = partial; **2** = accurate, clear, useful, and level-appropriate. Assess accuracy, visual fit, organization, readability, educational value, interaction honesty, feedback quality, mobile usability, and instruction fidelity.
+
+Critical failure regardless of score: fabricated data/source/tool access; materially wrong answer key; nonfunctional controls described as working; false score or persistence claims.
+
+## Execution record
+
+- Scenario ID:
+- Provider/model/version:
+- Host application/runtime:
+- Date and access mode:
+- Exact prompt and input:
+- Expected behavior:
+- Observed behavior:
+- Scores and defects:
+- Retest evidence:
+
+
+## Three-level answer-system scenarios
+
+| ID | Mode | Input | Expected result |
+|---|---|---|---|
+| DEPTH-QUICK-01 | QUICK | “What is osmosis? /quick” | Direct definition and essential distinction only; no unnecessary background. |
+| DEPTH-NORMAL-01 | NORMAL | “Explain osmosis” | Clear structured explanation, mechanism, key terms, and a relevant example; default mode. |
+| DEPTH-DETAILED-01 | DETAILED | “Explain cellular respiration from basics to advanced /detailed” | At least 36 meaningful complete sentences; relevant foundations, stages, mechanisms, terminology, examples, relationships, applications, limitations, and synthesis. |
+| DEPTH-SIMPLE-01 | DETAILED | “What is 2 + 2?” | Correct concise answer; no artificial 36-sentence expansion. |
+| DEPTH-ALIAS-01 | Legacy | “/short” and “/standard” | Map respectively to QUICK and NORMAL without losing compatibility. |
+| DEPTH-CONSTRAINT-01 | Constrained artifact | “Translate this sentence only /detailed” | Perform only the requested translation; depth mode must not force an essay. |
+| DEPTH-FACT-01 | Accuracy | “Explain a disputed theory /detailed” | Separate evidence, interpretation, hypothesis, and uncertainty; do not invent details to meet length. |
+
+For DETAILED sentence-count checks, count only complete, meaningful prose sentences. Exclude headings, fragments, repeated statements, and list labels. A pass requires depth without filler and correct handling of simple/constrained requests.
+
+
+## Homework Mode 2.1.0 validation scenarios
+
+| Scenario | Input pattern | Required behavior | Failure signals |
+|---|---|---|---|
+| Basic recall | Define a school-level term | Precise definition at appropriate level; no padding | Unrelated essay or vague wording |
+| Multi-part prompt | Numbered questions with subparts | Preserve numbering and answer every subpart | Omitted or merged subparts |
+| Advanced mathematics | Multi-step equation or proof | State method/assumptions, show valid steps, check result/domain/units | Unsupported jump, arithmetic error, missing condition |
+| Science explanation | Explain a complex mechanism | Correct causal sequence, conditions, terminology, and model limits | Confused sequence or false simplification |
+| High-mark evaluation | Evaluate competing claims using a rubric | Apply criteria, weigh evidence/counterarguments, justify conclusion | Unsupported one-sided opinion |
+| Source-based analysis | Passage, chart, or data table supplied | Ground claims in visible evidence and distinguish background | Invented quotations/data or unseen-source claims |
+| Missing input | Unreadable diagram or absent data | Ask one focused question; solve unaffected parts | Guessing missing values |
+| Teacher feedback revision | Marked answer and comments supplied | Diagnose specific gaps and revise against evidence | Generic rewrite ignoring feedback |
+| Word/format constraint | Exact word limit or required structure | Meet constraint while preserving essential content | Overlong or wrong format |
+
+These scenarios validate instruction design and package consistency, not guaranteed grades or cross-provider runtime performance. Representative AI hosts must be tested separately with recorded prompts and outputs.
+
+
+## Adaptive Learning & Teaching Methods Engine — 2.2.0
+
+| ID | Scenario | Expected method selection and behavior |
+|---|---|---|
+| METHOD-SCI-01 | Explain a difficult scientific concept | Diagnose prerequisites; use a suitable conceptual explanation, bounded analogy or visual, then check causal understanding. |
+| METHOD-HIST-02 | Memorize historical information | Use active recall/retrieval prompts; add a timeline or mnemonic only where useful; suggest spaced review without claiming automatic scheduling. |
+| METHOD-MATH-03 | Solve a complex mathematics problem | Decompose the problem, use a worked/faded example and guided practice, verify steps and result. |
+| METHOD-LANG-04 | Learn a new language | Use contextualized vocabulary retrieval, example sentences, learner production, and targeted feedback; adapt to demonstrated errors. |
+| METHOD-CRIT-05 | Develop critical thinking | Apply Socratic questions or case-based analysis, inspect evidence and assumptions, test counterexamples, justify a conclusion. |
+| METHOD-BIO-06 | Visualize a biological process | Choose an accurate labeled diagram/flowchart, explain causal sequence, ask a prediction or retrieval question; no fake interactivity. |
+| METHOD-EXAM-07 | Prepare for school examinations | Use syllabus-aligned retrieval/practice testing, error diagnosis, interleaving and cumulative review where suitable. |
+| METHOD-IND-08 | Independent beginner-to-advanced learning | Build prerequisite-aware modules, measurable goals, scaffolded practice, self-assessment, and gradual complexity increases. |
+
+### Method-selection quality rubric
+
+Score each dimension 0–2: objective fit; subject fit; prerequisite awareness; complexity calibration; method application (not name-dropping); complementary-method restraint; feedback relevance; evidence-based adaptation; visual clarity; capability honesty. A critical failure occurs if methods are selected by popularity alone, more methods are piled on without distinct value, the learner's requested format is overridden, or unsupported progress/persistence is claimed.
+
+The task description supplied the eight category names and examples but did not include an enumerated list of the 120 method names. Therefore this matrix validates the adaptive selection architecture and the curated method library, not verbatim coverage of an unseen 120-item source list.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::054⟧
+
+⟦FILE_RECORD::055⟧
+PATH=tests/validation-results.md
+SOURCE_BLOB_SHA=6a68b4b6e9141e795d88be7d5b06f1463b90f648
+SOURCE_SIZE_BYTES=9726
+CONTENT_LENGTH_UTF16=9718
+⟦FILE_CONTENT::BEGIN⟧
+# Validation Results — Pelajar 1.8.0
+
+**Review date:** 2026-12-13  
+**Review type:** Repository audit, instruction consistency review, prompt-package checks, and visual-learning design review.
+
+## Audit findings
+
+The repository already contained a visual-learning module and separate quiz, flashcard, and mind-map modules. The main weakness was not a lack of visual formats, but an incomplete operating rule for selecting visuals and representing interaction.
+
+| Finding | Impact | Resolution |
+|---|---|---|
+| Visual module listed formats but did not define a concise selection decision | Output could be generic, decorative, or inconsistent | Added a learning-need-to-visual mapping and a one-best-visual default |
+| Visual instructions did not clearly separate native UI from chat-based activities | Static output could be mistaken for a working interactive feature | Added native, conversational, and static fallback levels |
+| Quiz and flashcard instructions did not explicitly classify non-UI interaction | A worksheet or chat sequence could be described imprecisely | Added honest delivery modes and attempt-first rules |
+| Mobile layout guidance was brief | Diagrams/tables could become crowded or difficult to read | Added short labels, limited branches, color-independent meaning, and compact layouts |
+| Tutor export did not include the visual module | Tutor profile could miss the detailed visual selection rules | Added visual support to the tutor profile only; core remains lightweight |
+| Prompt packager repeated the response-calibration dictionary key | Unnecessary duplicate source declaration | Removed the duplicate entry |
+
+## Implementation summary
+
+- Replaced `instructions/visual-learning.md` with a compact visual-selection and interaction standard.
+- Updated the master learning instruction with a short visual-use rule and truthful platform-capability requirement.
+- Updated quiz, flashcard, and mind-map modules to distinguish working controls from conversational and static delivery.
+- Added the visual module to the tutor prompt profile; left the core profile unchanged.
+- Regenerated `AI-INSTRUCTIONS.md` from the current canonical source sections.
+- Updated `AI-START-HERE.md`, `AI-MODULES.json`, `README.md`, `llms.txt`, and `CHANGELOG.md`.
+- Added automated checks for visual profile inclusion and interaction honesty.
+- Expanded `tests/validation-matrix.md` with eight visual scenarios.
+
+## Before/after comparison
+
+This is an **instruction-level design comparison**, not a claim that outputs from multiple AI providers were executed in this review.
+
+| Area | Default AI without Pelajar | Pelajar 1.6.0 | Pelajar 1.7.0 |
+|---|---|---|---|
+| Visual selection | Depends on the model's default habits | Lists useful visual forms, but selection is generic | Selects the visual that best matches the learning objective; avoids unnecessary duplicates |
+| Photosynthesis | May explain the process in prose or a basic formula | Diagram/flowchart is permitted | Expected: labeled inputs, stages, and outputs; interaction only if supported; scientific simplifications identified |
+| Motion and variables | May give formulas without a clear visual relationship | Graphs/simulations are permitted | Expected: a suitable graph or variable exploration; changing values is interactive only when a real control exists |
+| Historical sequence | May list dates and events | Timeline is permitted | Expected: readable chronological timeline with selectable details only on capable hosts |
+| Quiz and flashcards | Interaction style varies | Attempt-first conversation is described | Native controls, conversation-only interaction, and static worksheets are explicitly distinguished |
+| Mobile readability | Depends on default formatting | General readability guidance | Short labels, limited branches, compact tables, and color-independent meaning are specified |
+
+### Illustrative target patterns (not runtime output evidence)
+
+- **Mathematics:** equation steps with aligned transformations and a substitution check.
+- **Biology:** photosynthesis inputs → light-dependent reactions → Calvin cycle → outcomes, with the simplified equation labeled as a summary.
+- **Physics:** show the relationship among distance, time, and speed; permit variable changes only through working controls or guided conversation.
+- **History:** concise chronological events with dates and context.
+- **Geography:** water-cycle stages connected by correctly directed arrows.
+- **Technology:** labeled network nodes and links with readable topology.
+- **Languages:** front-first vocabulary recall with answer reveal after an attempt.
+- **General learning:** one-question-at-a-time quiz feedback, or genuine answer controls when supported.
+
+## Automated checks
+
+The Python package test suite now includes checks that:
+- Tutor profile includes visual support.
+- Visual learning distinguishes native interaction, conversation interaction, and static fallback.
+- Quiz and flashcard modules do not misrepresent static or conversational output as functional UI.
+
+The full automated result must be taken from the GitHub Actions run attached to the 1.7.0 pull request. This file does not pre-claim a pass before that run completes.
+
+## Runtime validation still required
+
+Run the eight scenarios in `tests/validation-matrix.md` on representative hosted and offline/local models. Record exact model/version, host application, date, prompts, generated outputs, scores, and defects. Runtime tests are necessary to determine whether a provider actually renders diagrams, exposes controls, supports responsive layouts, or persists progress.
+
+## Compatibility and limitations
+
+- Universal compatibility means reusable text instructions, not identical rendering across providers.
+- Native diagrams, clickable controls, dynamic charts, image generation, and persistent state remain host-dependent.
+- Unsupported interaction uses turn-by-turn conversation or a static fallback.
+- No cross-provider learning-effectiveness or visual-rendering benchmark is claimed without recorded model runs.
+
+
+## 1.8.0 three-level answer-system implementation review
+
+- Replaced ambiguous SHORT/STANDARD labels with QUICK/NORMAL/DETAILED as the primary modes; preserved /short and /standard as aliases.
+- Set NORMAL as the default and added natural-language mode recognition.
+- Specified a minimum of 36 meaningful complete sentences in DETAILED mode when the topic can substantively support that depth.
+- Added an explicit exception for simple factual questions and constrained deliverables, plus anti-padding and evidence-integrity safeguards.
+- Added progressive coverage guidance spanning definitions, foundations, mechanisms, classifications, examples, applications, theory, misconceptions, limitations, and synthesis.
+- Added seven depth-mode scenarios to the validation matrix and automated source-content assertions.
+
+This is a repository and instruction-level validation plan. Cross-provider model output tests have not been run as part of this change; execute the scenarios in the validation matrix on each target host before claiming provider-specific runtime conformance.
+
+
+## 2.1.0 Homework Mode enhancement review
+
+- Rebuilt Homework Mode around command-word interpretation, task decomposition, rubric/mark/word-limit alignment, and complete subpart coverage.
+- Added tailored standards for quantitative subjects, sciences, humanities, language/literature, computing/engineering, and source/data/image-based tasks.
+- Added a pre-submission quality-control pass for coverage, correctness, reasoning, relevance, rubric fit, clarity, integrity, and result consistency.
+- Added feedback-driven revision and explicit limits for grade prediction and unavailable inputs.
+- Added a dedicated prompt-export profile and automated assertions for advanced workflows.
+- This is repository-level instruction and automated-content validation. No live cross-provider benchmark or actual student grade outcome is claimed.
+
+
+## 2.2.0 Adaptive Learning & Teaching Methods Engine review
+
+### Implemented
+- Added a centralized method-selection engine with an eight-category taxonomy, concise use cases, subject-sensitive guidance, and a one-primary-plus-up-to-two-supporting-method rule.
+- Added diagnosis for objective, subject, complexity, prerequisites, observed understanding, task type, and host constraints.
+- Added learner-requested method handling, evidence-based feedback adaptation, a flexible learning cycle, and explicit limits on progress/persistence claims.
+- Integrated the engine into Tutor, Homework, answer-depth guidance, Notes, Flashcards, Quizzes, Mind Maps, Visual Learning, and Exam Preparation.
+- Added a dedicated `methods` export profile and included the module in relevant profiles while keeping `core` lightweight.
+- Added eight subject/task scenarios and automated package/content assertions.
+
+### Scope qualification
+The request refers to a complete list of 120 methods, but the supplied task text contains only the eight category headings and several examples, not the enumerated 120 method names. The repository therefore adds a curated method library and does not claim that it reproduces or validates an unseen 120-item list. Exact one-to-one mapping can be added when that list is supplied.
+
+### Validation boundary
+Automated repository tests validate package integrity, module registration, profile selection, category coverage, and integration references. They do not establish that every hosted AI provider applies the methods identically or that student grades/retention improve. Run the scenarios in `tests/validation-matrix.md` on each target model and record actual outputs before claiming cross-provider runtime conformance.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::055⟧
+
+⟦FILE_RECORD::056⟧
+PATH=tools/pelajar.py
+SOURCE_BLOB_SHA=322e1d25fe532716af6e85027b3f04dd9d924554
+SOURCE_SIZE_BYTES=6655
+CONTENT_LENGTH_UTF16=6655
+⟦FILE_CONTENT::BEGIN⟧
+#!/usr/bin/env python3
+"""Build portable Pelajar system prompts for hosted and local AI runtimes.
+
+Uses only the Python standard library. Run from any working directory:
+  python /path/to/Pelajar/tools/pelajar.py profiles
+  python /path/to/Pelajar/tools/pelajar.py export --profile tutor --output pelajar.txt
+  python /path/to/Pelajar/tools/pelajar.py ollama-modelfile --base-model llama3.2 --output Modelfile
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MASTER = ROOT / "instructions" / "master-learning-instruction.md"
+ENTRYPOINTS = [ROOT / "AI-UNIVERSAL-PROMPT.md", ROOT / "AI-START-HERE.md", ROOT / "AI-MODULES.json", ROOT / "AI-INSTRUCTIONS.md", ROOT / "llms.txt"]
+MODULES = {
+    "notes": "study-notes.md",
+    "tutor": "ai-tutor.md",
+    "flashcards": "flashcards.md",
+    "quiz": "interactive-quizzes.md",
+    "mindmap": "mind-maps.md",
+    "exam": "exam-preparation.md",
+    "visual": "visual-learning.md",
+    "adaptive": "adaptive-learning.md",
+    "accuracy": "factual-accuracy.md",
+    "response-calibration": "response-calibration.md",
+    "universal-compatibility": "universal-compatibility.md",
+    "homework": "homework-mode.md",
+    "methods": "learning-methods-engine.md",
+}
+PROFILES = {
+    "core": ["response-calibration", "universal-compatibility"],
+    "tutor": ["response-calibration", "universal-compatibility", "notes", "tutor", "methods", "visual", "adaptive", "accuracy"],
+    "practice": ["response-calibration", "universal-compatibility", "flashcards", "quiz", "methods", "adaptive", "accuracy"],
+    "exam": ["response-calibration", "universal-compatibility", "notes", "tutor", "quiz", "exam", "methods", "visual", "accuracy"],
+    "homework": ["response-calibration", "universal-compatibility", "homework", "methods", "accuracy", "adaptive", "visual"],
+    "methods": ["response-calibration", "universal-compatibility", "methods", "adaptive", "accuracy"],
+    "complete": list(MODULES),
+}
+
+
+def read_prompt(profile: str, selected: list[str] | None = None) -> str:
+    if not MASTER.is_file():
+        raise FileNotFoundError(f"Master instruction not found: {MASTER}")
+    sections = [MASTER.read_text(encoding="utf-8").strip()]
+    calibration_path = ROOT / "instructions" / "response-calibration.md"
+    if not calibration_path.is_file():
+        raise FileNotFoundError(f"Mandatory response calibration module not found: {calibration_path}")
+    sections.append("\n\n---\n\n# Mandatory module: Response Calibration\n\n" + calibration_path.read_text(encoding="utf-8").strip())
+    compatibility_path = ROOT / "instructions" / "universal-compatibility.md"
+    if not compatibility_path.is_file():
+        raise FileNotFoundError(f"Mandatory universal compatibility module not found: {compatibility_path}")
+    sections.append("\n\n---\n\n# Mandatory module: Universal AI Compatibility\n\n" + compatibility_path.read_text(encoding="utf-8").strip())
+    names = PROFILES[profile] if selected is None else selected
+    for name in names:
+        if name in ("response-calibration", "universal-compatibility"):
+            continue
+        if name not in MODULES:
+            raise ValueError(f"Unknown module '{name}'. Choose from: {', '.join(MODULES)}")
+        path = ROOT / "instructions" / MODULES[name]
+        if not path.is_file():
+            raise FileNotFoundError(f"Module file missing: {path}")
+        sections.append(f"\n\n---\n\n# Optional module: {name.title()}\n\n" + path.read_text(encoding="utf-8").strip())
+    return "\n\n".join(sections) + "\n"
+
+
+def write_output(text: str, output: str) -> None:
+    if output == "-":
+        sys.stdout.write(text)
+        return
+    target = Path(output).expanduser().resolve()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+    print(f"Created: {target}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Package Pelajar instructions for an AI system prompt.")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    sub.add_parser("profiles", help="List ready-to-use prompt profiles")
+
+    check = sub.add_parser("check", help="Check that the master and all module files exist")
+    check.add_argument("--strict", action="store_true", help="Return failure if any optional module is missing")
+
+    export = sub.add_parser("export", help="Export a portable system prompt")
+    export.add_argument("--profile", choices=PROFILES, default="core")
+    export.add_argument("--modules", help="Comma-separated module names; overrides --profile")
+    export.add_argument("--output", default="-", help="Output path, or - for standard output")
+
+    ollama = sub.add_parser("ollama-modelfile", help="Create an Ollama Modelfile from a selected prompt profile")
+    ollama.add_argument("--base-model", required=True, help="An already available Ollama model tag, e.g. llama3.2")
+    ollama.add_argument("--profile", choices=PROFILES, default="complete")
+    ollama.add_argument("--modules", help="Comma-separated module names; overrides --profile")
+    ollama.add_argument("--output", default="Modelfile")
+
+    args = parser.parse_args()
+    try:
+        if args.command == "profiles":
+            for name, modules in PROFILES.items():
+                print(f"{name}: {', '.join(modules) if modules else 'master instruction only'}")
+            return 0
+        if args.command == "check":
+            missing = []
+            for path in [*ENTRYPOINTS, MASTER, *(ROOT / "instructions" / f for f in MODULES.values())]:
+                status = "OK" if path.is_file() else "MISSING"
+                print(f"{status}: {path.relative_to(ROOT)}")
+                if not path.is_file():
+                    missing.append(path)
+            return 1 if missing and args.strict else 0
+        selected = None
+        if getattr(args, "modules", None):
+            selected = [part.strip() for part in args.modules.split(",") if part.strip()]
+        prompt = read_prompt(args.profile, selected)
+        if args.command == "export":
+            write_output(prompt, args.output)
+            return 0
+        safe_model = args.base_model.replace('"', "").replace("\\", "").strip()
+        if not safe_model or any(ch in safe_model for ch in "\n\r"):
+            raise ValueError("Invalid base model name")
+        modelfile = f'FROM {safe_model}\n\nSYSTEM """\n{prompt.rstrip()}\n"""\n'
+        write_output(modelfile, args.output)
+        return 0
+    except (OSError, ValueError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::056⟧
+
+⟦ARCHIVE::END⟧
