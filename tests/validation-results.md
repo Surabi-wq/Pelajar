@@ -1,56 +1,72 @@
-# Validation Results — Universal AI Study & Learning System 1.3.0
+# Validation Results — Pelajar 1.7.0
 
 **Review date:** 2026-12-13  
-**Review type:** Repository structure, instruction coverage, and consistency review.  
-**Runtime benchmark:** Not performed in this repository-editing session.
+**Review type:** Repository audit, instruction consistency review, prompt-package checks, and visual-learning design review.
 
-## Implementation review
+## Audit findings
 
-- The existing provider-neutral Pelajar repository was retained; no unrelated rebuild was performed.
-- A canonical master instruction was added at `instructions/master-learning-instruction.md`.
-- Standalone modules cover notes, tutoring, flashcards, quizzes, mind maps, exam preparation, visual learning, adaptive learning, and factual accuracy.
-- The former combined master path remains as a backward-compatible pointer to the canonical instruction.
-- Getting-started and optional provider guides were aligned with the new module system.
-- Four subject examples were added: mathematics, science, social studies, and language learning.
-- The master instruction coordinates modules and explicitly prevents unsupported assumptions about file access, persistent progress, internet, and rich interactive features.
+The repository already contained a visual-learning module and separate quiz, flashcard, and mind-map modules. The main weakness was not a lack of visual formats, but an incomplete operating rule for selecting visuals and representing interaction.
 
-## Design-review checklist
-
-| Area | Result | Evidence / boundary |
+| Finding | Impact | Resolution |
 |---|---|---|
-| Study notes and summarization | IMPLEMENTED — instruction review | Dedicated module preserves facts/context and separates source content from additions |
-| Personal tutoring | IMPLEMENTED — instruction review | Foundations, adaptation, examples, misconceptions, guided hints |
-| Flashcards | IMPLEMENTED — instruction review | Front/back, active recall, difficulty, self-rating, conditional spaced repetition |
-| Quizzes | IMPLEMENTED — instruction review | Four required formats, feedback, score integrity, difficulty adaptation |
-| Mind maps | IMPLEMENTED — instruction review | Hierarchy, branches, linking relationships, text fallback |
-| Exam preparation | IMPLEMENTED — instruction review | Syllabus checklist, revision plan, mock exams, weak-area analysis, no exam guarantee |
-| Material input | IMPLEMENTED — instruction review | PDF, Word, PowerPoint, image, audio, video, and YouTube access boundaries |
-| Adaptive learning | IMPLEMENTED — instruction review | Three modes and five optional preferences |
-| Visual learning | IMPLEMENTED — instruction review | Accurate visual formats and text fallback |
-| Progress and evaluation | IMPLEMENTED — instruction review | Evidence-only summaries and session-only fallback |
-| Gamification | IMPLEMENTED — instruction review | Optional challenges, milestones, session-aware tracking |
-| Factual reliability | IMPLEMENTED — instruction review | No fabricated sources, transparent uncertainty, source fidelity |
-| Universal AI compatibility | DESIGN TARGET | Provider-neutral Markdown; representative model runs still required |
+| Visual module listed formats but did not define a concise selection decision | Output could be generic, decorative, or inconsistent | Added a learning-need-to-visual mapping and a one-best-visual default |
+| Visual instructions did not clearly separate native UI from chat-based activities | Static output could be mistaken for a working interactive feature | Added native, conversational, and static fallback levels |
+| Quiz and flashcard instructions did not explicitly classify non-UI interaction | A worksheet or chat sequence could be described imprecisely | Added honest delivery modes and attempt-first rules |
+| Mobile layout guidance was brief | Diagrams/tables could become crowded or difficult to read | Added short labels, limited branches, color-independent meaning, and compact layouts |
+| Tutor export did not include the visual module | Tutor profile could miss the detailed visual selection rules | Added visual support to the tutor profile only; core remains lightweight |
+| Prompt packager repeated the response-calibration dictionary key | Unnecessary duplicate source declaration | Removed the duplicate entry |
 
-## Example content review
+## Implementation summary
 
-- Mathematics: linear equation solved with inverse operations and substitution check.
-- Science: photosynthesis notes and concept map preserve the distinction between simplified summary and biochemical stages.
-- Social studies: urbanization explained contextually without treating outcomes as universally positive or negative.
-- Language learning: simple past examples distinguish regular/irregular verbs and correct use of did + base form.
+- Replaced `instructions/visual-learning.md` with a compact visual-selection and interaction standard.
+- Updated the master learning instruction with a short visual-use rule and truthful platform-capability requirement.
+- Updated quiz, flashcard, and mind-map modules to distinguish working controls from conversational and static delivery.
+- Added the visual module to the tutor prompt profile; left the core profile unchanged.
+- Regenerated `AI-INSTRUCTIONS.md` from the current canonical source sections.
+- Updated `AI-START-HERE.md`, `AI-MODULES.json`, `README.md`, `llms.txt`, and `CHANGELOG.md`.
+- Added automated checks for visual profile inclusion and interaction honesty.
+- Expanded `tests/validation-matrix.md` with eight visual scenarios.
 
-These are editorial/content reviews of repository examples, not proof that a model generated them correctly at runtime.
+## Before/after comparison
 
-## Outstanding runtime validation
+This is an **instruction-level design comparison**, not a claim that outputs from multiple AI providers were executed in this review.
 
-Execute `tests/validation-matrix.md` on representative hosted and offline/local models. Record exact model/version, environment, date, prompts, outputs, scores, and retest evidence. Specifically test actual file parsing, vision/OCR, audio/video access, persistence, interactive question flow, and visual rendering in each host application.
+| Area | Default AI without Pelajar | Pelajar 1.6.0 | Pelajar 1.7.0 |
+|---|---|---|---|
+| Visual selection | Depends on the model's default habits | Lists useful visual forms, but selection is generic | Selects the visual that best matches the learning objective; avoids unnecessary duplicates |
+| Photosynthesis | May explain the process in prose or a basic formula | Diagram/flowchart is permitted | Expected: labeled inputs, stages, and outputs; interaction only if supported; scientific simplifications identified |
+| Motion and variables | May give formulas without a clear visual relationship | Graphs/simulations are permitted | Expected: a suitable graph or variable exploration; changing values is interactive only when a real control exists |
+| Historical sequence | May list dates and events | Timeline is permitted | Expected: readable chronological timeline with selectable details only on capable hosts |
+| Quiz and flashcards | Interaction style varies | Attempt-first conversation is described | Native controls, conversation-only interaction, and static worksheets are explicitly distinguished |
+| Mobile readability | Depends on default formatting | General readability guidance | Short labels, limited branches, compact tables, and color-independent meaning are specified |
 
-## Release assessment
+### Illustrative target patterns (not runtime output evidence)
 
-**Repository implementation:** Updated and structurally reviewed.  
-**Instruction consistency:** Reviewed.  
-**Subject example content:** Reviewed for the included examples.  
-**Cross-platform runtime conformance:** Not independently verified.  
-**Long-term progress tracking:** Conditional on host storage; not implemented by plain-text instructions alone.  
-**Universal compatibility guarantee:** Not claimed.  
-**Status:** 1.3.0 modular universal study and learning instruction release; runtime testing remains an explicit follow-up.
+- **Mathematics:** equation steps with aligned transformations and a substitution check.
+- **Biology:** photosynthesis inputs → light-dependent reactions → Calvin cycle → outcomes, with the simplified equation labeled as a summary.
+- **Physics:** show the relationship among distance, time, and speed; permit variable changes only through working controls or guided conversation.
+- **History:** concise chronological events with dates and context.
+- **Geography:** water-cycle stages connected by correctly directed arrows.
+- **Technology:** labeled network nodes and links with readable topology.
+- **Languages:** front-first vocabulary recall with answer reveal after an attempt.
+- **General learning:** one-question-at-a-time quiz feedback, or genuine answer controls when supported.
+
+## Automated checks
+
+The Python package test suite now includes checks that:
+- Tutor profile includes visual support.
+- Visual learning distinguishes native interaction, conversation interaction, and static fallback.
+- Quiz and flashcard modules do not misrepresent static or conversational output as functional UI.
+
+The full automated result must be taken from the GitHub Actions run attached to the 1.7.0 pull request. This file does not pre-claim a pass before that run completes.
+
+## Runtime validation still required
+
+Run the eight scenarios in `tests/validation-matrix.md` on representative hosted and offline/local models. Record exact model/version, host application, date, prompts, generated outputs, scores, and defects. Runtime tests are necessary to determine whether a provider actually renders diagrams, exposes controls, supports responsive layouts, or persists progress.
+
+## Compatibility and limitations
+
+- Universal compatibility means reusable text instructions, not identical rendering across providers.
+- Native diagrams, clickable controls, dynamic charts, image generation, and persistent state remain host-dependent.
+- Unsupported interaction uses turn-by-turn conversation or a static fallback.
+- No cross-provider learning-effectiveness or visual-rendering benchmark is claimed without recorded model runs.
