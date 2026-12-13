@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.0.0] - 2026-12-13
+
+### Added
+- Added a copy-ready, plain-language universal AI prompt for platforms that cannot reliably retrieve multiple repository files.
+- Added cross-provider compatibility rules for request interpretation, instruction priority, output matching, response calibration, feedback handling, accuracy, and capability transparency.
+- Added a universal compatibility module to the machine-readable manifest and prompt exporter.
+
+### Improved
+- Simplified onboarding: one prompt is now the recommended path for limited AI hosts; modular loading remains available for capable agents.
+- Strengthened user-intent fidelity by requiring explicit checks for goal, deliverable, scope, constraints, and success criteria.
+- Clarified that slash commands are optional text cues and do not require native application support.
+
+
 ## [1.9.0] - 2026-12-13
 
 ### Added
