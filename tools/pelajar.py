@@ -46,9 +46,13 @@ def read_prompt(profile: str, selected: list[str] | None = None) -> str:
     if not calibration_path.is_file():
         raise FileNotFoundError(f"Mandatory response calibration module not found: {calibration_path}")
     sections.append("\n\n---\n\n# Mandatory module: Response Calibration\n\n" + calibration_path.read_text(encoding="utf-8").strip())
+    compatibility_path = ROOT / "instructions" / "universal-compatibility.md"
+    if not compatibility_path.is_file():
+        raise FileNotFoundError(f"Mandatory universal compatibility module not found: {compatibility_path}")
+    sections.append("\n\n---\n\n# Mandatory module: Universal AI Compatibility\n\n" + compatibility_path.read_text(encoding="utf-8").strip())
     names = PROFILES[profile] if selected is None else selected
     for name in names:
-        if name == "response-calibration":
+        if name in ("response-calibration", "universal-compatibility"):
             continue
         if name not in MODULES:
             raise ValueError(f"Unknown module '{name}'. Choose from: {', '.join(MODULES)}")
