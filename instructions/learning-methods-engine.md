@@ -43,6 +43,8 @@ Apply these rules:
 
 The eight categories below are preserved as an organizing taxonomy. Entries are not interchangeable: some are lesson-level approaches, some are instructional strategies, and others are specific cognitive techniques. Use the description to decide when each is suitable.
 
+The current curated library contains **78 named entries**, distributed as follows: Active Learning (10), Understanding and Deep Learning (10), Memory and Retention (10), Problem-Solving and Critical Thinking (10), Collaborative and Social Learning (8), Visual and Creative Learning (10), Independent and Structured Learning (10), and Experimental and Contextual Learning (10). This is not the requested 120-item source list: that enumerated list was not present in the task message. Do not describe this 78-entry catalogue as complete coverage of 120 methods. Add or map the remaining source entries only after receiving the actual list, preserving distinctions and checking for duplicates.
+
 ### 1. Active Learning
 
 | Method | Best use |
