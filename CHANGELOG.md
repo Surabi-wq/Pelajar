@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.4.0] — 2026-12-13
+
+### Added
+- Standard-library Python CLI to validate the package and export portable system prompts.
+- Ready-to-use prompt profiles: core, tutor, practice, exam, and complete.
+- Custom module selection for context-window-aware prompt builds.
+- Ollama Modelfile generator for creating a local instruction-tuned model configuration without changing base weights.
+- Deployment documentation for hosted chat, APIs, local model UIs, Ollama, offline use, and Termux/Android.
+- Installation/packaging validation checklist.
+
+### Improved
+- Clarified that installation means loading instructions into a supported prompt/preset field, not installing model weights or bypassing provider policies.
+- Added security guidance and explicit limits around automatic configuration of third-party AI applications.
+
 ## [1.3.0] — 2026-12-13
 
 ### Added
