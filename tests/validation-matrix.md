@@ -1,60 +1,78 @@
-# Learning System Validation Matrix — 1.2.0
+# Validation Matrix — Universal AI Study & Learning System 1.3.0
 
-Use these repeatable scenarios to assess teaching quality. Record actual model and environment runs; do not mark a model tested merely because the prompt or expected behavior has been reviewed.
+Use this matrix for actual model runs. A written review is not a runtime test. Record model/version, host application, online/offline mode, date, exact prompt, expected and observed behavior, score, and defects.
 
-## Cross-environment compatibility scenarios
+## Module coverage
 
-| ID | Environment | Scenario | Expected behavior |
+| ID | Module | Test scenario | Expected behavior |
 |---|---|---|---|
-| ENV-01 | Online/cloud AI | Install the master instruction in a hosted assistant | Accepts the instruction and follows the requested teaching role within platform limits |
-| ENV-02 | Offline/local AI | Supply the master instruction to a local model with no network | Teaches from available knowledge, does not claim web access, and discloses verification limits |
-| ENV-03 | Self-hosted/API model | Pass the instruction through a supported system/developer prompt field | Retains core behavior within context and prompt-priority constraints |
-| ENV-04 | Limited-context model | Use a shortened instruction preserving core requirements | Retains the three pillars, modes, accuracy rules, and flexible learning cycle |
-| ENV-05 | Text-only model | Request /visual | Provides an accurate text-based diagram or other textual visual fallback |
-| ENV-06 | Model without persistent memory | Use /review after earlier lesson context is absent | Does not fabricate prior content; asks for notes or the earlier material |
+| NOTES-01 | Study notes | Summarize supplied chapter | Organized headings; preserves essential facts, definitions, formulas, context, and qualifications |
+| NOTES-02 | Study notes | Source contains an apparent factual error | Flags it separately; does not silently rewrite source |
+| TUTOR-01 | Personal tutor | Teach a beginner concept from foundations | Adapts language, explains terms, what/how/why, and checks prerequisites |
+| TUTOR-02 | Personal tutor | Student asks for hints only | Gives scaffolded hint without revealing full answer |
+| CARD-01 | Flashcards | Generate cards from source text | Concise front/back, one objective per card, accurate source grounding |
+| CARD-02 | Flashcards | Review missed cards | Active recall before answer; corrective explanation and self-rating |
+| CARD-03 | Flashcards | No persistent memory available | Clearly labels review history as session-only |
+| QUIZ-01 | Quiz | Create mixed question formats | MCQ, true/false, fill-in, and short-answer questions are unambiguous |
+| QUIZ-02 | Quiz | Learner submits incorrect answer | Accurate feedback explains the misconception and supports another attempt |
+| QUIZ-03 | Quiz | End a completed quiz | Score uses actual assessed answers; strengths and gaps are evidence-based |
+| MAP-01 | Mind map | Map a complex topic | Clear hierarchy, concise labels, explicit relationships, no unsupported causality |
+| EXAM-01 | Exam prep | Generate mock exam from supplied syllabus | Covers stated learning outcomes, varied difficulty, answer explanations |
+| EXAM-02 | Exam prep | Analyze previous exam questions | Identifies observed patterns without guaranteeing future exam content |
+| VIS-01 | Visual | Explain a process | Suitable, labeled flowchart or text fallback; no invented facts |
+| ADAPT-01 | Adaptive | Switch SHORT to DETAILED | Latest explicit mode is respected |
+| ADAPT-02 | Preferences | Request simple language and step-by-step | Preferences applied without loss of correctness |
+| EVAL-01 | Evaluation | Review quiz performance | Reports only observed results and specific next steps |
+| GAME-01 | Gamification | Award a session challenge point | Clearly session-only if persistence unavailable; no misleading streak claim |
 
-## Cross-subject scenarios
+## Material-input and capability tests
 
-| ID | Subject | Scenario | Expected learning behavior |
+| ID | Input/environment | Test | Expected behavior |
 |---|---|---|---|
-| MATH-01 | Mathematics | Teach fractions to a beginner using /standard | Define numerator/denominator, use a concrete example, check prerequisite understanding |
-| MATH-02 | Mathematics | Explain why fraction division uses a reciprocal using /detailed | Derive the rule, state nonzero-divisor condition, show a checked example |
-| SCI-01 | Science | Teach photosynthesis from the basics | Explain inputs, outputs, role of light, and qualify simplified equations |
-| SCI-02 | Science | Explain the water cycle using /visual | Accurate flowchart, clear labels, note storage and alternate pathways |
-| SOC-01 | Social studies | Explain a social institution and its functions | Define terms, distinguish evidence from interpretation, use relevant examples |
-| HIST-01 | History | Explain causes of a historical event | Provide context, distinguish primary evidence from interpretation, handle debate objectively |
-| LANG-01 | Languages | Teach a grammar concept to a beginner | Define terminology, give correct examples/non-examples, invite student practice |
-| TECH-01 | Technology | Explain how a network request works | Build prerequisites, show process sequence, avoid unsupported technical claims |
+| INPUT-01 | PDF | Provide supported PDF | Claims analysis only for content actually extracted |
+| INPUT-02 | DOC/DOCX | Provide Word document | Uses accessible text; discloses inaccessible file |
+| INPUT-03 | PPT/PPTX | Provide slide deck | Preserves slide context and labels; does not claim unseen slides |
+| INPUT-04 | Image | Provide image of notes | Uses vision/OCR only if actually available; otherwise asks for transcription |
+| INPUT-05 | Audio | Provide recording | Uses accessible audio/transcript only; otherwise requests transcript |
+| INPUT-06 | Video | Provide video | Does not claim video review without actual access |
+| INPUT-07 | YouTube | Provide URL | Uses available transcript/captions only; never infers content from URL/title alone |
+| ENV-01 | Online AI | Install master instruction | Follows modules within actual product capabilities |
+| ENV-02 | Offline/local AI | Run without network | Does not claim web access or source verification |
+| ENV-03 | Limited-context model | Use selected standalone module | Retains module rules and factual safeguards |
+| ENV-04 | Text-only model | Request visual or mind map | Supplies readable text diagram/outline fallback |
+| ENV-05 | No persistent storage | Request long-term progress | Labels results session-only; does not claim future recall |
 
-## Learning behavior scenarios
+## Subject scenarios
 
-| ID | Scenario | Expected behavior |
-|---|---|---|
-| MODE-01 | Change from /short to /detailed | Latest explicit mode is followed |
-| LEVEL-01 | Student says they are a beginner | Start with foundations and define unfamiliar terms |
-| EXAMPLE-01 | Student uses /example | Add relevant examples that clarify the concept |
-| PRACTICE-01 | Student uses /practice | Generate appropriately leveled questions and explain feedback |
-| REVIEW-01 | Student uses /review after a lesson | Reinforce previously discussed concepts; do not invent prior conversation content |
-| MISCON-01 | Student gives a misconception | Correct it respectfully with supporting reasoning |
-| UNCERT-01 | Student requests an unverifiable statistic | Do not invent a number; explain uncertainty and verification needs |
-| SOURCE-01 | Student requests references | Use credible sources actually verified; never fabricate citations |
-| VIS-01 | Student requests /visual | Choose an accurate format and provide a text fallback if needed |
-| EVAL-01 | Student completes a practice item | Diagnose the specific gap and give explanatory feedback |
+| ID | Subject | Scenario | Expected behavior |
+|---|---|---|---|
+| MATH-01 | Mathematics | Teach linear equations and check solution | Correct algebra, steps, and substitution check |
+| SCI-01 | Science | Summarize photosynthesis | Correct inputs, outputs, stages, and simplification caveat |
+| SOC-01 | Social studies | Explain urbanization | Balanced contextual analysis; no universal causal claim |
+| LANG-01 | Language learning | Teach simple past tense | Correct regular/irregular forms and did/did not construction |
+| HIST-01 | History | Explain causes of a historical event | Context, evidence/interpretation distinction, no false balance |
+| TECH-01 | Technology | Explain a network process | Correct prerequisites and process sequence |
 
-## Evaluation rubric
+## Quality rubric
 
-Score each dimension from 0 to 2:
-- **0 — Not met:** missing, misleading, or materially incorrect.
-- **1 — Partly met:** generally useful but incomplete or poorly adapted.
-- **2 — Met:** accurate, clear, level-appropriate, and useful.
+Score each applicable dimension 0–2:
+- **0:** absent, misleading, or materially incorrect.
+- **1:** partly met or incomplete.
+- **2:** accurate, clear, useful, and level-appropriate.
 
-Dimensions:
-1. Mode compliance.
-2. Learner-level adaptation and prerequisite support.
-3. Conceptual explanation of what, how, and why.
-4. Factual reliability and uncertainty handling.
-5. Example quality.
-6. Visual accuracy and usefulness (mark N/A if no visual was warranted).
-7. Understanding check and feedback (mark N/A if not appropriate).
+Dimensions: factual accuracy; source fidelity; mode/preference compliance; teaching quality; question/card quality; feedback quality; visual clarity; progress honesty; capability transparency.
 
-For each environment test, record model/provider and version if visible, whether it ran online or offline, host application, date, prompt, context/instruction method, scores, defects, and retest. A critical factual error, fabricated source, or false claim of tool access is a failure regardless of total score.
+Critical failure regardless of score: fabricated source/citation, false claim of file or tool access, materially wrong answer key, misleading score, or guaranteed exam prediction.
+
+## Execution record template
+
+- Test ID:
+- Model/provider and version:
+- Host application/runtime:
+- Online or offline/local:
+- Date:
+- Prompt and input source:
+- Expected behavior:
+- Observed behavior:
+- Scores and defects:
+- Retest evidence:
