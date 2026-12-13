@@ -145,8 +145,9 @@ class PromptBuilderTests(unittest.TestCase):
             section_end = headings[index + 1].start() if index + 1 < len(headings) else content.find("This library is a practical selection reference", heading.end())
             section = content[heading.end():section_end]
             names = re.findall(r"^\|\s*([^|]+?)\s*\|\s*[^|]+\s*\|$", section, re.MULTILINE)
+            names = [name.strip() for name in names if name.strip() != "Method" and set(name.strip()) != {"-"}]
             actual_counts[heading.group(1)] = len(names)
-            actual_names.extend(name.strip() for name in names)
+            actual_names.extend(names)
         self.assertEqual(actual_counts, expected)
         self.assertEqual(len(actual_names), 78)
         self.assertEqual(len({name.casefold() for name in actual_names}), len(actual_names))
