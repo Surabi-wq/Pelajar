@@ -20,6 +20,9 @@ class PromptBuilderTests(unittest.TestCase):
     def test_complete_contains_every_module(self):
         prompt = pelajar.read_prompt("complete")
         for key in pelajar.MODULES:
+            if key == "response-calibration":
+                self.assertIn("Response Calibration & Instruction Fidelity", prompt)
+                continue
             with self.subTest(module=key):
                 self.assertIn(f"# Optional module: {key.title()}", prompt)
 
