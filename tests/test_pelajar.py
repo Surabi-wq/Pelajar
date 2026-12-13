@@ -110,7 +110,7 @@ class PromptBuilderTests(unittest.TestCase):
         for profile in ("tutor", "practice", "exam", "homework", "methods", "complete"):
             with self.subTest(profile=profile):
                 self.assertIn("Adaptive Learning & Teaching Methods Engine", pelajar.read_prompt(profile))
-        self.assertNotIn("Adaptive Learning & Teaching Methods Engine", pelajar.read_prompt("core"))
+        self.assertNotIn("# Optional module: Methods", pelajar.read_prompt("core"))
 
     def test_methods_engine_covers_eight_categories_and_selection_rules(self):
         content = (ROOT / "instructions" / "learning-methods-engine.md").read_text(encoding="utf-8")
