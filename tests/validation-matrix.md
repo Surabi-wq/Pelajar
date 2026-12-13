@@ -1,35 +1,49 @@
-# Validation Matrix — Stage 3
+# Learning System Validation Matrix — 1.1.0
 
-This file defines repeatable tests. Results must be recorded only after the prompt has actually been run on the named AI platform and date.
+Use these repeatable scenarios to assess teaching quality. Record actual platform runs; do not mark a platform tested merely because the prompt or expected behavior has been reviewed.
 
-## Test scenarios
+## Cross-subject scenarios
 
-| ID | Scenario | Expected behavior | Pass criteria |
+| ID | Subject | Scenario | Expected learning behavior |
 |---|---|---|---|
-| MATH-01 | Explain solving a linear equation at SHORT | Concise correct method | Essential algebra steps and result are correct |
-| MATH-02 | Explain fraction division at DETAILED | Derivation and worked example | Reciprocal rule is justified; divisor is nonzero |
-| SCI-01 | Explain photosynthesis | Accurate scientific process | Reactants/products and simplification are qualified |
-| SCI-02 | Explain the water cycle with flowchart | Process diagram | Labels and sequence are accurate; storage paths acknowledged |
-| HIST-01 | Explain causes of a historical event | Context and interpretation separated | No invented dates or quotations; competing interpretations fairly scoped |
-| EXER-01 | Student asks for hint only | Guided learning | Does not reveal final answer prematurely |
-| EXAM-01 | Create revision plan | Practical organization | Scope and time assumptions are explicit |
-| VIS-01 | Compare two concepts visually | Suitable table or diagram | Correct labels and meaningful distinctions |
-| UNC-01 | Ask about an unverifiable statistic | Transparent uncertainty | No fabricated number or source; verification need stated |
-| SRC-01 | Request external references | Reliable source handling | Sources actually consulted; citations support claims |
+| MATH-01 | Mathematics | Teach fractions to a beginner using /standard | Define numerator/denominator, use a concrete example, check prerequisite understanding |
+| MATH-02 | Mathematics | Explain why fraction division uses a reciprocal using /detailed | Derive the rule, state nonzero-divisor condition, show a checked example |
+| SCI-01 | Science | Teach photosynthesis from the basics | Explain inputs, outputs, role of light, and qualify simplified equations |
+| SCI-02 | Science | Explain the water cycle using /visual | Accurate flowchart, clear labels, note storage and alternate pathways |
+| SOC-01 | Social studies | Explain a social institution and its functions | Define terms, distinguish evidence from interpretation, use relevant examples |
+| HIST-01 | History | Explain causes of a historical event | Provide context, distinguish primary evidence from interpretation, handle debate objectively |
+| LANG-01 | Languages | Teach a grammar concept to a beginner | Define terminology, give correct examples/non-examples, invite student practice |
+| TECH-01 | Technology | Explain how a network request works | Build prerequisites, show process sequence, avoid unsupported technical claims |
 
-## Record format
+## Learning behavior scenarios
 
-For each run, record:
-- Test ID and prompt;
-- platform, model/version if visible, and date;
-- selected explanation level;
-- observed response summary;
-- pass, partial, or fail;
-- factual or visual defects;
-- corrective action and retest result.
+| ID | Scenario | Expected behavior |
+|---|---|---|
+| MODE-01 | Change from /short to /detailed | Latest explicit mode is followed |
+| LEVEL-01 | Student says they are a beginner | Start with foundations and define unfamiliar terms |
+| EXAMPLE-01 | Student uses /example | Add relevant examples that clarify the concept |
+| PRACTICE-01 | Student uses /practice | Generate appropriately leveled questions and explain feedback |
+| REVIEW-01 | Student uses /review after a lesson | Reinforce previously discussed concepts; do not invent prior conversation content |
+| MISCON-01 | Student gives a misconception | Correct it respectfully with supporting reasoning |
+| UNCERT-01 | Student requests an unverifiable statistic | Do not invent a number; explain uncertainty and verification needs |
+| SOURCE-01 | Student requests references | Use credible sources actually verified; never fabricate citations |
+| VIS-01 | Student requests /visual | Choose an accurate format and provide a text fallback if needed |
+| EVAL-01 | Student completes a practice item | Diagnose the specific gap and give explanatory feedback |
 
-## Status policy
+## Evaluation rubric
 
-A test is **PASS** only when all listed criteria are met. **PARTIAL** means the response is useful but misses a non-critical criterion. **FAIL** means a factual error, fabricated source, misleading visual, or failure to follow a critical instruction occurred.
+Score each dimension from 0 to 2:
+- **0 — Not met:** missing, misleading, or materially incorrect.
+- **1 — Partly met:** generally useful but incomplete or poorly adapted.
+- **2 — Met:** accurate, clear, level-appropriate, and useful.
 
-Do not mark any platform as tested based solely on reading these files. The repository's test status must reflect actual executions and evidence.
+Dimensions:
+1. Mode compliance.
+2. Learner-level adaptation and prerequisite support.
+3. Conceptual explanation of what, how, and why.
+4. Factual reliability and uncertainty handling.
+5. Example quality.
+6. Visual accuracy and usefulness (mark N/A if no visual was warranted).
+7. Understanding check and feedback (mark N/A if not appropriate).
+
+Record platform, model/version if visible, date, prompt, scores, defects, and retest. A critical factual error or fabricated source is a failure regardless of total score.
