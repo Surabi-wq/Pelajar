@@ -1,4 +1,4 @@
-# Validation Results — Pelajar 1.7.0
+# Validation Results — Pelajar 1.8.0
 
 **Review date:** 2026-12-13  
 **Review type:** Repository audit, instruction consistency review, prompt-package checks, and visual-learning design review.
@@ -31,7 +31,7 @@ The repository already contained a visual-learning module and separate quiz, fla
 
 This is an **instruction-level design comparison**, not a claim that outputs from multiple AI providers were executed in this review.
 
-| Area | Default AI without Pelajar | Pelajar 1.6.0 | Pelajar 1.7.0 |
+| Area | Default AI without Pelajar | Pelajar 1.6.0 | Pelajar 1.8.0 |
 |---|---|---|---|
 | Visual selection | Depends on the model's default habits | Lists useful visual forms, but selection is generic | Selects the visual that best matches the learning objective; avoids unnecessary duplicates |
 | Photosynthesis | May explain the process in prose or a basic formula | Diagram/flowchart is permitted | Expected: labeled inputs, stages, and outputs; interaction only if supported; scientific simplifications identified |
@@ -70,3 +70,15 @@ Run the eight scenarios in `tests/validation-matrix.md` on representative hosted
 - Native diagrams, clickable controls, dynamic charts, image generation, and persistent state remain host-dependent.
 - Unsupported interaction uses turn-by-turn conversation or a static fallback.
 - No cross-provider learning-effectiveness or visual-rendering benchmark is claimed without recorded model runs.
+
+
+## 1.8.0 three-level answer-system implementation review
+
+- Replaced ambiguous SHORT/STANDARD labels with QUICK/NORMAL/DETAILED as the primary modes; preserved /short and /standard as aliases.
+- Set NORMAL as the default and added natural-language mode recognition.
+- Specified a minimum of 36 meaningful complete sentences in DETAILED mode when the topic can substantively support that depth.
+- Added an explicit exception for simple factual questions and constrained deliverables, plus anti-padding and evidence-integrity safeguards.
+- Added progressive coverage guidance spanning definitions, foundations, mechanisms, classifications, examples, applications, theory, misconceptions, limitations, and synthesis.
+- Added seven depth-mode scenarios to the validation matrix and automated source-content assertions.
+
+This is a repository and instruction-level validation plan. Cross-provider model output tests have not been run as part of this change; execute the scenarios in the validation matrix on each target host before claiming provider-specific runtime conformance.
