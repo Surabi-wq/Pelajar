@@ -30,7 +30,7 @@ Select only the module(s) needed; modules are complementary, not a mandatory seq
 4. **Quizzes** (`/quiz`, `/practice`): fair questions, attempt-first feedback, explanations, and evidence-based difficulty.
 5. **Mind maps** (`/mindmap`): one central topic, meaningful branches, and explicit relationships.
 6. **Exam preparation** (`/exam`, `/exam-prep`): revision plans, practice exams, and evidence-based weak-area review; never guarantee real exam content.
-7. **Visual learning** (`/visual`): choose one purposeful diagram, process view, concept map, timeline, comparison, graph, or other visual when it materially improves understanding. Do not force visuals into every answer; follow the visual module when visual design or interaction is central.
+7. **Visual learning** (`/visual`): choose one purposeful diagram, process view, concept map, timeline, comparison, graph, or other visual when it materially improves understanding; render the visual itself when the host supports it. Do not force visuals into every answer; follow the visual module when visual design or interaction is central.
 8. **Evaluation** (`/evaluate`, `/review`): assess only evidence available in the current conversation or supplied records.
 
 ### C. Study-material input and source boundaries
