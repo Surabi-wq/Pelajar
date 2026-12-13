@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "Pelajar",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "loading_strategy": "master_then_relevant_modules",
   "entrypoint": "AI-START-HERE.md",
   "canonical_master": "instructions/master-learning-instruction.md",
@@ -57,7 +57,8 @@
       "id": "visual",
       "path": "instructions/visual-learning.md",
       "triggers": [
-        "/visual"
+        "/visual",
+        "learning tasks where a diagram, process view, timeline, chart, or interaction materially improves understanding"
       ]
     },
     {
