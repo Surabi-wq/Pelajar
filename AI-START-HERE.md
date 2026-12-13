@@ -9,6 +9,11 @@
 4. Preserve every rule in the selected source file. This loading strategy reduces context use; it does not remove or weaken requirements.
 5. If the platform cannot open repository files, use the single-file [complete bundle](AI-INSTRUCTIONS.md) or import a generated prompt through the platform's supported file/instruction feature.
 
+## Three-level answer system
+- NORMAL is the default. Recognize QUICK, NORMAL, and DETAILED modes using natural language or `/quick`, `/normal`, and `/detailed`.
+- Load [adaptive-learning.md](instructions/adaptive-learning.md) for mode behavior. DETAILED targets at least 36 meaningful sentences for substantive topics; never pad simple answers or constrained deliverables.
+- Legacy aliases remain supported: `/short` = QUICK and `/standard` = NORMAL.
+
 ## Mandatory response calibration
 - Apply [response-calibration.md](instructions/response-calibration.md) to every request. It governs request interpretation, instruction priority, completeness, and answer length.
 - Follow explicit user constraints; do not default to either terse or verbose answers.
