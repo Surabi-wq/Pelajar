@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.7.0] — 2026-12-13
+
+### Improved
+- Replaced generic visual advice with a compact selection rule that matches the visual to the learning objective and subject.
+- Added a three-level interaction model: real native controls, turn-by-turn conversation, and static fallback.
+- Clarified mobile readability, visual hierarchy, data/chart integrity, and interaction honesty.
+- Updated quizzes, flashcards, and concept maps to distinguish functional controls from conversational activities and static worksheets.
+- Added visual support to the tutor export profile while keeping the core profile lightweight.
+- Removed a duplicated response-calibration key in the prompt packager and expanded automated visual/interaction checks.
+
+### Compatibility
+- No platform is assumed to support clickable diagrams, stateful quizzes, simulations, image rendering, or persistent progress. Unsupported capabilities use honest conversational or static alternatives.
+
+# Changelog
+
 ## [1.6.0] — 2026-12-13
 
 ### Added
