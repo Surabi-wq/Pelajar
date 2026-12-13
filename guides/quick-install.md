@@ -1,5 +1,15 @@
 # Pelajar quick install
 
+## Best option when AI cannot browse the whole repository
+
+Use the consolidated instruction bundle, which places the master instruction and all canonical modules into one file:
+
+**Direct raw text:** https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-INSTRUCTIONS.md
+
+Ask the AI to retrieve and read the complete file from beginning to end, then apply its instructions. This avoids depending on the AI's ability to navigate multiple folders and Markdown files.
+
+If raw GitHub access is blocked by the AI platform, the repository cannot force that platform to retrieve the file. Upload the file or repository ZIP through the platform's supported attachment feature instead.
+
 ## One-link setup for compatible AI services
 
 **Send this repository link to the AI:**
