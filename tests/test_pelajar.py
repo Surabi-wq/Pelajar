@@ -84,7 +84,7 @@ class PromptBuilderTests(unittest.TestCase):
 
     def test_homework_profile_includes_full_quality_support(self):
         prompt = pelajar.read_prompt("homework")
-        for phrase in ("command words", "rubric", "Quality-control pass", "subject-specific"):
+        for phrase in ("command words", "rubric", "quality-control pass", "subject-specific"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, prompt)
         self.assertIn("homework", pelajar.PROFILES)
