@@ -1,12 +1,21 @@
 {
   "schema_version": "1.0",
   "project": "Pelajar",
-  "version": "1.9.0",
-  "loading_strategy": "master_then_relevant_modules",
+  "version": "2.0.0",
+  "loading_strategy": "universal_prompt_or_master_then_relevant_modules",
   "entrypoint": "AI-START-HERE.md",
   "canonical_master": "instructions/master-learning-instruction.md",
   "complete_bundle": "AI-INSTRUCTIONS.md",
   "modules": [
+    {
+      "id": "universal-compatibility",
+      "path": "instructions/universal-compatibility.md",
+      "triggers": [
+        "all user requests",
+        "plain-language cross-provider compatibility",
+        "request understanding and response fidelity"
+      ]
+    },
     {
       "id": "notes",
       "path": "instructions/study-notes.md",
@@ -97,5 +106,6 @@
       ]
     }
   ],
-  "preservation_policy": "Apply response calibration to every request. All selected canonical instructions must be read and followed in full; never summarize or truncate a selected module. The latest specific user instruction takes priority."
+  "preservation_policy": "Apply universal compatibility and response calibration to every request. All selected canonical instructions must be read and followed in full; never summarize or truncate a selected module. The latest specific user instruction takes priority.",
+  "universal_prompt": "AI-UNIVERSAL-PROMPT.md"
 }

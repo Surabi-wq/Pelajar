@@ -1,6 +1,12 @@
 # Pelajar — AI Quick Start
 
+**Current version:** 2.0.0
+
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
+
+## Fastest compatible setup
+1. If the AI can only accept one instruction or cannot reliably open multiple repository files, use the copy-ready [Universal AI Prompt](AI-UNIVERSAL-PROMPT.md). It is written in plain, direct language and does not require special tools.
+2. If the AI can retrieve repository files, continue with the modular setup below.
 
 ## Start here
 1. Apply the complete core rules: [Master instruction](instructions/master-learning-instruction.md).
@@ -8,6 +14,11 @@
 3. Do not load every module by default. Load additional modules only when the user's request needs them.
 4. Preserve every rule in the selected source file. This loading strategy reduces context use; it does not remove or weaken requirements.
 5. If the platform cannot open repository files, use the single-file [complete bundle](AI-INSTRUCTIONS.md) or import a generated prompt through the platform's supported file/instruction feature.
+
+## Universal response compatibility
+- Apply [universal-compatibility.md](instructions/universal-compatibility.md) to interpret the user's goal, deliverable, scope, constraints, and success criteria before answering.
+- Use ordinary language instructions; slash commands are optional text cues, not executable commands.
+- Treat user corrections as updated requirements and revise the response accordingly.
 
 ## Three-level answer system
 - NORMAL is the default. Recognize QUICK, NORMAL, and DETAILED modes using natural language or `/quick`, `/normal`, and `/detailed`.
@@ -29,6 +40,7 @@
 - Use real host controls only when supported; otherwise use turn-by-turn conversation or a labeled static fallback.
 
 ## Canonical modules
+- Universal AI compatibility: [universal-compatibility.md](instructions/universal-compatibility.md)
 - Notes and summaries: [study-notes.md](instructions/study-notes.md)
 - Tutoring: [ai-tutor.md](instructions/ai-tutor.md)
 - Flashcards: [flashcards.md](instructions/flashcards.md)

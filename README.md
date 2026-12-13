@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 1.9.0  
+**Version:** 2.0.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -13,6 +13,10 @@ Pelajar helps students understand, organize, remember, practice, and evaluate ac
 The framework is text-first and provider-neutral. Provider-specific guides are optional examples, not a compatibility whitelist.
 
 ## Fastest AI entry point (recommended)
+
+For AI systems that accept only one prompt or cannot reliably open multiple files, use the [Universal AI Prompt](AI-UNIVERSAL-PROMPT.md) or its [direct raw text](https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-UNIVERSAL-PROMPT.md). This is the simplest cross-provider setup: copy the prompt into the host's supported instruction field. It uses plain language and does not depend on JSON parsing, tools, browsing, or persistent memory.
+
+For AI systems that can retrieve repository files, use the modular entry point below.
 
 Give an AI this single lightweight link first:
 
@@ -34,6 +38,10 @@ When an AI cannot follow separate file links, use the complete consolidated bund
 - [Direct raw text](https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-INSTRUCTIONS.md)
 
 The complete bundle preserves the master instruction and all canonical modules in one file. It is intentionally the full-size fallback, not the default first read for context-limited agents.
+
+## Universal response compatibility
+
+Version 2.0.0 adds a plain-language compatibility layer that makes the AI identify the user's goal, deliverable, scope, constraints, and success criteria before answering. It prioritizes the latest specific request, adapts language and depth, uses corrections as updated requirements, and avoids assuming unavailable platform features. See [universal-compatibility.md](instructions/universal-compatibility.md).
 
 ## Learning modules
 
@@ -112,6 +120,7 @@ If external links are blocked, use ZIP/file import or paste the full bundle. If 
 
 ```text
 Pelajar/
+├── AI-UNIVERSAL-PROMPT.md # Single copy-ready prompt for limited AI platforms
 ├── AI-START-HERE.md      # Lightweight AI entry point and loading protocol
 ├── AI-MODULES.json       # Machine-readable module manifest
 ├── AI-INSTRUCTIONS.md   # Complete single-file fallback bundle
