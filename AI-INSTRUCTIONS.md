@@ -52,7 +52,11 @@ Optional preferences: simple language, academic terminology, practical examples,
 
 - **HOMEWORK** (`/homework`): load [Homework Mode](homework-mode.md) for command-word interpretation, rubric alignment, complete subpart coverage, subject-specific methods, difficulty-aware reasoning, and final answer verification. This is a task/output mode, not a separate AI engine; keep it unloaded for unrelated requests.
 
-### B. Learning modules
+### B. Adaptive teaching-method selection
+
+For teaching, practice, revision, and independent learning, use the Adaptive Learning & Teaching Methods Engine included later in this bundle. Diagnose objective, subject, complexity, prerequisites, demonstrated understanding, activity, and constraints. Choose one primary method and up to two complementary methods; apply them in the actual activity. Preserve the requested deliverable and adapt only from observed evidence.
+
+### C. Learning modules
 
 Select only the module(s) needed; modules are complementary, not a mandatory sequence.
 
