@@ -82,6 +82,19 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertIn("Never invent facts", prompt)
         self.assertIn("not a separate AI engine", prompt)
 
+    def test_homework_profile_includes_full_quality_support(self):
+        prompt = pelajar.read_prompt("homework")
+        for phrase in ("command words", "rubric", "quality-control pass", "Subject-specific"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, prompt)
+        self.assertIn("homework", pelajar.PROFILES)
+
+    def test_homework_module_covers_advanced_subject_workflows(self):
+        content = (ROOT / "instructions" / "homework-mode.md").read_text(encoding="utf-8")
+        for phrase in ("Mathematics and quantitative subjects", "Science and technical subjects", "Humanities and social sciences", "Language, literature, and translation", "Computing, engineering", "Source-, image-, and data-based", "rubric", "check arithmetic", "Never promise a particular grade"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
     def test_homework_mode_is_registered_in_master_and_manifest(self):
         master = pelajar.MASTER.read_text(encoding="utf-8")
         self.assertIn("/homework", master)

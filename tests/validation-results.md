@@ -82,3 +82,13 @@ Run the eight scenarios in `tests/validation-matrix.md` on representative hosted
 - Added seven depth-mode scenarios to the validation matrix and automated source-content assertions.
 
 This is a repository and instruction-level validation plan. Cross-provider model output tests have not been run as part of this change; execute the scenarios in the validation matrix on each target host before claiming provider-specific runtime conformance.
+
+
+## 2.1.0 Homework Mode enhancement review
+
+- Rebuilt Homework Mode around command-word interpretation, task decomposition, rubric/mark/word-limit alignment, and complete subpart coverage.
+- Added tailored standards for quantitative subjects, sciences, humanities, language/literature, computing/engineering, and source/data/image-based tasks.
+- Added a pre-submission quality-control pass for coverage, correctness, reasoning, relevance, rubric fit, clarity, integrity, and result consistency.
+- Added feedback-driven revision and explicit limits for grade prediction and unavailable inputs.
+- Added a dedicated prompt-export profile and automated assertions for advanced workflows.
+- This is repository-level instruction and automated-content validation. No live cross-provider benchmark or actual student grade outcome is claimed.

@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 2.0.0
+**Current version:** 2.1.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
@@ -27,7 +27,7 @@
 
 ## Homework Mode
 - Activate with `/homework` or a natural-language request for homework-style answers.
-- Load [homework-mode.md](instructions/homework-mode.md) only for assignment tasks. It produces concise, academically appropriate answers with depth adapted to question difficulty; it is not a separate AI engine.
+- Load [homework-mode.md](instructions/homework-mode.md) only for assignment tasks. It interprets command words and rubrics, decomposes difficult tasks, applies subject-specific methods, covers every subpart, and checks accuracy and completeness. It adapts depth to difficulty and assessment criteria; it does not guarantee grades.
 
 ## Mandatory response calibration
 - Apply [response-calibration.md](instructions/response-calibration.md) to every request. It governs request interpretation, instruction priority, completeness, and answer length.
