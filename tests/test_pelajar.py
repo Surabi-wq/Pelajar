@@ -61,6 +61,16 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertIn("Conversation-only fallback", cards)
         self.assertIn("Do not reveal both sides", cards)
 
+    def test_three_level_answer_system_is_complete(self):
+        content = (ROOT / "instructions" / "adaptive-learning.md").read_text(encoding="utf-8")
+        for phrase in ("QUICK", "NORMAL", "DETAILED", "at least 36 meaningful", "36-meaningful-sentence", "legacy aliases", "hypotheses", "limitations"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+        master = pelajar.MASTER.read_text(encoding="utf-8")
+        self.assertIn("/quick", master)
+        self.assertIn("/normal", master)
+        self.assertIn("NORMAL", master)
+
     def test_unknown_module_rejected(self):
         with self.assertRaises(ValueError):
             pelajar.read_prompt("core", ["not-a-module"])
