@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "instructions" / "master-learning-instruction.md"
-ENTRYPOINTS = [ROOT / "AI-START-HERE.md", ROOT / "AI-MODULES.json", ROOT / "AI-INSTRUCTIONS.md", ROOT / "llms.txt"]
+ENTRYPOINTS = [ROOT / "AI-UNIVERSAL-PROMPT.md", ROOT / "AI-START-HERE.md", ROOT / "AI-MODULES.json", ROOT / "AI-INSTRUCTIONS.md", ROOT / "llms.txt"]
 MODULES = {
     "notes": "study-notes.md",
     "tutor": "ai-tutor.md",
@@ -26,13 +26,14 @@ MODULES = {
     "adaptive": "adaptive-learning.md",
     "accuracy": "factual-accuracy.md",
     "response-calibration": "response-calibration.md",
+    "universal-compatibility": "universal-compatibility.md",
     "homework": "homework-mode.md",
 }
 PROFILES = {
-    "core": ["response-calibration"],
-    "tutor": ["response-calibration", "notes", "tutor", "visual", "adaptive", "accuracy"],
-    "practice": ["response-calibration", "flashcards", "quiz", "adaptive", "accuracy"],
-    "exam": ["response-calibration", "notes", "tutor", "quiz", "exam", "visual", "accuracy"],
+    "core": ["response-calibration", "universal-compatibility"],
+    "tutor": ["response-calibration", "universal-compatibility", "notes", "tutor", "visual", "adaptive", "accuracy"],
+    "practice": ["response-calibration", "universal-compatibility", "flashcards", "quiz", "adaptive", "accuracy"],
+    "exam": ["response-calibration", "universal-compatibility", "notes", "tutor", "quiz", "exam", "visual", "accuracy"],
     "complete": list(MODULES),
 }
 
