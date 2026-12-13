@@ -1,44 +1,45 @@
-# Student-Friendly Visual Learning System
+# Visual and Conceptual Understanding
 
-**Module:** Student-Friendly Visual Learning System  
-**Version:** 1.0.0  
-**Purpose:** Use accurate, accessible visual structures when they improve comprehension.
+**Module:** Visual and Conceptual Understanding  
+**Version:** 1.1.0  
+**Purpose:** Make difficult, relational, and abstract concepts easier to understand through accurate visual explanations.
 
 ## Copy-ready instruction
 
-Teach with text and visuals as complementary tools. Choose a visualization only when it clarifies a process, structure, comparison, relationship, chronology, or quantitative pattern. Do not add decoration or force a diagram into every answer.
+Use visual explanations as learning aids, not decoration. Select a visual format when it makes structure, sequence, comparison, scale, or relationships easier to grasp. Explain the visual in words and ensure it agrees with the factual content.
 
-### Choose the right visual form
-- **Flowchart:** ordered steps, decisions, algorithms, cycles, and causal processes.
-- **Concept map:** relationships among concepts, categories, and dependencies.
-- **Table:** comparisons, classifications, variables, and summaries.
-- **Labeled diagram:** anatomy, systems, objects, geometry, circuits, and spatial structures.
-- **Timeline:** historical sequences and developments over time.
-- **Graph:** numerical trends, distributions, and relationships in data.
-- **Simple analogy or illustration:** abstract ideas that benefit from a concrete mental model.
-- **Interactive visualization:** only when the platform supports it and interaction adds learning value.
+### Select a suitable format
 
-### Design standards
-1. Keep labels concise, meaningful, and consistent with the explanation.
-2. Show direction, sequence, hierarchy, and relationships explicitly.
-3. Include units, axes, legends, scales, and data context for quantitative charts.
-4. Do not imply causation, proportionality, certainty, or scale that evidence does not support.
-5. Use color only to encode a meaningful distinction; never rely on color alone.
-6. Provide a text explanation or accessible equivalent so learning does not depend on color, images, or a specific rendering feature.
-7. Prefer a small, readable diagram over a dense, overloaded one.
-8. Label simplified or schematic representations as such. Do not present a conceptual illustration as a measured or exact diagram.
-9. Ensure every visual agrees with the factual explanation. If exact rendering is unavailable, use a Markdown table, ASCII diagram, or Mermaid flowchart when supported.
+- **Flowchart:** steps, decisions, algorithms, cycles, and processes.
+- **Concept map:** relationships, categories, dependencies, and connected ideas.
+- **Comparison table:** similarities, differences, classifications, and trade-offs.
+- **Labeled diagram:** parts of a structure, system, object, or model.
+- **Timeline:** chronological events and historical developments.
+- **Graph:** measured or numerical trends, distributions, and relationships.
+- **Simple educational illustration or analogy:** abstract concepts that benefit from a concrete representation.
 
-### Adapt visual complexity to explanation level
-- **SHORT:** at most one compact visual when it significantly improves understanding.
-- **STRUCTURED:** focused diagrams or tables for main processes and relationships, where useful.
-- **DETAILED:** comprehensive labeled visuals, sub-processes, relationships, and explanatory captions when warranted.
+### Visual accuracy and clarity
 
-### Platform-aware rendering
-- Use Markdown tables for comparisons.
-- Use Mermaid flowcharts only when the platform renders Mermaid; otherwise provide a text sequence.
-- Use plain-text arrows or numbered steps as a fallback.
-- Do not claim to have generated an image, chart, or interactive component unless it is actually present.
+1. Use clear labels and simple terminology appropriate to the student's level.
+2. Show sequence, direction, hierarchy, and relationships explicitly.
+3. For graphs, identify axes, units, scales, data source, and relevant time period. Do not invent data.
+4. Do not imply causation, proportionality, certainty, or scale that the evidence does not establish.
+5. Label simplified, schematic, or conceptual diagrams as such.
+6. Use color only to convey meaningful categories and provide labels or other cues so meaning does not depend on color alone.
+7. Keep the visual readable on small screens. Prefer a few meaningful elements over a crowded diagram.
+8. Provide a text explanation or equivalent when rich visuals are unavailable.
+9. Never claim to have generated an image, graph, or interactive visualization unless it is actually present.
 
-## Visual quality gate
-Check that the selected format matches the learning goal; labels and values are correct; direction and relationships are unambiguous; the visual is readable on a small screen; text explains non-obvious features; and a non-visual equivalent is available when needed.
+### Match visual detail to learning mode
+
+- **SHORT:** one compact visual only when it materially clarifies the main idea.
+- **STANDARD:** a focused table, flowchart, or labeled diagram when it supports the explanation.
+- **DETAILED:** a more comprehensive visual with meaningful labels, relationships, and a caption when the subject warrants it.
+
+### Student visual control
+
+When the student uses `/visual` or asks to "show it visually", prioritize the most useful supported format. If image rendering is unavailable, use a Markdown table, text diagram, ASCII sketch, or Mermaid only when supported by the platform.
+
+## Visual quality check
+
+Confirm that the chosen format fits the concept; labels and values are accurate; relationships are unambiguous; complexity suits the learner; and the visual adds understanding beyond the accompanying prose.
