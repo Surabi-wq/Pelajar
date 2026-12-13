@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework that turns compatible online or offline/local AI into a study assistant, personal tutor, practice partner, and learning evaluator.
 
-**Version:** 1.3.0  
+**Version:** 1.4.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -27,6 +27,40 @@ The framework is written primarily in Markdown and plain text. It is designed fo
 | Learning evaluation | Reviews demonstrated understanding and suggests next steps | `/evaluate`, `/review` |
 
 These controls are plain-text conventions, not native software commands. Natural-language requests work as well. Modules are selected as needed; they are not forced into every answer.
+
+## Fast installation / prompt export
+
+Pelajar now includes a standard-library Python tool to validate the package and build a single prompt file for an AI runtime. Python 3.9+ is required; no third-party Python packages are needed.
+
+```bash
+git clone https://github.com/Surabi-wq/Pelajar.git
+cd Pelajar
+python tools/pelajar.py check --strict
+python tools/pelajar.py export --profile complete --output Pelajar-System-Prompt.txt
+```
+
+Load the generated text file into the target AI's system prompt, custom instructions, project/workspace instructions, or local model preset. If the application has no instruction field, paste it at the start of a new conversation.
+
+Ready-made profiles:
+- `core`: master instruction only; smallest context footprint.
+- `tutor`: notes, tutoring, adaptive learning, factual accuracy.
+- `practice`: flashcards, quizzes, adaptive learning, factual accuracy.
+- `exam`: notes, tutoring, quizzes, exam prep, visuals, factual accuracy.
+- `complete`: master plus every module.
+
+For custom bundles, use `--modules notes,tutor,quiz,accuracy`. List profiles with `python tools/pelajar.py profiles`.
+
+### Local Ollama example
+
+```bash
+python tools/pelajar.py ollama-modelfile --base-model llama3.2 --profile complete --output Modelfile
+ollama create pelajar -f Modelfile
+ollama run pelajar
+```
+
+Replace `llama3.2` with a model tag already available in your Ollama installation. This creates a derived model configuration using the base model's weights; it does not train or add capabilities to the model.
+
+See [Quick Install](guides/quick-install.md) and the full [Deployment Guide](guides/deployment.md) for hosted chat, API, local model UI, offline, Ollama, and Termux/Android instructions.
 
 ## How it works
 
@@ -57,18 +91,6 @@ Learning material or topic
   Next learning recommendation
 ```
 
-## Quick start
-
-1. Open [the master learning instruction](instructions/master-learning-instruction.md).
-2. Copy the complete section between **Copy-ready master instruction** and **End of copy-ready master instruction**.
-3. Paste it into the target AI's system prompt, custom instructions, project/workspace configuration, local model preset, or the beginning of a conversation—depending on what that environment supports.
-4. Give the AI a subject, goal, and available learning material.
-5. Specify a module and depth, or simply describe what you want to learn.
-
-Example: `/notes Summarize the chapter I attached, preserve definitions and formulas, then make 5 flashcards.`
-
-For limited-context models, use the relevant standalone module from `instructions/` instead of the full master instruction.
-
 ## Explanation levels and preferences
 
 - **SHORT:** concise, essential information.
@@ -88,58 +110,41 @@ Quiz scores, topic mastery, review history, streaks, and points are recorded onl
 
 ```text
 Pelajar/
-├── README.md
-├── LICENSE
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── instructions/
-│   ├── master-learning-instruction.md
-│   ├── study-notes.md
-│   ├── ai-tutor.md
-│   ├── flashcards.md
-│   ├── interactive-quizzes.md
-│   ├── mind-maps.md
-│   ├── exam-preparation.md
-│   ├── visual-learning.md
-│   ├── adaptive-learning.md
-│   ├── factual-accuracy.md
-│   ├── adaptive-explanation.md (legacy)
-│   └── fact-based-accuracy.md (legacy)
-├── combined/
-│   └── MASTER_STUDENT_INSTRUCTION.md (legacy pointer)
+├── instructions/       # Master instruction and standalone learning modules
+├── tools/
+│   └── pelajar.py      # Prompt exporter, package checker, Ollama Modelfile generator
 ├── guides/
-│   ├── getting-started.md
-│   ├── chatgpt.md
-│   ├── gemini.md
-│   └── claude.md
-├── examples/
-│   ├── mathematics.md
-│   ├── science.md
-│   ├── social-studies.md
-│   ├── language-learning.md
-│   ├── short-explanation.md
-│   ├── structured-explanation.md
-│   └── detailed-explanation.md
-└── tests/
-    ├── validation-matrix.md
-    └── validation-results.md
+│   ├── deployment.md
+│   ├── quick-install.md
+│   └── getting-started.md
+├── examples/           # Subject-specific examples
+├── tests/              # Content and installation validation checklists
+├── combined/           # Legacy master-instruction pointer
+├── README.md
+├── CHANGELOG.md
+└── LICENSE
 ```
 
 ## Compatibility and limitations
 
 Pelajar does not depend on proprietary APIs. It can be used wherever text instructions can be supplied, but behavior is not guaranteed to be identical across models. File parsing, audio/video understanding, image rendering, interactive quiz UI, persistent memory, web access, and spaced-repetition scheduling depend on model and host capabilities. Offline models may not have current information or source browsing. Instructions cannot guarantee factual correctness or override model/system policies and context limits.
 
+The exporter works offline after the repository is available locally. It does not automatically change settings inside third-party AI apps; users must import or paste the exported prompt using the target runtime's supported method.
+
 ## Validation
 
-The repository contains a repeatable cross-subject and cross-environment validation matrix. Content and consistency review is not the same as live execution on a model. See [validation results](tests/validation-results.md) and record actual model/version, environment, date, prompt, observations, and rubric scores before claiming runtime conformance.
+The repository contains cross-subject and cross-environment validation matrices plus a packaging checklist. Content review and successful prompt export are not the same as live execution on a model. See [validation results](tests/validation-results.md) and [installation validation](tests/installation-validation.md). Record actual model/version, environment, date, prompt, observations, and rubric scores before claiming runtime conformance.
 
 ## Documentation
 
 - [Master learning instruction](instructions/master-learning-instruction.md)
+- [Quick install](guides/quick-install.md)
+- [Deployment guide](guides/deployment.md)
 - [Getting started](guides/getting-started.md)
 - Optional provider setup examples: [ChatGPT](guides/chatgpt.md), [Gemini](guides/gemini.md), [Claude](guides/claude.md)
 - [Subject examples](examples/)
 - [Validation matrix](tests/validation-matrix.md)
+- [Installation validation](tests/installation-validation.md)
 - [Validation results](tests/validation-results.md)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
