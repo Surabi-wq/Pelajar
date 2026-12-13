@@ -1,23 +1,21 @@
-# Using UASL with Google Gemini
+# Using Pelajar with Google Gemini
 
-## Recommended setup
+## Setup
+1. Copy the complete copy-ready section from combined/MASTER_STUDENT_INSTRUCTION.md.
+2. Paste it into a Gemini instruction or personalization feature if one is available in your product experience. Feature names, limits, and availability may vary.
+3. Otherwise paste the instruction at the start of a new learning chat.
+4. State the subject, your current knowledge level, and the mode you want.
 
-1. Copy the **Copy-ready master instruction** from combined/MASTER_STUDENT_INSTRUCTION.md.
-2. Paste it into the instruction or personalization feature available in your Gemini experience, if available. Feature names, availability, and character limits can vary by product, region, account, and date.
-3. Otherwise paste the instruction at the beginning of a new chat.
-4. For limited instruction fields, use the three independent module files selectively or provide the master instruction within the conversation.
+## Example requests
+- "I am new to algebra. Build the foundations and teach linear equations. /standard"
+- "Summarize the main idea of plate tectonics. /short"
+- "Explain the causes and consequences of the French Revolution with a timeline. /detailed /visual"
+- "Give me another example of the concept. /example"
+- "Create practice questions and explain my mistakes. /practice"
+- "Review the ideas we discussed earlier in this conversation. /review"
 
-## In a conversation
+## Notes
+The commands are ordinary text conventions, not native Gemini commands. Natural-language requests are equivalent. Gemini features, source access, and visual rendering depend on the product, account, and current configuration. Do not assume a source was verified unless it was actually consulted.
 
-Examples:
-- "Explain fractions. SHORT."
-- "Describe how vaccines train the immune system. STRUCTURED, use a labeled sequence."
-- "Explain plate tectonics, including evidence and limitations. DETAILED."
-
-## Platform notes
-
-Gemini's tools, extensions, source access, and visual rendering depend on the product configuration. Do not assume that a source was checked merely because a response includes a citation-like statement. Ask Gemini to identify sources it actually used and disclose when verification was unavailable.
-
-## Check the result
-
-Review explanation depth, source relevance, uncertainty disclosure, and diagram correctness. If a requested diagram is not rendered, request a plain-text flowchart or Markdown table.
+## Check the learning outcome
+Confirm that the tutor adapts to your level, defines unfamiliar terms, explains the reasoning, and responds to misunderstandings with a clear correction.
