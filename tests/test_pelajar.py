@@ -1,0 +1,49 @@
+"""Automated tests for the Pelajar prompt packager (standard library only)."""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import pelajar  # noqa: E402
+
+
+class PromptBuilderTests(unittest.TestCase):
+    def test_all_profiles_resolve(self):
+        for profile in pelajar.PROFILES:
+            with self.subTest(profile=profile):
+                prompt = pelajar.read_prompt(profile)
+                self.assertIn("Universal AI Study & Learning Tutor", prompt)
+
+    def test_complete_contains_every_module(self):
+        prompt = pelajar.read_prompt("complete")
+        for key, filename in pelajar.MODULES.items():
+            with self.subTest(module=key):
+                self.assertIn(f"# Optional module: {key.title()}", prompt)
+                self.assertIn(filename.split(".")[0].replace("-", " ").split()[0], prompt.lower())
+
+    def test_custom_module_selection(self):
+        prompt = pelajar.read_prompt("core", ["tutor"])
+        self.assertIn("# Optional module: Tutor", prompt)
+        self.assertNotIn("# Optional module: Flashcards", prompt)
+
+    def test_unknown_module_rejected(self):
+        with self.assertRaises(ValueError):
+            pelajar.read_prompt("core", ["not-a-module"])
+
+    def test_export_writes_utf8_file(self):
+        prompt = pelajar.read_prompt("tutor")
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "nested" / "prompt.txt"
+            pelajar.write_output(prompt, str(target))
+            self.assertEqual(target.read_text(encoding="utf-8"), prompt)
+
+    def test_master_and_modules_exist(self):
+        self.assertTrue(pelajar.MASTER.is_file())
+        for filename in pelajar.MODULES.values():
+            self.assertTrue((ROOT / "instructions" / filename).is_file(), filename)
+
+
+if __name__ == "__main__":
+    unittest.main()
