@@ -87,7 +87,7 @@ python tools/pelajar.py export --profile tutor --output Pelajar-Tutor.txt
 python tools/pelajar.py export --profile complete --output Pelajar-Complete.txt
 ```
 
-Profiles: `core`, `tutor`, `practice`, `exam`, and `complete`. For a custom set: `--modules notes,tutor,quiz,accuracy`.
+Profiles: `core`, `tutor`, `practice`, `exam`, `homework`, and `complete`. Use `--profile homework` for the dedicated assignment-solving instruction set. For a custom set: `--modules notes,tutor,quiz,accuracy`.
 
 ## How it works
 
