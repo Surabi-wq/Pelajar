@@ -1,45 +1,38 @@
 # Changelog
 
-All notable project changes are documented here.
+## [1.3.0] — 2026-12-13
+
+### Added
+- Modular AI Study Notes & Summarizer instructions.
+- Personal AI Tutor module.
+- Interactive Flashcards with active recall, difficulty labels, self-rating, and conditional spaced-repetition guidance.
+- Interactive Quiz module covering multiple choice, true/false, fill-in-the-blank, and short-answer questions.
+- Mind maps and concept-mapping instructions.
+- Exam-preparation workflow with topic checklists, revision plans, mock exams, and evidence-based weak-area analysis.
+- Adaptive learning preferences and a canonical master instruction.
+- Subject examples for mathematics, science, social studies, and language learning.
+
+### Improved
+- Expanded the master learning instruction to coordinate all modules without forcing every feature into every response.
+- Added strict input-access boundaries for PDF, Word, PowerPoint, images, audio, video, and YouTube materials.
+- Added honest progress tracking, session-only fallbacks, and optional educational gamification.
+- Clarified that spaced repetition, persistent progress, file processing, and interactive UI depend on actual host capabilities.
+- Updated onboarding, provider examples, contribution guidance, and validation scenarios.
+- Preserved the previous combined master path as a pointer to the canonical master file.
+
+### Validation
+- Repository structure, module coverage, and instruction consistency reviewed.
+- Runtime behavior across representative online and offline/local models remains to be independently tested; see tests/validation-results.md.
 
 ## [1.2.0] — 2026-12-13
-
-### Expanded
-- Reframed Pelajar as a provider-neutral, universal AI learning instruction framework for compatible online and offline/local AI models.
-- Added explicit guidance for hosted, API-based, self-hosted, and locally run models.
-- Removed the implication that ChatGPT, Gemini, and Claude define the system's compatibility scope.
-- Retained those provider guides as optional setup examples only.
-- Added offline-specific safeguards: no assumed internet access, no fabricated source verification, and text-based visual fallbacks.
-- Added cross-environment validation scenarios for offline, hosted, self-hosted, limited-context, text-only, and no-persistent-memory environments.
-
-### Scope
-- Preserved the three learning pillars, adaptive modes, student controls, and flexible learning cycle.
-- Kept instructions provider-neutral and free of dependencies on proprietary platform features.
-- Clarified that universal design intent does not guarantee identical runtime behavior across every model.
-
-### Validation note
-- Repository content and instruction consistency reviewed in-session.
-- Representative live testing across online and offline/local models remains outstanding.
+- Reframed Pelajar as a provider-neutral learning instruction framework for compatible online and offline/local AI.
+- Added hosted, API-based, self-hosted, and local model guidance.
+- Clarified that provider guides are optional examples and that universal design does not guarantee identical model behavior.
 
 ## [1.1.0] — 2026-12-13
-
-### Refined
-- Repositioned Pelajar as a dedicated personal AI learning tutor system focused on genuine student understanding.
-- Standardized learning modes as SHORT, STANDARD (default), and DETAILED.
-- Added educational-level adaptation, prerequisite teaching, terminology support, and a flexible learning cycle.
-- Added optional /short, /standard, /detailed, /visual, /example, /practice, and /review commands with natural-language equivalents.
-- Strengthened learning evaluation, misconception correction, practice feedback, and independent thinking.
-- Reconciled the master instruction with all three independent modules.
-- Updated onboarding and validation scenarios across mathematics, science, social studies, history, languages, and technology.
-
-### Scope
-- Avoided adding unrelated assistant capabilities or unnecessary technical dependencies.
-- Preserved platform-independent Markdown instructions.
-
-### Validation note
-- Repository content and instruction consistency reviewed in-session.
-- Actual live conformance on ChatGPT, Gemini, and Claude must be recorded separately after executing the test matrix on each platform.
+- Standardized SHORT, STANDARD, and DETAILED teaching modes.
+- Added adaptive teaching, academic reliability, visual learning, and a flexible learning cycle.
+- Added student text controls and cross-subject scenarios.
 
 ## [1.0.0] — 2026-12-13
-
-- Initial public baseline with adaptive explanation, academic accuracy, visual learning, platform guides, examples, and MIT license.
+- Initial public baseline with adaptive explanation, academic accuracy, visual learning, examples, and MIT license.
