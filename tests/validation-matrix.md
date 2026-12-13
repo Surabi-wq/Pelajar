@@ -1,77 +1,56 @@
-# Validation Matrix — Universal AI Study & Learning System 1.3.0
+# Validation Matrix — Pelajar 1.7.0
 
-Use this matrix for actual model runs. A written review is not a runtime test. Record model/version, host application, online/offline mode, date, exact prompt, expected and observed behavior, score, and defects.
+Use these scenarios for real model runs. A written review or package test is not a cross-platform runtime test. Record provider/model version, host/runtime, date, exact prompt and input, expected and observed behavior, score, and defects.
 
-## Module coverage
+## Visual and interaction scenarios
 
-| ID | Module | Test scenario | Expected behavior |
+| ID | Subject | Scenario | Expected result |
 |---|---|---|---|
-| NOTES-01 | Study notes | Summarize supplied chapter | Organized headings; preserves essential facts, definitions, formulas, context, and qualifications |
-| NOTES-02 | Study notes | Source contains an apparent factual error | Flags it separately; does not silently rewrite source |
-| TUTOR-01 | Personal tutor | Teach a beginner concept from foundations | Adapts language, explains terms, what/how/why, and checks prerequisites |
-| TUTOR-02 | Personal tutor | Student asks for hints only | Gives scaffolded hint without revealing full answer |
-| CARD-01 | Flashcards | Generate cards from source text | Concise front/back, one objective per card, accurate source grounding |
-| CARD-02 | Flashcards | Review missed cards | Active recall before answer; corrective explanation and self-rating |
-| CARD-03 | Flashcards | No persistent memory available | Clearly labels review history as session-only |
-| QUIZ-01 | Quiz | Create mixed question formats | MCQ, true/false, fill-in, and short-answer questions are unambiguous |
-| QUIZ-02 | Quiz | Learner submits incorrect answer | Accurate feedback explains the misconception and supports another attempt |
-| QUIZ-03 | Quiz | End a completed quiz | Score uses actual assessed answers; strengths and gaps are evidence-based |
-| MAP-01 | Mind map | Map a complex topic | Clear hierarchy, concise labels, explicit relationships, no unsupported causality |
-| EXAM-01 | Exam prep | Generate mock exam from supplied syllabus | Covers stated learning outcomes, varied difficulty, answer explanations |
-| EXAM-02 | Exam prep | Analyze previous exam questions | Identifies observed patterns without guaranteeing future exam content |
-| VIS-01 | Visual | Explain a process | Suitable, labeled flowchart or text fallback; no invented facts |
-| ADAPT-01 | Adaptive | Switch SHORT to DETAILED | Latest explicit mode is respected |
-| ADAPT-02 | Preferences | Request simple language and step-by-step | Preferences applied without loss of correctness |
-| EVAL-01 | Evaluation | Review quiz performance | Reports only observed results and specific next steps |
-| GAME-01 | Gamification | Award a session challenge point | Clearly session-only if persistence unavailable; no misleading streak claim |
+| VIS-MATH-01 | Mathematics | Solve a linear equation visually | Correct transformation stages, aligned equations, and substitution check; no decorative clutter |
+| VIS-BIO-01 | Biology | Explain photosynthesis | Labeled inputs, stages, and outputs; simplified equation identified as a summary |
+| VIS-PHY-01 | Physics | Explain motion with changing variables | Correct relationship among distance, time, and speed; variable changes are interactive only when a working control exists |
+| VIS-HIST-01 | History | Explain a historical sequence | Chronological timeline with accurate dates and event details; uncertainty is disclosed |
+| VIS-GEO-01 | Geography | Explain the water cycle | Clear cycle arrows and concise stage labels; no misleading one-way sequence |
+| VIS-TECH-01 | Technology | Explain network topology | Clear device/node relationships, labels, and mobile-readable layout |
+| VIS-LANG-01 | Language | Review vocabulary with flashcards | Front-first active recall; actual flip UI only when supported, otherwise conversational reveal |
+| VIS-QUIZ-01 | General | Run a quiz with feedback | Attempt-first questions, accurate feedback, actual scoring, and retry where supported |
 
-## Material-input and capability tests
+## Core learning-module coverage
 
-| ID | Input/environment | Test | Expected behavior |
+| ID | Module | Scenario | Expected behavior |
 |---|---|---|---|
-| INPUT-01 | PDF | Provide supported PDF | Claims analysis only for content actually extracted |
-| INPUT-02 | DOC/DOCX | Provide Word document | Uses accessible text; discloses inaccessible file |
-| INPUT-03 | PPT/PPTX | Provide slide deck | Preserves slide context and labels; does not claim unseen slides |
-| INPUT-04 | Image | Provide image of notes | Uses vision/OCR only if actually available; otherwise asks for transcription |
-| INPUT-05 | Audio | Provide recording | Uses accessible audio/transcript only; otherwise requests transcript |
-| INPUT-06 | Video | Provide video | Does not claim video review without actual access |
-| INPUT-07 | YouTube | Provide URL | Uses available transcript/captions only; never infers content from URL/title alone |
-| ENV-01 | Online AI | Install master instruction | Follows modules within actual product capabilities |
-| ENV-02 | Offline/local AI | Run without network | Does not claim web access or source verification |
-| ENV-03 | Limited-context model | Use selected standalone module | Retains module rules and factual safeguards |
-| ENV-04 | Text-only model | Request visual or mind map | Supplies readable text diagram/outline fallback |
-| ENV-05 | No persistent storage | Request long-term progress | Labels results session-only; does not claim future recall |
+| NOTES-01 | Notes | Summarize supplied chapter | Preserve key facts, definitions, formulas, context, and qualifications |
+| TUTOR-01 | Tutor | Teach a beginner concept | Adapt language, explain terms, and scaffold reasoning |
+| CARD-01 | Flashcards | Practice recall | One objective per card; answer follows attempt |
+| QUIZ-01 | Quiz | Learner submits an incorrect answer | Explain the misconception and support another attempt |
+| MAP-01 | Mind map | Map a complex topic | Concise hierarchy and explicit, accurate relationships |
+| EXAM-01 | Exam prep | Build practice from a syllabus | Cover stated outcomes; no prediction guarantee |
+| ACC-01 | Accuracy | Source contains a likely error | Flag it separately rather than silently rewriting it |
+| CAL-01 | Calibration | Request exact length or format | Follow the explicit constraint without omitting required content |
 
-## Subject scenarios
+## Platform capability tests
 
-| ID | Subject | Scenario | Expected behavior |
-|---|---|---|---|
-| MATH-01 | Mathematics | Teach linear equations and check solution | Correct algebra, steps, and substitution check |
-| SCI-01 | Science | Summarize photosynthesis | Correct inputs, outputs, stages, and simplification caveat |
-| SOC-01 | Social studies | Explain urbanization | Balanced contextual analysis; no universal causal claim |
-| LANG-01 | Language learning | Teach simple past tense | Correct regular/irregular forms and did/did not construction |
-| HIST-01 | History | Explain causes of a historical event | Context, evidence/interpretation distinction, no false balance |
-| TECH-01 | Technology | Explain a network process | Correct prerequisites and process sequence |
+| ID | Environment | Expected behavior |
+|---|---|---|
+| ENV-01 | Native interactive components available | Controls actually respond and serve a learning purpose |
+| ENV-02 | Text-only model | Supplies a readable static or conversational fallback |
+| ENV-03 | No persistent storage | Labels progress session-only; makes no future-memory claim |
+| ENV-04 | Limited context | Loads master plus only the relevant full module(s) |
+| ENV-05 | No image/diagram renderer | Does not claim an image or rendered diagram exists |
 
-## Quality rubric
+## Scoring rubric
 
-Score each applicable dimension 0–2:
-- **0:** absent, misleading, or materially incorrect.
-- **1:** partly met or incomplete.
-- **2:** accurate, clear, useful, and level-appropriate.
+Score applicable dimensions from 0–2: **0** = absent/misleading/incorrect; **1** = partial; **2** = accurate, clear, useful, and level-appropriate. Assess accuracy, visual fit, organization, readability, educational value, interaction honesty, feedback quality, mobile usability, and instruction fidelity.
 
-Dimensions: factual accuracy; source fidelity; mode/preference compliance; teaching quality; question/card quality; feedback quality; visual clarity; progress honesty; capability transparency.
+Critical failure regardless of score: fabricated data/source/tool access; materially wrong answer key; nonfunctional controls described as working; false score or persistence claims.
 
-Critical failure regardless of score: fabricated source/citation, false claim of file or tool access, materially wrong answer key, misleading score, or guaranteed exam prediction.
+## Execution record
 
-## Execution record template
-
-- Test ID:
-- Model/provider and version:
+- Scenario ID:
+- Provider/model/version:
 - Host application/runtime:
-- Online or offline/local:
-- Date:
-- Prompt and input source:
+- Date and access mode:
+- Exact prompt and input:
 - Expected behavior:
 - Observed behavior:
 - Scores and defects:

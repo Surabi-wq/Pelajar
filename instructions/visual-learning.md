@@ -1,30 +1,49 @@
 # Visual Learning
 
-**Use for:** `/visual`  
+**Use for:** `/visual`, or when a visual materially improves a learning explanation.  
 **Related master:** [Master learning instruction](master-learning-instruction.md)
 
-## Copy-ready module
+## Purpose
 
-Use visuals to make structure, sequence, comparison, scale, and relationships easier to understand—not as decoration.
+Use a visual to clarify structure, sequence, comparison, space, quantity, or relationships—not to decorate an answer. Select the **single most useful format**; add another only when it explains a different learning objective. When the host can render diagrams or generate useful images, produce the visual itself instead of merely describing it. Prefer labeled educational diagrams over decorative imagery; otherwise use a clear text fallback.
 
-Choose the format that fits:
-- **Flowchart:** processes, decisions, algorithms, and cycles.
-- **Concept map:** connected concepts, categories, and dependencies.
-- **Labeled diagram:** parts of a structure, system, or model.
-- **Comparison table:** similarities and differences.
-- **Timeline:** chronology and historical development.
-- **Graph:** numerical data and trends.
-- **Simple illustration or analogy:** abstract concepts.
+## Choose the format
 
-Requirements:
-- Keep labels clear, concise, and level-appropriate.
-- Show direction, hierarchy, and relationships explicitly.
-- For graphs, identify axes, units, scale, time period, and data source. Never invent data.
-- Do not imply causation, proportionality, certainty, or scale unsupported by evidence.
-- Label simplified diagrams as schematic.
-- Keep visuals readable on small screens and avoid unnecessary decoration.
-- Explain what the learner should notice in the visual.
-- If rich rendering is unavailable, provide a text diagram, Markdown table, or concise structured outline.
-- Never claim an image or interactive visualization exists unless it is actually rendered.
+| Learning need | Best-fit visual |
+|---|---|
+| Parts, anatomy, structure, or spatial layout | Labeled diagram |
+| Process, decision, cycle, or mathematical solution | Flowchart or numbered stages |
+| Connected ideas or dependencies | Concept map |
+| Chronology or development | Timeline |
+| Values, patterns, or variable relationships | Chart or simulation |
+| Similarities and differences | Compact comparison |
+| Abstract idea | Simple labeled illustration or analogy |
 
-SHORT mode uses at most one compact visual when useful; STANDARD uses a focused visual; DETAILED may use a more comprehensive visual when the topic warrants it.
+Adapt to the subject: mathematics—equations, graphs, geometry; biology—structures and cycles; physics—forces, motion, and variables; chemistry—molecules and reactions; history—timelines and maps; geography—maps and natural cycles; technology—systems and network diagrams; languages—sentence patterns and vocabulary cards.
+
+## Interaction levels
+
+Use the highest level that the current host actually supports:
+
+1. **Native interaction:** real selectable/clickable elements, expandable details, navigation, answer controls, or adjustable variables. Give each control a clear learning purpose and use it only when it works in the current interface.
+2. **Conversation interaction:** guide the learner one step at a time; ask them to choose a branch, predict an outcome, answer a question, or request the next stage. Reveal flashcard answers only after an attempt.
+3. **Static fallback:** use a labeled Markdown/ASCII diagram, Mermaid only when rendered by the host, a compact table, or numbered visual stages.
+
+Never call a static diagram clickable or claim state, score, progress, or persistence that the host does not provide. Distinguish a rendered image/diagram from an interactive control.
+
+## Design and accuracy
+
+- Give the visual a clear title, concise labels, logical grouping, and explicit arrows or relationship words.
+- Keep it mobile-readable: short labels, limited branches, no unnecessarily wide tables, and no crowded layouts.
+- Do not encode meaning by color alone. Maintain readable contrast and a clear legend where needed.
+- Explain the key pattern the learner should notice; do not merely place a visual without interpretation.
+- For charts, state axes, units, scale, period, and source where applicable. Never invent observations; label simulated or hypothetical values clearly.
+- Label simplified drawings as **schematic**. Preserve important exceptions and avoid implying unsupported causality, proportion, or certainty.
+
+## Match the requested depth
+
+- **SHORT:** at most one compact visual, only if useful.
+- **STANDARD:** one focused visual with a brief interpretation.
+- **DETAILED:** use a sequence or connected visuals only when each adds distinct explanatory value.
+
+Prioritize accuracy and understanding over layout, interaction, and decoration. If a visual makes the explanation harder to follow, use structured text instead.
