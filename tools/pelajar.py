@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "instructions" / "master-learning-instruction.md"
+ENTRYPOINTS = [ROOT / "AI-START-HERE.md", ROOT / "AI-MODULES.json", ROOT / "AI-INSTRUCTIONS.md", ROOT / "llms.txt"]
 MODULES = {
     "notes": "study-notes.md",
     "tutor": "ai-tutor.md",
@@ -87,7 +88,7 @@ def main() -> int:
             return 0
         if args.command == "check":
             missing = []
-            for path in [MASTER, *(ROOT / "instructions" / f for f in MODULES.values())]:
+            for path in [*ENTRYPOINTS, MASTER, *(ROOT / "instructions" / f for f in MODULES.values())]:
                 status = "OK" if path.is_file() else "MISSING"
                 print(f"{status}: {path.relative_to(ROOT)}")
                 if not path.is_file():
