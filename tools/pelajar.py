@@ -26,6 +26,7 @@ MODULES = {
     "adaptive": "adaptive-learning.md",
     "accuracy": "factual-accuracy.md",
     "response-calibration": "response-calibration.md",
+    "response-calibration": "response-calibration.md",
 }
 PROFILES = {
     "core": ["response-calibration"],
@@ -40,8 +41,14 @@ def read_prompt(profile: str, selected: list[str] | None = None) -> str:
     if not MASTER.is_file():
         raise FileNotFoundError(f"Master instruction not found: {MASTER}")
     sections = [MASTER.read_text(encoding="utf-8").strip()]
+    calibration_path = ROOT / "instructions" / "response-calibration.md"
+    if not calibration_path.is_file():
+        raise FileNotFoundError(f"Mandatory response calibration module not found: {calibration_path}")
+    sections.append("\\n\\n---\\n\\n# Mandatory module: Response Calibration\\n\\n" + calibration_path.read_text(encoding="utf-8").strip())
     names = PROFILES[profile] if selected is None else selected
     for name in names:
+        if name == "response-calibration":
+            continue
         if name not in MODULES:
             raise ValueError(f"Unknown module '{name}'. Choose from: {', '.join(MODULES)}")
         path = ROOT / "instructions" / MODULES[name]
