@@ -98,6 +98,19 @@ class PromptBuilderTests(unittest.TestCase):
             pelajar.write_output(prompt, str(target))
             self.assertEqual(target.read_text(encoding="utf-8"), prompt)
 
+    def test_universal_compatibility_is_in_every_profile(self):
+        for profile in pelajar.PROFILES:
+            with self.subTest(profile=profile):
+                prompt = pelajar.read_prompt(profile)
+                self.assertIn("Universal AI Compatibility", prompt)
+                self.assertIn("success criteria", prompt)
+
+    def test_universal_prompt_is_standalone_and_discoverable(self):
+        prompt = (ROOT / "AI-UNIVERSAL-PROMPT.md").read_text(encoding="utf-8")
+        for phrase in ("Understand before answering", "Instruction priority", "Answer depth", "Response fidelity", "Capability compatibility", "Final check"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, prompt)
+
     def test_master_and_modules_exist(self):
         self.assertTrue(pelajar.MASTER.is_file())
         for filename in pelajar.MODULES.values():
