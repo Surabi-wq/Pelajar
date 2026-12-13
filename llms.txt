@@ -26,3 +26,5 @@ Choose one subject-appropriate visual only when it improves understanding. Use a
 ## Capabilities and limitations
 
 This repository contains text instructions and packaging tools; it is not a model or universal installer. External URL access, context capacity, file import, persistent settings, tools, and model behavior depend on each AI provider and host application.
+
+Homework Mode: instructions/homework-mode.md — activate with /homework for concise, academically appropriate schoolwork answers with adaptive complexity. Load only for homework tasks.

@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.9.0] - 2026-12-13
+
+### Added
+- Added lightweight Homework Mode, activated with `/homework` or natural-language equivalents.
+- Added adaptive complexity for simple, moderate, and complex assignments.
+- Added assignment-format guidance for numbered responses, paragraphs, lists, comparisons, and calculation steps.
+- Added academic accuracy safeguards and explicit integration with the existing answer system.
+- Registered the module in the AI entry point, machine-readable manifest, prompt packager, and complete instruction bundle.
+- Added automated tests for Homework Mode selection and required behavior.
+
+### Design
+- Homework Mode reuses the existing AI response system; it does not introduce a separate engine.
+- The module is loaded only for homework tasks to keep default context lightweight.
+
+
 ## [1.8.0] — 2026-12-13
 
 ### Added

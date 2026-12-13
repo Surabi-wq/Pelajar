@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 1.8.0  
+**Version:** 1.9.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -47,13 +47,14 @@ The complete bundle preserves the master instruction and all canonical modules i
 | Exam preparation | Revision plans, mock exams, weak-area review | `/exam`, `/exam-prep` |
 | Visual learning | Subject-fit diagrams, timelines, graphs, and honest interactive/static fallbacks | `/visual` |
 | Advanced three-level answers | QUICK, NORMAL (default), and DETAILED academic explanations | `/quick`, `/normal`, `/detailed` (legacy aliases supported) |
+| Homework Mode | Concise, assignment-ready academic answers with adaptive complexity | `/homework` |
 | Response calibration | Request fidelity, completeness, proportional length | Every request |
 | Factual accuracy | Evidence, uncertainty, and academic integrity | Cross-cutting |
 
 
 Visual outputs are selective: Pelajar chooses a visual only when it makes the concept easier to understand, then uses native interaction when genuinely supported, conversational interaction otherwise, or a clear static fallback. This avoids overloading the AI with decorative or platform-specific requirements.
 
-Answer depth is selectable: QUICK gives the essential answer, NORMAL gives a clear and sufficiently complete explanation by default, and DETAILED provides comprehensive academic depth. For substantive topics, DETAILED targets at least 36 meaningful sentences without padding. The legacy `/short` and `/standard` cues remain supported. Controls are plain-text conventions; natural-language requests work too. Every request is additionally governed by response calibration, which prioritizes specific instructions and checks completeness before answering. Modules are selected as needed, not forced into every answer.
+Answer depth is selectable: QUICK gives the essential answer, NORMAL gives a clear and sufficiently complete explanation by default, and DETAILED provides comprehensive academic depth. For substantive topics, DETAILED targets at least 36 meaningful sentences without padding. The legacy `/short` and `/standard` cues remain supported. Controls are plain-text conventions; natural-language requests work too. Every request is additionally governed by response calibration, which prioritizes specific instructions and checks completeness before answering. Modules are selected as needed, not forced into every answer. Homework Mode is activated with `/homework`; it adapts answer depth to assignment difficulty and loads only for homework tasks.
 
 ## Link-only setup
 
