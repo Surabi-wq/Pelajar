@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.6.0] — 2026-12-13
+
+### Added
+- Mandatory response-calibration module applied to every user request.
+- Request parsing for deliverable, scope, constraints, success criteria, and dependencies.
+- Instruction priority, conflict resolution, completeness checks, and proportional answer-length guidance.
+- Tool/artifact fidelity rules requiring real execution when possible and verified reporting.
+
+### Improved
+- SHORT/STANDARD/DETAILED modes now prevent both under-answering and unnecessary verbosity.
+- Added task-based defaults for factual questions, how-to instructions, comparisons, complex explanations, implementation, and audits.
+- Reduced unnecessary clarification questions and unsolicited follow-up menus.
+
+
 ## [1.5.0] — 2026-12-13
 
 ### Added
