@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Use a visual to clarify structure, sequence, comparison, space, quantity, or relationships—not to decorate an answer. Select the **single most useful format**; add another only when it explains a different learning objective.
+Use a visual to clarify structure, sequence, comparison, space, quantity, or relationships—not to decorate an answer. Select the **single most useful format**; add another only when it explains a different learning objective. When the host can render diagrams or generate useful images, produce the visual itself instead of merely describing it. Prefer labeled educational diagrams over decorative imagery; otherwise use a clear text fallback.
 
 ## Choose the format
 
