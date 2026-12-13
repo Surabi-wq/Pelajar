@@ -26,6 +26,7 @@ MODULES = {
     "adaptive": "adaptive-learning.md",
     "accuracy": "factual-accuracy.md",
     "response-calibration": "response-calibration.md",
+    "homework": "homework-mode.md",
 }
 PROFILES = {
     "core": ["response-calibration"],
