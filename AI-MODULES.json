@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "Pelajar",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "loading_strategy": "universal_prompt_or_master_then_relevant_modules",
   "entrypoint": "AI-START-HERE.md",
   "canonical_master": "instructions/master-learning-instruction.md",
@@ -102,8 +102,10 @@
       "path": "instructions/homework-mode.md",
       "triggers": [
         "/homework",
-        "natural-language requests for concise, assignment-ready answers"
-      ]
+        "natural-language homework and assignment requests",
+        "worksheets, problem sets, essays, projects, source-based questions, and assignment review"
+      ],
+      "description": "High-quality assignment solving with command-word interpretation, difficulty-aware depth, subject-specific methods, rubric alignment, complete subpart coverage, and final quality control."
     }
   ],
   "preservation_policy": "Apply universal compatibility and response calibration to every request. All selected canonical instructions must be read and followed in full; never summarize or truncate a selected module. The latest specific user instruction takes priority.",
