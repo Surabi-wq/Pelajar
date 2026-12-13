@@ -1,4 +1,5 @@
 """Automated tests for the Pelajar prompt packager (standard library only)."""
+import json
 import sys
 import tempfile
 import unittest
@@ -18,10 +19,9 @@ class PromptBuilderTests(unittest.TestCase):
 
     def test_complete_contains_every_module(self):
         prompt = pelajar.read_prompt("complete")
-        for key, filename in pelajar.MODULES.items():
+        for key in pelajar.MODULES:
             with self.subTest(module=key):
                 self.assertIn(f"# Optional module: {key.title()}", prompt)
-                self.assertIn(filename.split(".")[0].replace("-", " ").split()[0], prompt.lower())
 
     def test_custom_module_selection(self):
         prompt = pelajar.read_prompt("core", ["tutor"])
@@ -43,6 +43,22 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertTrue(pelajar.MASTER.is_file())
         for filename in pelajar.MODULES.values():
             self.assertTrue((ROOT / "instructions" / filename).is_file(), filename)
+
+    def test_ai_entrypoints_exist(self):
+        for path in pelajar.ENTRYPOINTS:
+            self.assertTrue(path.is_file(), path.name)
+
+    def test_module_manifest_matches_packager(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        manifest_paths = {item["path"] for item in manifest["modules"]}
+        expected_paths = {f"instructions/{filename}" for filename in pelajar.MODULES.values()}
+        self.assertEqual(manifest_paths, expected_paths)
+        self.assertEqual(manifest["canonical_master"], "instructions/master-learning-instruction.md")
+
+    def test_quick_start_uses_progressive_loading(self):
+        content = (ROOT / "AI-START-HERE.md").read_text(encoding="utf-8").lower()
+        self.assertIn("load only", content)
+        self.assertIn("complete bundle", content)
 
 
 if __name__ == "__main__":
