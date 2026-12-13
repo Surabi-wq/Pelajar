@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "project": "Pelajar",
+  "version": "1.5.0",
+  "loading_strategy": "master_then_relevant_modules",
+  "entrypoint": "AI-START-HERE.md",
+  "canonical_master": "instructions/master-learning-instruction.md",
+  "complete_bundle": "AI-INSTRUCTIONS.md",
+  "modules": [
+    {
+      "id": "notes",
+      "path": "instructions/study-notes.md",
+      "triggers": [
+        "/notes",
+        "/summarize"
+      ]
+    },
+    {
+      "id": "tutor",
+      "path": "instructions/ai-tutor.md",
+      "triggers": [
+        "/teach",
+        "/tutor"
+      ]
+    },
+    {
+      "id": "flashcards",
+      "path": "instructions/flashcards.md",
+      "triggers": [
+        "/flashcards"
+      ]
+    },
+    {
+      "id": "quiz",
+      "path": "instructions/interactive-quizzes.md",
+      "triggers": [
+        "/quiz",
+        "/practice"
+      ]
+    },
+    {
+      "id": "mindmap",
+      "path": "instructions/mind-maps.md",
+      "triggers": [
+        "/mindmap"
+      ]
+    },
+    {
+      "id": "exam",
+      "path": "instructions/exam-preparation.md",
+      "triggers": [
+        "/exam",
+        "/exam-prep"
+      ]
+    },
+    {
+      "id": "visual",
+      "path": "instructions/visual-learning.md",
+      "triggers": [
+        "/visual"
+      ]
+    },
+    {
+      "id": "adaptive",
+      "path": "instructions/adaptive-learning.md",
+      "triggers": [
+        "/short",
+        "/standard",
+        "/detailed"
+      ]
+    },
+    {
+      "id": "accuracy",
+      "path": "instructions/factual-accuracy.md",
+      "triggers": [
+        "cross-cutting factual and assessment tasks"
+      ]
+    }
+  ],
+  "preservation_policy": "All canonical source instructions remain authoritative and unchanged by the loading strategy. Load only relevant modules; never summarize or truncate a module after selecting it."
+}
