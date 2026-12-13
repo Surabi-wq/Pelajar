@@ -1,19 +1,17 @@
 # Optional Setup Example: ChatGPT
 
-This is one provider-specific setup example for Pelajar. It does not mean Pelajar is limited to ChatGPT or to the other named providers in this repository. For general setup—including offline/local models—see [getting started](getting-started.md).
+This is one optional setup example, not a compatibility boundary. Pelajar is designed for any compatible online or offline/local AI that accepts text instructions.
 
-## Setup
-1. Copy the complete copy-ready section from combined/MASTER_STUDENT_INSTRUCTION.md.
-2. Add it to an available ChatGPT custom-instruction or project-instruction area. If unavailable or constrained by length, paste it at the start of a learning conversation.
-3. Begin with a subject, your current level, and an optional learning mode.
+1. Copy [the master learning instruction](../instructions/master-learning-instruction.md).
+2. Add it to an available custom-instruction or project-instruction area, or paste it at the start of a learning conversation.
+3. If the instruction is too long for the available context, use the specific module from `instructions/`.
 
-## Example requests
-- "Teach me fractions from the basics. I am a beginner. /standard"
-- "Explain the Pythagorean theorem briefly. /short"
-- "Teach cellular respiration in depth and include a flowchart. /detailed /visual"
-- "Give me three examples of metaphor. /example"
-- "Quiz me on the topic one question at a time. /practice"
-- "Review the concepts we covered in this chat. /review"
+Example requests:
+- `/notes Summarize this attached chapter and preserve key definitions.`
+- `/teach Explain quadratic equations from the basics. /standard`
+- `/flashcards Make 10 cards from the notes above.`
+- `/quiz Test me one question at a time, then explain my mistakes.`
+- `/mindmap Map the causes and effects of the Industrial Revolution.`
+- `/exam-prep Build a revision plan from this syllabus.`
 
-## Notes
-The commands are plain-text conventions interpreted by the model, not ChatGPT slash commands or application features. Natural-language equivalents work. Available browsing and visual rendering depend on the selected model, tools, and account.
+Commands are plain-text conventions, not native ChatGPT slash commands. File access, browsing, visual rendering, interactive components, and persistence depend on the selected model and product configuration.
