@@ -1,16 +1,30 @@
 # Pelajar — Universal AI Learning System
 
-> A cross-platform personal AI tutor instruction system focused on genuine student understanding.
+> A platform-independent personal AI tutor instruction system for students, designed for compatible online and offline/local AI models.
 
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
-**Version:** 1.1.0  
+**Version:** 1.2.0  
 **License:** MIT
 
 ## Purpose
 
-Pelajar guides AI platforms such as ChatGPT, Google Gemini, and Claude to act as personal subject tutors. Its purpose is to help students learn, understand, connect, and master subjects through adaptive teaching, academic reliability, examples, visual explanations, and appropriate learning evaluation.
+Pelajar is a reusable instruction framework that guides AI systems to act as personal subject tutors. It is designed for **online AI services and offline/local AI models**, rather than being tied to a particular provider or a short list of named products.
 
-This is not a general-purpose assistant or an automatic homework-completion tool. It is a reusable learning instruction system.
+Use it with any AI system that can accept text instructions through a system prompt, custom instructions, project/workspace configuration, model preset, or ordinary conversation prompt. This can include hosted chatbots, API-based models, self-hosted models, and local LLM applications.
+
+Its purpose is to help students learn, understand, connect, and master subjects through adaptive teaching, academic reliability, examples, visual explanations, and appropriate learning evaluation.
+
+Pelajar is not a general-purpose assistant or an automatic homework-completion tool. It is a reusable learning instruction system.
+
+## Compatibility scope
+
+- **Online/cloud AI:** hosted AI assistants, chatbot services, and AI models accessed over the internet.
+- **Offline/local AI:** locally installed or self-hosted models, including compatible open-weight/open-source LLMs.
+- **Other instruction-following AI:** any AI product or model that accepts and can follow natural-language teaching instructions.
+
+The framework is provider-neutral. Named platform guides in this repository are optional setup examples, not a compatibility whitelist or a restriction to those providers.
+
+**Important limitation:** universal availability does not mean guaranteed identical behavior. Compatibility depends on whether the AI accepts sufficient text instructions, follows them reliably, has adequate context capacity, and supports the requested capabilities. Offline models may have no web access; visual rendering and file/tool features depend on the host application. When persistent instructions are unavailable, paste the master instruction into the conversation or use a shorter adapted version.
 
 ## Three learning pillars
 
@@ -22,8 +36,10 @@ This is not a general-purpose assistant or an automatic homework-completion tool
 
 1. Open [the master tutor instruction](combined/MASTER_STUDENT_INSTRUCTION.md).
 2. Copy the complete section between **Copy-ready master instruction** and **End of copy-ready instruction**.
-3. Paste it into your AI platform's custom, project, or conversation instructions.
+3. Paste it into the AI's system prompt, custom instructions, project/workspace configuration, local model preset, or the beginning of a conversation—whichever the AI application supports.
 4. Start with a topic and optional mode, for example: `Teach me fractions from the basics. /standard`.
+
+If the target model has a small context window, adapt or shorten the instruction while preserving its three pillars, learning modes, accuracy rules, and flexible learning cycle.
 
 ## Student controls
 
@@ -37,7 +53,7 @@ This is not a general-purpose assistant or an automatic homework-completion tool
 | `/practice` | Generate practice and feedback |
 | `/review` | Reinforce previously covered concepts |
 
-Commands are optional text conventions. Natural-language equivalents work too.
+Commands are optional text conventions. Natural-language equivalents work; they are not native software commands.
 
 ## Repository structure
 
@@ -70,9 +86,7 @@ Pelajar/
 ## Documentation
 
 - [Getting started](guides/getting-started.md)
-- [ChatGPT guide](guides/chatgpt.md)
-- [Gemini guide](guides/gemini.md)
-- [Claude guide](guides/claude.md)
+- Optional provider examples: [ChatGPT](guides/chatgpt.md), [Gemini](guides/gemini.md), [Claude](guides/claude.md)
 - [Learning examples](examples/)
 - [Validation matrix](tests/validation-matrix.md)
 - [Validation results and limitations](tests/validation-results.md)
@@ -85,13 +99,13 @@ Pelajar/
 - Build missing foundations rather than assume prior knowledge.
 - Accuracy and evidence outrank confident wording.
 - Use visuals only when they improve conceptual understanding.
-- Keep commands simple and platform-independent.
+- Keep instructions provider-neutral and avoid dependencies on proprietary features.
 - Avoid features unrelated to the learning objective.
 
 ## Validation status
 
-The repository includes a repeatable subject-based validation matrix. The latest recorded content review is documented in [validation results](tests/validation-results.md). Platform-specific behavior must only be marked tested after real execution with the instructions installed; Gemini and Claude live conformance has not been independently verified here.
+The repository includes a repeatable subject-based validation matrix. The latest recorded content review is documented in [validation results](tests/validation-results.md). A true universal compatibility claim requires testing across representative online and offline/local models; instruction consistency alone is not proof of runtime compatibility.
 
 ## Limitations
 
-Instructions guide model behavior but cannot guarantee correctness or override platform policies, context limits, tool availability, or rendering capabilities. Source browsing and image/diagram rendering depend on the platform. Students should verify important and time-sensitive claims with authoritative sources.
+Instructions guide model behavior but cannot guarantee correctness or override model policies, system prompts, context limits, quantization-related capability differences, tool availability, or rendering capabilities. Offline/local models may not have internet or source-browsing access. Students should verify important and time-sensitive claims with authoritative sources when access is available.
