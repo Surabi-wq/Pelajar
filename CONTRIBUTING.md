@@ -1,40 +1,37 @@
 # Contributing
 
-Thank you for helping improve Universal AI Student Learning.
-
-## Contribution goals
-
-Contributions should improve educational value, factual reliability, clarity, accessibility, or cross-platform usability without making the instruction system unnecessarily complex.
+Contributions should improve educational value, factual reliability, accessibility, or cross-platform usability without adding unnecessary complexity.
 
 ## Before proposing a change
 
-1. Read the three modules in instructions/.
-2. Read the combined master instruction.
-3. Check whether the proposed rule duplicates or conflicts with an existing rule.
-4. Prefer platform-independent wording unless a platform-specific guide is being changed.
+1. Read the canonical master instruction at `instructions/master-learning-instruction.md`.
+2. Read the relevant module in `instructions/`.
+3. Check for duplicated rules or conflicts with the master instruction.
+4. Prefer provider-neutral Markdown and plain text.
+5. Update examples, validation scenarios, and CHANGELOG.md when behavior changes.
 
 ## Content standards
 
-- Use clear, respectful, student-oriented language.
-- Do not add unsupported factual claims or invented references.
-- Label examples as illustrative when they are not real research or data.
-- Keep copy-ready instructions separate from explanatory guidance.
-- Preserve the SHORT, STRUCTURED, and DETAILED terminology.
-- Ensure visual guidance includes accuracy and accessibility requirements.
-- Avoid instructions that claim an AI can guarantee correctness or browse when browsing is unavailable.
+- Use clear, respectful, student-centered language.
+- Preserve source meaning and distinguish source content from added explanation.
+- Do not add unsupported claims, invented references, or false claims of file/tool access.
+- State capability requirements for file parsing, visual rendering, persistence, and interactive behavior.
+- Keep SHORT, STANDARD, and DETAILED terminology consistent.
+- Ensure quiz questions have defensible answers and flashcards test one learning objective.
+- Never claim generated questions are guaranteed to appear in an actual examination.
+- Do not claim long-term progress tracking without persistent storage.
 
 ## Validation
 
-For meaningful changes, test at least one relevant scenario and record:
-- prompt or scenario;
-- expected behavior;
-- observed behavior;
-- pass/fail result;
-- platform and date, if known;
-- any limitation or follow-up.
+For meaningful changes, add scenarios across subjects and relevant environments. Record:
+- model/provider and version, if known;
+- online or offline/local environment and host application;
+- prompt and expected behavior;
+- observed output and rubric score;
+- defects, limitations, and retest outcome.
 
-Do not claim cross-platform validation unless the behavior was actually tested on those platforms.
+Do not claim cross-platform validation unless those environments were actually tested.
 
 ## Pull requests
 
-Describe the problem, the change, affected files, and validation performed. Keep pull requests focused. Update CHANGELOG.md when a change affects user-visible behavior.
+Describe the educational problem, implementation, affected files, and validation performed. Keep changes focused and update the changelog.
