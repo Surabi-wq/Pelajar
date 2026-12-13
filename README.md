@@ -1,42 +1,45 @@
-# Pelajar — Universal AI Student Learning
+# Pelajar — Universal AI Learning System
 
-> A modular, platform-independent instruction system for clearer explanations, evidence-aware answers, and useful educational visuals.
+> A cross-platform personal AI tutor instruction system focused on genuine student understanding.
 
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
-**Project name:** Universal AI Student Learning (UASL)  
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **License:** MIT
 
-## Project goal
+## Purpose
 
-UASL helps students configure AI assistants as adaptive learning tutors. It is designed for ChatGPT, Google Gemini, Claude, and other platforms that accept text instructions.
+Pelajar guides AI platforms such as ChatGPT, Google Gemini, and Claude to act as personal subject tutors. Its purpose is to help students learn, understand, connect, and master subjects through adaptive teaching, academic reliability, examples, visual explanations, and appropriate learning evaluation.
 
-## Three core systems
+This is not a general-purpose assistant or an automatic homework-completion tool. It is a reusable learning instruction system.
 
-1. **Adaptive Explanation System** — SHORT, STRUCTURED (default), and DETAILED levels.
-2. **Fact-Based Accuracy System** — evidence hierarchy, uncertainty disclosure, citation integrity, and correction of misconceptions.
-3. **Student-Friendly Visual Learning System** — appropriate flowcharts, concept maps, tables, diagrams, timelines, and graphs.
+## Three learning pillars
+
+1. **Adaptive Teaching** — SHORT, STANDARD (default), and DETAILED learning modes, adapted to the student's level and prior knowledge.
+2. **Factual and Academic Reliability** — established knowledge, credible references, honest uncertainty, and clear correction of misconceptions.
+3. **Visual and Conceptual Understanding** — purposeful flowcharts, concept maps, comparison tables, labeled diagrams, timelines, graphs, and simple educational illustrations.
 
 ## Quick start
 
-1. Open [the master instruction](combined/MASTER_STUDENT_INSTRUCTION.md).
-2. Copy the section titled **Copy-ready master instruction**.
-3. Paste it into your AI assistant's custom instructions, project instructions, or the beginning of a learning chat.
-4. Choose SHORT, STRUCTURED, or DETAILED in your request.
+1. Open [the master tutor instruction](combined/MASTER_STUDENT_INSTRUCTION.md).
+2. Copy the complete section between **Copy-ready master instruction** and **End of copy-ready instruction**.
+3. Paste it into your AI platform's custom, project, or conversation instructions.
+4. Start with a topic and optional mode, for example: `Teach me fractions from the basics. /standard`.
 
-For modular use, copy any one file from [instructions/](instructions/) independently.
+## Student controls
 
-## Documentation
+| Command | Behavior |
+|---|---|
+| `/short` | Concise core explanation |
+| `/standard` | Structured teaching (default) |
+| `/detailed` | Comprehensive explanation |
+| `/visual` | Prioritize a useful visual |
+| `/example` | Add examples |
+| `/practice` | Generate practice and feedback |
+| `/review` | Reinforce previously covered concepts |
 
-- [Getting started](guides/getting-started.md)
-- [ChatGPT guide](guides/chatgpt.md)
-- [Google Gemini guide](guides/gemini.md)
-- [Claude guide](guides/claude.md)
-- [Examples](examples/)
-- [Contributing](CONTRIBUTING.md)
-- [Changelog](CHANGELOG.md)
+Commands are optional text conventions. Natural-language equivalents work too.
 
-## Repository layout
+## Repository structure
 
 ```text
 Pelajar/
@@ -60,27 +63,35 @@ Pelajar/
 │   ├── structured-explanation.md
 │   └── detailed-explanation.md
 └── tests/
-    └── validation-matrix.md
+    ├── validation-matrix.md
+    └── validation-results.md
 ```
 
-## Design principles
+## Documentation
 
-- Accuracy before brevity or rhetorical confidence.
-- Distinguish facts, interpretations, assumptions, and uncertainty.
-- Use visuals only when they improve comprehension.
-- Keep instructions platform-independent where possible.
-- Separate copy-ready instructions from explanatory documentation.
+- [Getting started](guides/getting-started.md)
+- [ChatGPT guide](guides/chatgpt.md)
+- [Gemini guide](guides/gemini.md)
+- [Claude guide](guides/claude.md)
+- [Learning examples](examples/)
+- [Validation matrix](tests/validation-matrix.md)
+- [Validation results and limitations](tests/validation-results.md)
+- [Contributing](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
 
-## Validation
+## Development principles
 
-See [validation matrix](tests/validation-matrix.md) and [validation results](tests/validation-results.md). The documented review is an in-session content and scenario simulation, not an independent runtime benchmark across all three platforms.
+- Teach for understanding, retention, and independent thinking.
+- Build missing foundations rather than assume prior knowledge.
+- Accuracy and evidence outrank confident wording.
+- Use visuals only when they improve conceptual understanding.
+- Keep commands simple and platform-independent.
+- Avoid features unrelated to the learning objective.
 
-## Development status
+## Validation status
 
-- [x] Stage 1 — Core instruction modules and integrated master instruction.
-- [x] Stage 2 — Platform guides, examples, contribution guide, changelog, and license.
-- [x] Stage 3 — Scenario-based content review, consistency checks, and validation report. Independent live tests on Gemini and Claude remain open.
+The repository includes a repeatable subject-based validation matrix. The latest recorded content review is documented in [validation results](tests/validation-results.md). Platform-specific behavior must only be marked tested after real execution with the instructions installed; Gemini and Claude live conformance has not been independently verified here.
 
 ## Limitations
 
-Behavior depends on each AI platform's instruction capacity, model behavior, browsing access, and rendering features. These files guide an AI; they cannot guarantee factual correctness or force a platform to render Mermaid, images, charts, or interactive content. Students should verify high-stakes and time-sensitive information with authoritative sources.
+Instructions guide model behavior but cannot guarantee correctness or override platform policies, context limits, tool availability, or rendering capabilities. Source browsing and image/diagram rendering depend on the platform. Students should verify important and time-sensitive claims with authoritative sources.
