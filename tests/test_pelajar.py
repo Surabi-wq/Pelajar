@@ -103,6 +103,40 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertEqual(homework["path"], "instructions/homework-mode.md")
         self.assertIn("/homework", homework["triggers"])
 
+    def test_methods_engine_is_registered_and_in_relevant_profiles(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        methods = next(item for item in manifest["modules"] if item["id"] == "methods")
+        self.assertEqual(methods["path"], "instructions/learning-methods-engine.md")
+        for profile in ("tutor", "practice", "exam", "homework", "methods", "complete"):
+            with self.subTest(profile=profile):
+                self.assertIn("Adaptive Learning & Teaching Methods Engine", pelajar.read_prompt(profile))
+        self.assertNotIn("Adaptive Learning & Teaching Methods Engine", pelajar.read_prompt("core"))
+
+    def test_methods_engine_covers_eight_categories_and_selection_rules(self):
+        content = (ROOT / "instructions" / "learning-methods-engine.md").read_text(encoding="utf-8")
+        for phrase in (
+            "1. Active Learning", "2. Understanding and Deep Learning",
+            "3. Memory and Retention", "4. Problem-Solving and Critical Thinking",
+            "5. Collaborative and Social Learning", "6. Visual and Creative Learning",
+            "7. Independent and Structured Learning", "8. Experimental and Contextual Learning",
+            "one primary method", "up to two", "observed performance",
+            "UNDERSTAND", "DIAGNOSE", "REINFORCE",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
+    def test_methods_engine_integrates_existing_modules(self):
+        content = (ROOT / "instructions" / "learning-methods-engine.md").read_text(encoding="utf-8")
+        for module in ("AI Tutor", "Homework Mode", "Study Notes", "Flashcards",
+                       "Interactive Quizzes", "Mind Maps", "Visual Learning", "Exam Preparation"):
+            with self.subTest(module=module):
+                self.assertIn(module, content)
+
+    def test_universal_prompt_includes_lightweight_method_selection(self):
+        prompt = (ROOT / "AI-UNIVERSAL-PROMPT.md").read_text(encoding="utf-8")
+        self.assertIn("Adaptive learning-method selection", prompt)
+        self.assertIn("at most two complementary methods", prompt)
+
     def test_unknown_module_rejected(self):
         with self.assertRaises(ValueError):
             pelajar.read_prompt("core", ["not-a-module"])
