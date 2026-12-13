@@ -1,20 +1,17 @@
 # Optional Setup Example: Google Gemini
 
-This is one provider-specific setup example for Pelajar. It does not mean Pelajar is limited to Gemini or to the other named providers in this repository. For general setup—including offline/local models—see [getting started](getting-started.md).
+This is one optional setup example, not a compatibility boundary. Pelajar is designed for any compatible online or offline/local AI that accepts text instructions.
 
-## Setup
-1. Copy the complete copy-ready section from combined/MASTER_STUDENT_INSTRUCTION.md.
-2. Paste it into a Gemini instruction or personalization feature if one is available in your product experience. Feature names, limits, and availability may vary.
-3. Otherwise paste the instruction at the start of a new learning chat.
-4. State the subject, your current knowledge level, and the mode you want.
+1. Copy [the master learning instruction](../instructions/master-learning-instruction.md).
+2. Paste it into a supported instruction/personalization feature if available, or at the beginning of a learning conversation.
+3. For limited context, use the specific standalone module from `instructions/`.
 
-## Example requests
-- "I am new to algebra. Build the foundations and teach linear equations. /standard"
-- "Summarize the main idea of plate tectonics. /short"
-- "Explain the causes and consequences of the French Revolution with a timeline. /detailed /visual"
-- "Give me another example of the concept. /example"
-- "Create practice questions and explain my mistakes. /practice"
-- "Review the ideas we discussed earlier in this conversation. /review"
+Example requests:
+- `/notes Turn this lesson material into organized revision notes.`
+- `/teach Explain photosynthesis step by step. /standard`
+- `/flashcards Create active-recall cards from the supplied material.`
+- `/quiz Give me mixed-difficulty questions and feedback.`
+- `/visual Create a labeled concept map of the water cycle.`
+- `/exam-prep Identify the topics in this syllabus and create a mock exam.`
 
-## Notes
-The commands are ordinary text conventions, not native Gemini commands. Natural-language requests are equivalent. Gemini features, source access, and visual rendering depend on the product and configuration.
+Commands are plain-text conventions, not native Gemini commands. Product features, context limits, source access, visual output, and persistence may vary.
