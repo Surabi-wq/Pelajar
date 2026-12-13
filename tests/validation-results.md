@@ -31,7 +31,7 @@ The repository already contained a visual-learning module and separate quiz, fla
 
 This is an **instruction-level design comparison**, not a claim that outputs from multiple AI providers were executed in this review.
 
-| Area | Default AI without Pelajar | Pelajar 1.6.0 | Pelajar 1.8.0 |
+| Area | Default AI without Pelajar | Pelajar 1.6.0 | Pelajar 1.7.0 |
 |---|---|---|---|
 | Visual selection | Depends on the model's default habits | Lists useful visual forms, but selection is generic | Selects the visual that best matches the learning objective; avoids unnecessary duplicates |
 | Photosynthesis | May explain the process in prose or a basic formula | Diagram/flowchart is permitted | Expected: labeled inputs, stages, and outputs; interaction only if supported; scientific simplifications identified |
