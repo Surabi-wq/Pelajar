@@ -1,0 +1,18 @@
+# Pelajar
+
+> Provider-neutral, modular AI learning instruction framework. Start with the lightweight AI entry point and load canonical modules only when needed.
+
+- Repository: https://github.com/Surabi-wq/Pelajar
+- Quick start for AI agents: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-START-HERE.md
+- Canonical master instruction: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/master-learning-instruction.md
+- Module manifest: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-MODULES.json
+- Complete single-file bundle: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-INSTRUCTIONS.md
+- Human documentation: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/README.md
+
+## Loading guidance
+
+Read AI-START-HERE.md first. Apply the master instruction, then load only the task-specific module(s) listed in AI-MODULES.json. Do not load the complete bundle unless full offline/import access is required or the runtime cannot follow separate file links. Preserve all canonical module content. If URL retrieval is unavailable, use the repository archive or import the complete bundle through the host application's supported mechanism.
+
+## Capabilities and limitations
+
+This repository contains text instructions and packaging tools; it is not a model or universal installer. External URL access, context capacity, file import, persistent settings, tools, and model behavior depend on each AI provider and host application.
