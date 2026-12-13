@@ -25,12 +25,13 @@ MODULES = {
     "visual": "visual-learning.md",
     "adaptive": "adaptive-learning.md",
     "accuracy": "factual-accuracy.md",
+    "response-calibration": "response-calibration.md",
 }
 PROFILES = {
-    "core": [],
-    "tutor": ["notes", "tutor", "adaptive", "accuracy"],
-    "practice": ["flashcards", "quiz", "adaptive", "accuracy"],
-    "exam": ["notes", "tutor", "quiz", "exam", "visual", "accuracy"],
+    "core": ["response-calibration"],
+    "tutor": ["response-calibration", "notes", "tutor", "adaptive", "accuracy"],
+    "practice": ["response-calibration", "flashcards", "quiz", "adaptive", "accuracy"],
+    "exam": ["response-calibration", "notes", "tutor", "quiz", "exam", "visual", "accuracy"],
     "complete": list(MODULES),
 }
 
