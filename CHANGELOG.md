@@ -3,7 +3,8 @@
 ## [2.2.0] — 2026-12-13
 
 ### Added
-- Central Adaptive Learning & Teaching Methods Engine with an eight-category method library and fit-based selection workflow.
+- Central Adaptive Learning & Teaching Methods Engine with an eight-category, 78-entry curated method library and fit-based selection workflow.
+- Explicitly documented that the 120-item source list was not supplied; no unsupported completeness claim is made.
 - Adaptive diagnosis using learning objective, subject, complexity, prerequisites, demonstrated understanding, activity, and host constraints.
 - One-primary-plus-up-to-two-supporting-method selection rule, learner-requested method controls, and evidence-based reinforcement guidance.
 - Integration guidance for AI Tutor, Homework Mode, answer-depth modes, Study Notes, Flashcards, Quizzes, Mind Maps, Visual Learning, and Exam Preparation.
