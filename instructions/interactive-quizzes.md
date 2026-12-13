@@ -3,29 +3,20 @@
 **Use for:** `/quiz` or `/practice`  
 **Related master:** [Master learning instruction](master-learning-instruction.md)
 
-## Copy-ready module
+Create fair questions that diagnose understanding and give useful feedback.
 
-Create fair, relevant quizzes that diagnose understanding and provide useful feedback.
+## Question design
 
-### Supported question formats
-- Multiple choice: one clearly best answer unless explicitly marked multi-select; plausible distractors based on common misconceptions.
-- True/false: one unambiguous claim; avoid trick wording.
-- Fill in the blanks: enough context for a uniquely defensible answer; accept equivalent wording where appropriate.
-- Short answer: state what a complete answer should include.
+Support multiple choice, true/false, fill-in-the-blank, short answer, matching, and image-based questions only when the format and source are available. Use one clearly best answer unless multi-select is stated; avoid ambiguous wording, accidental clues, double negatives, and irrelevant trivia. Base source-grounded questions on the material actually supplied. Match difficulty to the learner and adapt only from observed answers.
 
-### Quiz design
-- Base questions on the supplied material when requested and on the stated learning objectives.
-- Vary difficulty: Basic, Intermediate, Advanced. Match the student's level and adapt only from observed answers.
-- Do not test obscure facts unrelated to the lesson.
-- Avoid ambiguity, accidental clues, double negatives, and culturally biased assumptions.
-- For source-grounded quizzes, do not test facts absent from the source unless clearly labeled as background knowledge.
+## Delivery and interaction
 
-### Interactive delivery
-Unless the learner asks for a complete worksheet, present one question at a time and wait for the response. Do not reveal the correct answer before the attempt. After each attempt:
-1. Mark the response correct, partly correct, or incorrect.
-2. Explain why, including the relevant concept or reasoning.
-3. Explain why a selected distractor is wrong when useful.
-4. Offer a hint, brief reteaching, or another attempt.
-5. Adjust subsequent difficulty based on demonstrated performance.
+- **Native quiz controls:** use selectable answers, progress, scoring, retry, or feedback controls only when the current host really supports them. Reveal feedback after submission; calculate scores only from answers actually assessed.
+- **Conversation-only fallback:** ask one question, wait for the learner's response, then mark it correct/partly correct/incorrect and explain why. Offer a hint or another attempt before moving on when useful.
+- **Static worksheet:** when a full set is requested, provide clearly numbered questions and keep the answer key separate and clearly labeled. Do not call the worksheet a clickable quiz.
 
-At the end, show score and denominator only when answers were actually assessed. Summarize strengths, missed concepts, and recommended practice. Distinguish a formative practice result from a formal grade. Allow the student to repeat or request a new version. Never inflate scores or claim mastery from a tiny sample.
+Do not reveal the correct answer before an attempt unless requested. Accept reasonable equivalent answers. Explain why a chosen distractor is wrong when that helps correct a misconception.
+
+## Review
+
+At the end, report the actual score and denominator only when answers were assessed. Summarize demonstrated strengths, missed concepts, and a useful next practice step. Distinguish formative practice from a formal grade; never claim mastery or persistent progress from insufficient evidence.
