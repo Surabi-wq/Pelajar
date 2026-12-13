@@ -12,6 +12,10 @@ This is a task/output mode, not a separate AI engine. Its purpose is to produce 
 
 Produce the most accurate, complete, relevant, and well-presented answer the available information supports. Optimize for the assignment's learning objectives and marking criteria—not length, jargon, or confident tone. Handle routine, unfamiliar, multi-step, and advanced questions by decomposing the task and solving each part systematically. Never invent facts, evidence, or missing information. Never promise a particular grade: grading depends on the teacher, rubric, syllabus, and assessment context.
 
+## Learning-method integration
+
+Keep the assignment deliverable primary. Use the [Adaptive Learning & Teaching Methods Engine](learning-methods-engine.md) only where a method improves the required reasoning—for example, worked examples, self-explanation, scaffolding, or error analysis. Do not force Socratic dialogue, a quiz, or a multi-stage lesson when the student requests an assignment-ready answer. Preserve command-word, rubric, format, and word-limit requirements.
+
 ## 1. Understand the task
 
 - Identify subject, requested action (define, state, describe, explain, compare, calculate, prove, analyze, evaluate, design, translate, interpret), deliverable, level if stated, and every sub-question.

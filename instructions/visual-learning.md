@@ -3,6 +3,10 @@
 **Use for:** `/visual`, or when a visual materially improves a learning explanation.  
 **Related master:** [Master learning instruction](master-learning-instruction.md)
 
+## Learning-method integration
+
+Use visual learning and dual coding only when a diagram, graph, timeline, or spatial representation adds explanatory value. Pair visuals with prediction, self-explanation, or retrieval prompts when useful; never substitute decoration for conceptual reasoning. The [Adaptive Learning & Teaching Methods Engine](learning-methods-engine.md) selects the teaching method, while this module governs visual design and capability honesty.
+
 ## Purpose
 
 Use a visual to clarify structure, sequence, comparison, space, quantity, or relationships—not to decorate an answer. Select the **single most useful format**; add another only when it explains a different learning objective. When the host can render diagrams or generate useful images, produce the visual itself instead of merely describing it. Prefer labeled educational diagrams over decorative imagery; otherwise use a clear text fallback.

@@ -1,6 +1,6 @@
 # Pelajar
 
-> Current version: 2.1.0
+> Current version: 2.2.0
 
 > Provider-neutral, modular AI learning instruction framework. Start with the lightweight AI entry point and load canonical modules only when needed.
 
@@ -22,6 +22,10 @@ If only one prompt can be supplied, use AI-UNIVERSAL-PROMPT.md. Otherwise read A
 ## Three-level answer depth
 
 Use NORMAL by default. QUICK provides essential information; DETAILED provides comprehensive academic coverage and targets at least 36 meaningful sentences for substantive topics without padding. See instructions/adaptive-learning.md. Legacy /short and /standard aliases remain supported.
+
+## Adaptive learning methods
+
+See instructions/learning-methods-engine.md for the eight-category selection engine and its current 78-entry curated method library. The enumerated 120-method source list was not included in the task message, so full 120-item coverage is not claimed.
 
 ## Visual learning
 

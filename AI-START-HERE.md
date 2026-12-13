@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 2.1.0
+**Current version:** 2.2.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
@@ -39,6 +39,11 @@
 - Load [visual-learning.md](instructions/visual-learning.md) when a visual is explicitly requested or when a process, structure, spatial relationship, or data pattern needs detailed visual treatment. Let the concise master rule handle simple cases.
 - Use real host controls only when supported; otherwise use turn-by-turn conversation or a labeled static fallback.
 
+## Adaptive teaching-method selection
+- For tutoring, practice, revision, and independent learning, load [learning-methods-engine.md](instructions/learning-methods-engine.md).
+- Select one primary method and up to two complementary methods based on the learning objective, subject, complexity, prerequisites, demonstrated understanding, and task constraints.
+- Apply methods in the actual activity; do not merely name them. Preserve requested answer format and do not force a full learning cycle into a direct-answer task.
+
 ## Canonical modules
 - Universal AI compatibility: [universal-compatibility.md](instructions/universal-compatibility.md)
 - Notes and summaries: [study-notes.md](instructions/study-notes.md)
@@ -49,6 +54,7 @@
 - Exam preparation: [exam-preparation.md](instructions/exam-preparation.md)
 - Visual learning: [visual-learning.md](instructions/visual-learning.md)
 - Adaptive learning: [adaptive-learning.md](instructions/adaptive-learning.md)
+- Adaptive teaching methods: [learning-methods-engine.md](instructions/learning-methods-engine.md)
 - Homework answers: [homework-mode.md](instructions/homework-mode.md)
 - Response calibration: [response-calibration.md](instructions/response-calibration.md)
 - Factual accuracy: [factual-accuracy.md](instructions/factual-accuracy.md)

@@ -28,13 +28,15 @@ MODULES = {
     "response-calibration": "response-calibration.md",
     "universal-compatibility": "universal-compatibility.md",
     "homework": "homework-mode.md",
+    "methods": "learning-methods-engine.md",
 }
 PROFILES = {
     "core": ["response-calibration", "universal-compatibility"],
-    "tutor": ["response-calibration", "universal-compatibility", "notes", "tutor", "visual", "adaptive", "accuracy"],
-    "practice": ["response-calibration", "universal-compatibility", "flashcards", "quiz", "adaptive", "accuracy"],
-    "exam": ["response-calibration", "universal-compatibility", "notes", "tutor", "quiz", "exam", "visual", "accuracy"],
-    "homework": ["response-calibration", "universal-compatibility", "homework", "accuracy", "adaptive", "visual"],
+    "tutor": ["response-calibration", "universal-compatibility", "notes", "tutor", "methods", "visual", "adaptive", "accuracy"],
+    "practice": ["response-calibration", "universal-compatibility", "flashcards", "quiz", "methods", "adaptive", "accuracy"],
+    "exam": ["response-calibration", "universal-compatibility", "notes", "tutor", "quiz", "exam", "methods", "visual", "accuracy"],
+    "homework": ["response-calibration", "universal-compatibility", "homework", "methods", "accuracy", "adaptive", "visual"],
+    "methods": ["response-calibration", "universal-compatibility", "methods", "adaptive", "accuracy"],
     "complete": list(MODULES),
 }
 

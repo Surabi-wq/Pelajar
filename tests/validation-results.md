@@ -92,3 +92,20 @@ This is a repository and instruction-level validation plan. Cross-provider model
 - Added feedback-driven revision and explicit limits for grade prediction and unavailable inputs.
 - Added a dedicated prompt-export profile and automated assertions for advanced workflows.
 - This is repository-level instruction and automated-content validation. No live cross-provider benchmark or actual student grade outcome is claimed.
+
+
+## 2.2.0 Adaptive Learning & Teaching Methods Engine review
+
+### Implemented
+- Added a centralized method-selection engine with an eight-category taxonomy, concise use cases, subject-sensitive guidance, and a one-primary-plus-up-to-two-supporting-method rule.
+- Added diagnosis for objective, subject, complexity, prerequisites, observed understanding, task type, and host constraints.
+- Added learner-requested method handling, evidence-based feedback adaptation, a flexible learning cycle, and explicit limits on progress/persistence claims.
+- Integrated the engine into Tutor, Homework, answer-depth guidance, Notes, Flashcards, Quizzes, Mind Maps, Visual Learning, and Exam Preparation.
+- Added a dedicated `methods` export profile and included the module in relevant profiles while keeping `core` lightweight.
+- Added eight subject/task scenarios and automated package/content assertions.
+
+### Scope qualification
+The request refers to a complete list of 120 methods, but the supplied task text contains only the eight category headings and several examples, not the enumerated 120 method names. The repository therefore adds a curated method library and does not claim that it reproduces or validates an unseen 120-item list. Exact one-to-one mapping can be added when that list is supplied.
+
+### Validation boundary
+Automated repository tests validate package integrity, module registration, profile selection, category coverage, and integration references. They do not establish that every hosted AI provider applies the methods identically or that student grades/retention improve. Run the scenarios in `tests/validation-matrix.md` on each target model and record actual outputs before claiming cross-provider runtime conformance.

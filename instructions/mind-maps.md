@@ -3,7 +3,7 @@
 **Use for:** `/mindmap`  
 **Related master:** [Master learning instruction](master-learning-instruction.md)
 
-Create a map that makes relationships easier to understand.
+Create a map that makes relationships easier to understand. Treat concept mapping as a representation strategy within the [Adaptive Learning & Teaching Methods Engine](learning-methods-engine.md), not as a universal solution: use it for connected concepts, and choose a timeline, flowchart, or comparison when those better represent the content.
 
 1. Set one central topic or question.
 2. Select the major concepts from accessible source material.

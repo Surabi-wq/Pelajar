@@ -1,5 +1,6 @@
 """Automated tests for the Pelajar prompt packager (standard library only)."""
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -102,6 +103,68 @@ class PromptBuilderTests(unittest.TestCase):
         homework = next(item for item in manifest["modules"] if item["id"] == "homework")
         self.assertEqual(homework["path"], "instructions/homework-mode.md")
         self.assertIn("/homework", homework["triggers"])
+
+    def test_methods_engine_is_registered_and_in_relevant_profiles(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        methods = next(item for item in manifest["modules"] if item["id"] == "methods")
+        self.assertEqual(methods["path"], "instructions/learning-methods-engine.md")
+        for profile in ("tutor", "practice", "exam", "homework", "methods", "complete"):
+            with self.subTest(profile=profile):
+                self.assertIn("Adaptive Learning & Teaching Methods Engine", pelajar.read_prompt(profile))
+        self.assertNotIn("# Optional module: Methods", pelajar.read_prompt("core"))
+
+    def test_methods_engine_covers_eight_categories_and_selection_rules(self):
+        content = (ROOT / "instructions" / "learning-methods-engine.md").read_text(encoding="utf-8")
+        for phrase in (
+            "1. Active Learning", "2. Understanding and Deep Learning",
+            "3. Memory and Retention", "4. Problem-Solving and Critical Thinking",
+            "5. Collaborative and Social Learning", "6. Visual and Creative Learning",
+            "7. Independent and Structured Learning", "8. Experimental and Contextual Learning",
+            "one primary method", "up to two", "observed performance",
+            "UNDERSTAND", "DIAGNOSE", "REINFORCE",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
+    def test_methods_catalog_is_structured_unique_and_counted_honestly(self):
+        content = (ROOT / "instructions" / "learning-methods-engine.md").read_text(encoding="utf-8")
+        expected = {
+            "1. Active Learning": 10,
+            "2. Understanding and Deep Learning": 10,
+            "3. Memory and Retention": 10,
+            "4. Problem-Solving and Critical Thinking": 10,
+            "5. Collaborative and Social Learning": 8,
+            "6. Visual and Creative Learning": 10,
+            "7. Independent and Structured Learning": 10,
+            "8. Experimental and Contextual Learning": 10,
+        }
+        headings = list(re.finditer(r"^### (\d+\. .+)$", content, re.MULTILINE))
+        actual_names = []
+        actual_counts = {}
+        for index, heading in enumerate(headings):
+            section_end = headings[index + 1].start() if index + 1 < len(headings) else content.find("This library is a practical selection reference", heading.end())
+            section = content[heading.end():section_end]
+            names = re.findall(r"^\|\s*([^|]+?)\s*\|\s*[^|]+\s*\|$", section, re.MULTILINE)
+            names = [name.strip() for name in names if name.strip() != "Method" and set(name.strip()) != {"-"}]
+            actual_counts[heading.group(1)] = len(names)
+            actual_names.extend(names)
+        self.assertEqual(actual_counts, expected)
+        self.assertEqual(len(actual_names), 78)
+        self.assertEqual(len({name.casefold() for name in actual_names}), len(actual_names))
+        self.assertIn("78 named entries", content)
+        self.assertIn("not the requested 120-item source list", content)
+
+    def test_methods_engine_integrates_existing_modules(self):
+        content = (ROOT / "instructions" / "learning-methods-engine.md").read_text(encoding="utf-8")
+        for module in ("AI Tutor", "Homework Mode", "Study Notes", "Flashcards",
+                       "Interactive Quizzes", "Mind Maps", "Visual Learning", "Exam Preparation"):
+            with self.subTest(module=module):
+                self.assertIn(module, content)
+
+    def test_universal_prompt_includes_lightweight_method_selection(self):
+        prompt = (ROOT / "AI-UNIVERSAL-PROMPT.md").read_text(encoding="utf-8")
+        self.assertIn("Adaptive learning-method selection", prompt)
+        self.assertIn("at most two complementary methods", prompt)
 
     def test_unknown_module_rejected(self):
         with self.assertRaises(ValueError):

@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 2.1.0  
+**Version:** 2.2.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -41,7 +41,7 @@ The complete bundle preserves the master instruction and all canonical modules i
 
 ## Universal response compatibility
 
-Version 2.1.0 adds a plain-language compatibility layer that makes the AI identify the user's goal, deliverable, scope, constraints, and success criteria before answering. It prioritizes the latest specific request, adapts language and depth, uses corrections as updated requirements, and avoids assuming unavailable platform features. See [universal-compatibility.md](instructions/universal-compatibility.md).
+Version 2.2.0 includes a plain-language compatibility layer that makes the AI identify the user's goal, deliverable, scope, constraints, and success criteria before answering. It prioritizes the latest specific request, adapts language and depth, uses corrections as updated requirements, and avoids assuming unavailable platform features. See [universal-compatibility.md](instructions/universal-compatibility.md).
 
 ## Learning modules
 
@@ -56,6 +56,9 @@ Version 2.1.0 adds a plain-language compatibility layer that makes the AI identi
 | Visual learning | Subject-fit diagrams, timelines, graphs, and honest interactive/static fallbacks | `/visual` |
 | Advanced three-level answers | QUICK, NORMAL (default), and DETAILED academic explanations | `/quick`, `/normal`, `/detailed` (legacy aliases supported) |
 | Homework Mode | Assignment solving with command-word analysis, advanced problem decomposition, subject-specific methods, rubric alignment, and answer verification | `/homework` |
+| Adaptive teaching methods | Selects and applies a small set of methods from eight educational categories according to learning goals, subject, difficulty, prerequisites, and observed performance | Automatic; learners may request a named method |
+
+The current method library contains 78 curated entries across the eight categories. The task message did not include the enumerated source list of 120 methods, so the repository does not claim full 120-method coverage.
 | Response calibration | Request fidelity, completeness, proportional length | Every request |
 | Factual accuracy | Evidence, uncertainty, and academic integrity | Cross-cutting |
 
@@ -87,7 +90,7 @@ python tools/pelajar.py export --profile tutor --output Pelajar-Tutor.txt
 python tools/pelajar.py export --profile complete --output Pelajar-Complete.txt
 ```
 
-Profiles: `core`, `tutor`, `practice`, `exam`, `homework`, and `complete`. Use `--profile homework` for the dedicated assignment-solving instruction set. For a custom set: `--modules notes,tutor,quiz,accuracy`.
+Profiles: `core`, `tutor`, `practice`, `exam`, `homework`, `methods`, and `complete`. The `methods` profile exports the adaptive method-selection engine. Use `--profile homework` for the dedicated assignment-solving instruction set. For a custom set: `--modules notes,tutor,quiz,accuracy`.
 
 ## How it works
 
@@ -139,6 +142,7 @@ Pelajar/
 - [Response calibration](instructions/response-calibration.md)
 - [Homework Mode](instructions/homework-mode.md)
 - [Visual learning](instructions/visual-learning.md)
+- [Adaptive teaching methods](instructions/learning-methods-engine.md)
 - [Deployment guide](guides/deployment.md)
 - [Quick install](guides/quick-install.md)
 - [Validation results](tests/validation-results.md)
