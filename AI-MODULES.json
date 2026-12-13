@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "Pelajar",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "loading_strategy": "master_then_relevant_modules",
   "entrypoint": "AI-START-HERE.md",
   "canonical_master": "instructions/master-learning-instruction.md",
@@ -75,7 +75,15 @@
       "triggers": [
         "cross-cutting factual and assessment tasks"
       ]
+    },
+    {
+      "id": "response-calibration",
+      "path": "instructions/response-calibration.md",
+      "triggers": [
+        "all user requests",
+        "response length and instruction fidelity"
+      ]
     }
   ],
-  "preservation_policy": "All canonical source instructions remain authoritative and unchanged by the loading strategy. Load only relevant modules; never summarize or truncate a module after selecting it."
+  "preservation_policy": "Apply response calibration to every request. All selected canonical instructions must be read and followed in full; never summarize or truncate a selected module. The latest specific user instruction takes priority."
 }

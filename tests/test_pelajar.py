@@ -20,6 +20,9 @@ class PromptBuilderTests(unittest.TestCase):
     def test_complete_contains_every_module(self):
         prompt = pelajar.read_prompt("complete")
         for key in pelajar.MODULES:
+            if key == "response-calibration":
+                self.assertIn("Response Calibration & Instruction Fidelity", prompt)
+                continue
             with self.subTest(module=key):
                 self.assertIn(f"# Optional module: {key.title()}", prompt)
 
@@ -27,6 +30,17 @@ class PromptBuilderTests(unittest.TestCase):
         prompt = pelajar.read_prompt("core", ["tutor"])
         self.assertIn("# Optional module: Tutor", prompt)
         self.assertNotIn("# Optional module: Flashcards", prompt)
+
+    def test_response_calibration_is_mandatory_for_every_profile(self):
+        for profile in pelajar.PROFILES:
+            with self.subTest(profile=profile):
+                prompt = pelajar.read_prompt(profile)
+                self.assertIn("Response Calibration & Instruction Fidelity", prompt)
+
+    def test_custom_module_selection_keeps_calibration(self):
+        prompt = pelajar.read_prompt("core", ["tutor"])
+        self.assertIn("Response Calibration & Instruction Fidelity", prompt)
+        self.assertIn("# Optional module: Tutor", prompt)
 
     def test_unknown_module_rejected(self):
         with self.assertRaises(ValueError):

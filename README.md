@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 1.5.0  
+**Version:** 1.6.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -47,9 +47,10 @@ The complete bundle preserves the master instruction and all canonical modules i
 | Exam preparation | Revision plans, mock exams, weak-area review | `/exam`, `/exam-prep` |
 | Visual learning | Diagrams, flowcharts, tables, timelines, graphs | `/visual` |
 | Adaptive learning | Explanation depth and preferences | `/short`, `/standard`, `/detailed` |
+| Response calibration | Request fidelity, completeness, proportional length | Every request |
 | Factual accuracy | Evidence, uncertainty, and academic integrity | Cross-cutting |
 
-Controls are plain-text conventions; natural-language requests work too. Modules are selected as needed, not forced into every answer.
+Controls are plain-text conventions; natural-language requests work too. Every request is additionally governed by response calibration, which prioritizes specific instructions and checks completeness before answering. Modules are selected as needed, not forced into every answer.
 
 ## Link-only setup
 
@@ -122,6 +123,7 @@ Pelajar/
 
 - [AI quick start](AI-START-HERE.md)
 - [Master learning instruction](instructions/master-learning-instruction.md)
+- [Response calibration](instructions/response-calibration.md)
 - [Deployment guide](guides/deployment.md)
 - [Quick install](guides/quick-install.md)
 - [Validation results](tests/validation-results.md)
