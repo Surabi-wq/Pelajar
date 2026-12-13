@@ -5,10 +5,11 @@ Contributions should improve educational value, factual reliability, accessibili
 ## Before proposing a change
 
 1. Read the canonical master instruction at `instructions/master-learning-instruction.md`.
-2. Read the relevant module in `instructions/`.
+2. Read only the relevant module(s) in `instructions/`, plus the applicable guidance.
 3. Check for duplicated rules or conflicts with the master instruction.
 4. Prefer provider-neutral Markdown and plain text.
 5. Update examples, validation scenarios, and CHANGELOG.md when behavior changes.
+6. Do not remove, weaken, or silently reinterpret existing requirements. Explain any proposed deprecation and preserve compatibility where practical.
 
 ## Content standards
 
@@ -34,4 +35,11 @@ Do not claim cross-platform validation unless those environments were actually t
 
 ## Pull requests
 
-Describe the educational problem, implementation, affected files, and validation performed. Keep changes focused and update the changelog.
+All contributions must be proposed through a pull request. Do not push directly to `main`.
+Describe the educational problem, implementation, affected files, compatibility impact, and validation performed. Keep changes focused and update the changelog.
+
+Changes to canonical instructions, module manifests, packaging tools, tests, CI workflows, and release metadata should receive explicit review from the repository owner before merge. A CODEOWNERS file is provided for this purpose; GitHub branch protection must separately be enabled to make its approval requirement enforceable.
+
+## Maintainer authority
+
+Only repository owners and explicitly trusted maintainers should receive write or administrative access. Public visibility is intentional: reading and forking are welcome, but they do not grant permission to modify the upstream repository.
