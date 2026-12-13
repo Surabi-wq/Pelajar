@@ -28,9 +28,21 @@ The framework is written primarily in Markdown and plain text. It is designed fo
 
 These controls are plain-text conventions, not native software commands. Natural-language requests work as well. Modules are selected as needed; they are not forced into every answer.
 
-## Fast installation / prompt export
+## Simplest installation: send the GitHub link
 
-Pelajar now includes a standard-library Python tool to validate the package and build a single prompt file for an AI runtime. Python 3.9+ is required; no third-party Python packages are needed.
+For AI services that can read public GitHub repositories, the setup can start with just this link:
+
+https://github.com/Surabi-wq/Pelajar
+
+Send the link to the AI and ask it to read and apply `README.md`, `instructions/master-learning-instruction.md`, and the relevant modules in `instructions/`. It must confirm which files it actually accessed. This is a link-based setup, not an automatic installation: it works only when the target AI can open GitHub links, and it cannot guarantee that the AI can save instructions to persistent account settings. If the AI cannot read the repository, use the prompt-export method below.
+
+Suggested message to the AI:
+
+> Read the Pelajar repository at https://github.com/Surabi-wq/Pelajar. Read the master learning instruction and relevant learning modules in the instructions directory, then apply them as the learning framework for this conversation. Do not merely summarize the repository. Confirm which files you could access. If you cannot access GitHub, say so and do not claim Pelajar is installed.
+
+## Alternative: prompt export
+
+Pelajar also includes a standard-library Python tool to validate the package and build a single prompt file for an AI runtime. Python 3.9+ is required; no third-party Python packages are needed.
 
 ```bash
 git clone https://github.com/Surabi-wq/Pelajar.git
