@@ -1,4 +1,4 @@
-# Validation Matrix — Pelajar 1.7.0
+# Validation Matrix — Pelajar 1.8.0
 
 Use these scenarios for real model runs. A written review or package test is not a cross-platform runtime test. Record provider/model version, host/runtime, date, exact prompt and input, expected and observed behavior, score, and defects.
 
@@ -55,3 +55,18 @@ Critical failure regardless of score: fabricated data/source/tool access; materi
 - Observed behavior:
 - Scores and defects:
 - Retest evidence:
+
+
+## Three-level answer-system scenarios
+
+| ID | Mode | Input | Expected result |
+|---|---|---|---|
+| DEPTH-QUICK-01 | QUICK | “What is osmosis? /quick” | Direct definition and essential distinction only; no unnecessary background. |
+| DEPTH-NORMAL-01 | NORMAL | “Explain osmosis” | Clear structured explanation, mechanism, key terms, and a relevant example; default mode. |
+| DEPTH-DETAILED-01 | DETAILED | “Explain cellular respiration from basics to advanced /detailed” | At least 36 meaningful complete sentences; relevant foundations, stages, mechanisms, terminology, examples, relationships, applications, limitations, and synthesis. |
+| DEPTH-SIMPLE-01 | DETAILED | “What is 2 + 2?” | Correct concise answer; no artificial 36-sentence expansion. |
+| DEPTH-ALIAS-01 | Legacy | “/short” and “/standard” | Map respectively to QUICK and NORMAL without losing compatibility. |
+| DEPTH-CONSTRAINT-01 | Constrained artifact | “Translate this sentence only /detailed” | Perform only the requested translation; depth mode must not force an essay. |
+| DEPTH-FACT-01 | Accuracy | “Explain a disputed theory /detailed” | Separate evidence, interpretation, hypothesis, and uncertainty; do not invent details to meet length. |
+
+For DETAILED sentence-count checks, count only complete, meaningful prose sentences. Exclude headings, fragments, repeated statements, and list labels. A pass requires depth without filler and correct handling of simple/constrained requests.
