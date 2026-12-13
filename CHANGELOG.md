@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.5.0] — 2026-12-13
+
+### Added
+- Lightweight AI entry point (`AI-START-HERE.md`) with a master-first, task-module-on-demand loading protocol.
+- Machine-readable module manifest (`AI-MODULES.json`) for AI agents and tooling.
+- `llms.txt` discovery index for compatible AI crawlers and retrieval tools.
+- Explicit fallback paths for agents that cannot follow repository links: complete bundle, ZIP download, and supported file/prompt import.
+
+### Improved
+- Reorganized onboarding around progressive disclosure to reduce unnecessary context consumption.
+- Clarified that all canonical instruction files remain complete and authoritative; no learning rules, capabilities, or modules were removed or weakened.
+- Reframed the complete bundle as a fallback for systems that cannot retrieve separate module files.
+- Expanded provider-neutral compatibility guidance and made the limits of universal cross-provider access explicit.
+
+### Compatibility
+- No repository can force third-party AI services to browse GitHub, retrieve every file, exceed context limits, or persist external instructions. Access depends on provider and host capabilities.
+
 ## [1.4.0] — 2026-12-13
 
 ### Added
