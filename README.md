@@ -30,7 +30,7 @@ These controls are plain-text conventions, not native software commands. Natural
 
 ## How it works
 
-<pre>
+```text
 Learning material or topic
           |
           v
@@ -38,8 +38,8 @@ Learning material or topic
           |
           v
  Select suitable module
-  / notes / tutor / cards /
-  / quiz / map / exam /
+  notes / tutor / cards /
+  quiz / map / exam
           |
           v
  Adapt depth and preferences
@@ -55,7 +55,7 @@ Learning material or topic
           |
           v
   Next learning recommendation
-</pre>
+```
 
 ## Quick start
 
@@ -103,9 +103,10 @@ Pelajar/
 │   ├── visual-learning.md
 │   ├── adaptive-learning.md
 │   ├── factual-accuracy.md
-│   └── [legacy module references]
+│   ├── adaptive-explanation.md (legacy)
+│   └── fact-based-accuracy.md (legacy)
 ├── combined/
-│   └── MASTER_STUDENT_INSTRUCTION.md
+│   └── MASTER_STUDENT_INSTRUCTION.md (legacy pointer)
 ├── guides/
 │   ├── getting-started.md
 │   ├── chatgpt.md
@@ -116,7 +117,9 @@ Pelajar/
 │   ├── science.md
 │   ├── social-studies.md
 │   ├── language-learning.md
-│   └── [depth examples]
+│   ├── short-explanation.md
+│   ├── structured-explanation.md
+│   └── detailed-explanation.md
 └── tests/
     ├── validation-matrix.md
     └── validation-results.md
