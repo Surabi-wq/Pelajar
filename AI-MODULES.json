@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "Pelajar",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "loading_strategy": "master_then_relevant_modules",
   "entrypoint": "AI-START-HERE.md",
   "canonical_master": "instructions/master-learning-instruction.md",
@@ -65,9 +65,12 @@
       "id": "adaptive",
       "path": "instructions/adaptive-learning.md",
       "triggers": [
-        "/short",
-        "/standard",
-        "/detailed"
+        "/quick",
+        "/normal",
+        "/detailed",
+        "/short (legacy alias)",
+        "/standard (legacy alias)",
+        "natural-language requests for answer depth"
       ]
     },
     {
