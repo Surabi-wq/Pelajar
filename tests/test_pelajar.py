@@ -23,6 +23,9 @@ class PromptBuilderTests(unittest.TestCase):
             if key == "response-calibration":
                 self.assertIn("Response Calibration & Instruction Fidelity", prompt)
                 continue
+            if key == "universal-compatibility":
+                self.assertIn("Universal AI Compatibility", prompt)
+                continue
             with self.subTest(module=key):
                 self.assertIn(f"# Optional module: {key.title()}", prompt)
 
