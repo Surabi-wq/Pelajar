@@ -1,44 +1,41 @@
-# Getting Started
+# Getting Started with Pelajar
 
-## What this project does
+## Purpose
 
-Universal AI Student Learning provides reusable text instructions that guide an AI assistant to explain concepts at a chosen depth, handle evidence responsibly, and use educational visuals when useful.
+Pelajar turns a supported AI platform into a personal subject tutor. The goal is understanding and long-term learning—not simply getting an answer.
 
-It is an instruction framework, not a separate AI model or a guarantee that every answer is correct.
-
-## Fastest setup
+## Setup
 
 1. Open combined/MASTER_STUDENT_INSTRUCTION.md.
-2. Copy the full section under **Copy-ready master instruction**.
-3. Paste it into the custom-instructions, personalization, project-instructions, or system-prompt area supported by your AI platform. If no persistent instruction area is available, paste it at the start of a new conversation.
-4. Start learning with a request such as: "Explain photosynthesis. STRUCTURED."
-5. Change the level whenever needed by writing SHORT, STRUCTURED, or DETAILED.
+2. Copy the full copy-ready instruction.
+3. Paste it into the platform's custom instructions, project instructions, or the beginning of a learning conversation.
+4. Tell the AI what subject or concept you want to understand.
+5. Choose a mode or use the STANDARD default.
 
-## Choose a level
+## Learning modes
 
-| Level | Best for | Expected output |
+| Mode | Use it when | What to expect |
 |---|---|---|
-| SHORT | Quick review or a simple question | Essential idea and steps |
-| STRUCTURED | General learning; default | Organized explanation and examples |
-| DETAILED | Deep study or difficult topics | Foundations, mechanisms, reasoning, applications |
+| SHORT | You need the core idea quickly | Essential concept, terms, and steps |
+| STANDARD | You want a clear lesson | Foundations as needed, organized explanation, examples |
+| DETAILED | You need deeper mastery | Full conceptual development, mechanisms, applications, limitations |
 
-## Use individual modules
+## Commands
 
-You may copy just one module from instructions/:
-- adaptive-explanation.md for response depth;
-- fact-based-accuracy.md for evidence and uncertainty;
-- visual-learning.md for diagrams and visual explanation.
+- `/short`, `/standard`, `/detailed` — control explanation depth.
+- `/visual` — prioritize a diagram, table, graph, or other useful visual.
+- `/example` — add examples.
+- `/practice` — create practice questions and provide explanatory feedback.
+- `/review` — reinforce material already discussed in the conversation.
 
-The master instruction combines all three and is the recommended starting point.
+Commands are ordinary text conventions, not special software functions. Natural-language requests are also understood.
 
-## Helpful student controls
+## A recommended learning session
 
-- "Use simpler language."
-- "Give me a hint first; do not reveal the final answer yet."
-- "Show each calculation step."
-- "Compare the two theories in a table."
-- "Quiz me with five questions after the explanation."
+Try: "I want to understand fractions. I am new to the topic. Teach me from the basics using /standard. After the explanation, ask one question to check my understanding."
+
+If the answer reveals a gap, ask the tutor to explain that prerequisite. Use /practice to build skill and /review to revisit concepts later.
 
 ## Responsible use
 
-Check important claims against reliable sources, especially for current, medical, legal, financial, or safety-critical topics. An AI assistant may make mistakes. Availability of browsing, citations, charts, and image generation depends on the platform and account.
+AI can make mistakes. Check important, current, or specialized claims against reliable academic and official sources. The availability of browsing, diagrams, and other visual features depends on the platform and account.
