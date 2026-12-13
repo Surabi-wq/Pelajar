@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.8.0] — 2026-12-13
+
+### Added
+- Advanced three-level answer system: QUICK, NORMAL (default), and DETAILED.
+- Natural-language and slash-command mode selection, with backward-compatible SHORT/STANDARD aliases.
+- DETAILED-mode target of at least 36 meaningful sentences for substantive topics, with explicit anti-padding and simple-topic exceptions.
+- Progressive academic coverage guidance from foundational definitions to advanced theory, applications, limitations, misconceptions, and synthesis.
+
+### Improved
+- Clarified that depth never overrides constrained deliverables, factual accuracy, or user scope.
+- Added mode routing to the AI entry point and machine-readable manifest.
+
+
 ## [1.7.0] — 2026-12-13
 
 ### Improved
