@@ -1,39 +1,40 @@
-# Example — STRUCTURED
+# Example — STANDARD
 
-**Student request:** Explain the water cycle. STRUCTURED, with a flowchart.
+**Student request:** Teach me the water cycle from the basics and use a visual. /standard /visual
 
-**Expected learning response:**
+**Illustrative tutor response:**
 
 ## Main idea
-The water cycle is the continuous movement of water between Earth's surface, atmosphere, and underground reservoirs.
+The water cycle describes how water moves among Earth's surface, atmosphere, and underground stores.
 
-## Main stages
-1. **Evaporation:** liquid water becomes water vapor due to energy, mainly from the Sun.
+## Key stages
+1. **Evaporation:** liquid water gains energy and becomes water vapor.
 2. **Transpiration:** plants release water vapor.
-3. **Condensation:** water vapor cools and forms droplets or ice crystals in clouds.
-4. **Precipitation:** water returns as rain, snow, sleet, or hail.
-5. **Collection and infiltration:** water gathers in rivers, lakes, and oceans or moves into soil and groundwater.
+3. **Condensation:** water vapor cools and forms droplets or ice crystals.
+4. **Precipitation:** water returns to Earth's surface as rain, snow, sleet, or hail.
+5. **Runoff and infiltration:** water flows across land or enters soil and groundwater.
 
-## Flowchart
+## Simplified flowchart
 
 ```text
-Surface water + plant water
-          |
-   evaporation / transpiration
-          |
-     water vapor
-          |
-     condensation
-          |
-         clouds
-          |
-    precipitation
-          |
- runoff / infiltration
-          |
- rivers, groundwater, oceans
-          └──────────────→ cycle continues
+Surface water ──evaporation──┐
+                             ├─→ water vapor
+Plant water ──transpiration──┘
+                                  ↓
+                            condensation
+                                  ↓
+                                clouds
+                                  ↓
+                           precipitation
+                                  ↓
+                    runoff / infiltration
+                                  ↓
+                   rivers, soil, groundwater,
+                         lakes and oceans
 ```
 
-## Important note
-The cycle does not always follow one simple path. Water can be stored in ice, soil, groundwater, lakes, and living organisms for different lengths of time.
+## Important connection
+Water does not always follow one fixed route. It can remain in ice, soil, groundwater, lakes, or living organisms for different periods.
+
+## Check your understanding
+Why can groundwater be considered part of the water cycle?
