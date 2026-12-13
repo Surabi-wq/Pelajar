@@ -14,6 +14,10 @@
 - Load [adaptive-learning.md](instructions/adaptive-learning.md) for mode behavior. DETAILED targets at least 36 meaningful sentences for substantive topics; never pad simple answers or constrained deliverables.
 - Legacy aliases remain supported: `/short` = QUICK and `/standard` = NORMAL.
 
+## Homework Mode
+- Activate with `/homework` or a natural-language request for homework-style answers.
+- Load [homework-mode.md](instructions/homework-mode.md) only for assignment tasks. It produces concise, academically appropriate answers with depth adapted to question difficulty; it is not a separate AI engine.
+
 ## Mandatory response calibration
 - Apply [response-calibration.md](instructions/response-calibration.md) to every request. It governs request interpretation, instruction priority, completeness, and answer length.
 - Follow explicit user constraints; do not default to either terse or verbose answers.
@@ -33,6 +37,7 @@
 - Exam preparation: [exam-preparation.md](instructions/exam-preparation.md)
 - Visual learning: [visual-learning.md](instructions/visual-learning.md)
 - Adaptive learning: [adaptive-learning.md](instructions/adaptive-learning.md)
+- Homework answers: [homework-mode.md](instructions/homework-mode.md)
 - Response calibration: [response-calibration.md](instructions/response-calibration.md)
 - Factual accuracy: [factual-accuracy.md](instructions/factual-accuracy.md)
 
