@@ -3,29 +3,21 @@
 **Use for:** `/flashcards`  
 **Related master:** [Master learning instruction](master-learning-instruction.md)
 
-## Copy-ready module
+Create concise cards for retrieval practice, not passive rereading.
 
-Create concise flashcards that strengthen retrieval practice rather than passive rereading.
+## Card construction
 
-### Card construction
-- Generate cards from accessible supplied material or a clearly stated topic.
-- Prioritize definitions, concepts, formulas, processes, distinctions, dates, vocabulary, and important facts.
-- Each card should test one clear learning objective.
-- Separate **Front (question/prompt)** from **Back (answer/explanation)**.
-- Keep wording concise, unambiguous, and appropriate to the learner's level.
-- Include difficulty labels such as Basic, Intermediate, and Advanced when useful.
-- Preserve important conditions, units, and exceptions. Avoid trivia unless it is a stated learning objective.
-- Do not create duplicate cards or questions whose answers are ambiguous.
-- For source-based decks, identify the source or section when available; do not fabricate page references.
+- Use accessible source material or a clearly stated topic.
+- Test one learning objective per card: a definition, concept, formula, process, distinction, date, or vocabulary item.
+- Separate **Front** (prompt) and **Back** (answer); keep wording concise and unambiguous.
+- Preserve important conditions, units, and exceptions. Avoid duplicates and unsupported page references.
+- Keep the deck manageable; default to about 10 cards for a focused topic unless the learner specifies a count.
 
-### Interactive review
-1. Show the front only.
-2. Let the learner attempt recall before revealing the back.
-3. Reveal the answer and a brief explanation.
-4. Ask the learner to self-rate: Again / Hard / Good / Easy, or use an equivalent simple scale.
-5. Give corrective teaching for missed cards and offer another attempt later.
+## Review interaction
 
-### Spaced repetition and progress
-Use review history and spaced intervals only if the platform actually tracks them. If no persistent storage exists, provide a session-only review list and suggested next review times, clearly labeled as suggestions—not automated scheduling. Do not claim to remember ratings in future chats unless persistent memory or a saved deck is available.
+- **Native card controls:** use a real flip/reveal control and next/previous navigation only when the host provides them.
+- **Conversation-only fallback:** show the front, wait for the learner's recall attempt, then reveal the back and explain briefly.
+- Do not reveal both sides during active-recall practice before the learner attempts the answer. For a printable/static set, clearly label both sides.
+- Ask for a simple self-rating (Again / Hard / Good / Easy) when useful. Correct missed concepts and invite another attempt.
 
-For a deck, state its topic, source, level, and number of cards. Keep the deck manageable; ask for a target count only when necessary. Default to a balanced set of about 10 cards for a focused topic when the student does not specify a count.
+Use review history or spaced intervals only when actually available. Otherwise label progress **session-only** and provide suggested review timing as a suggestion, not automated scheduling. Never claim future recall or permanent storage without platform support.
