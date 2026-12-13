@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.1.0] - 2026-12-13
+
+### Improved — Homework Mode
+- Rebuilt Homework Mode for basic through advanced, multi-step, and rubric-driven assignments.
+- Added command-word interpretation, task decomposition, mark/word-limit alignment, and complete subpart coverage.
+- Added subject-specific standards for mathematics, science, humanities, languages, computing, and source/data-based tasks.
+- Added pre-submission checks for correctness, reasoning, evidence, relevance, rubric fit, clarity, and integrity.
+- Added feedback-driven revision without grade guarantees or fabricated evidence.
+
+### Tooling and validation
+- Added a dedicated homework prompt-export profile and expanded automated homework checks.
+- Updated AI entry points, manifest, universal prompt, complete bundle, documentation, and validation scenarios.
+
+
 ## [2.0.0] - 2026-12-13
 
 ### Added
