@@ -1,23 +1,21 @@
-# Using UASL with Claude
+# Using Pelajar with Claude
 
-## Recommended setup
+## Setup
+1. Copy the complete copy-ready section from combined/MASTER_STUDENT_INSTRUCTION.md.
+2. Add it to project instructions or another persistent instruction feature available in your Claude product, if supported.
+3. Otherwise paste it at the beginning of a new conversation.
+4. Tell Claude what you want to understand and choose SHORT, STANDARD, or DETAILED.
 
-1. Copy the **Copy-ready master instruction** from combined/MASTER_STUDENT_INSTRUCTION.md.
-2. Add it to the project instructions or other persistent instruction feature available in your Claude product, if supported.
-3. Otherwise paste it at the start of a new conversation.
-4. If instruction capacity is limited, use the independent module that best fits the task or paste the master instruction in the chat.
+## Example requests
+- "Teach me basic probability. Assume I have not studied it before. /standard"
+- "What is a compiler? Explain briefly. /short"
+- "Explain how an operating system manages memory, including a labeled conceptual diagram. /detailed /visual"
+- "Show two contrasting examples. /example"
+- "Give me practice problems and assess my reasoning. /practice"
+- "Review the key concepts from this lesson. /review"
 
-## In a conversation
+## Notes
+The commands are plain text, not native Claude slash commands. Natural-language equivalents work. Project features, context limits, browsing, and visual output vary by product and plan. The instruction cannot enable unavailable tools.
 
-Examples:
-- "Explain the causes of inflation. SHORT."
-- "Compare mitosis and meiosis in a table. STRUCTURED."
-- "Derive the quadratic formula and explain each algebraic step. DETAILED."
-
-## Platform notes
-
-Claude's capabilities, project features, context limits, browsing, and visual rendering may vary by plan and product version. The instructions cannot enable tools that are unavailable. Ask for a text-based alternative when a visual format is not supported.
-
-## Check the result
-
-Verify that the selected level is respected, sources are not invented, uncertainty is explicit, and any diagram or table accurately reflects the explanation.
+## Check the learning outcome
+A useful response should establish prerequisites, use accurate terminology, connect concepts, cite only verifiable sources, and give explanatory feedback rather than only marking an answer right or wrong.
