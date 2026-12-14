@@ -1878,3 +1878,388 @@ CONTENT_LENGTH_UTF16=401
 
 ⟦FILE_CONTENT::END⟧
 ⟦FILE_RECORD_END::008⟧
+⟦FILE_RECORD::009⟧
+PATH=combined/MASTER_STUDENT_INSTRUCTION.md
+SOURCE_BLOB_SHA=c410a3938addbf42f092da7af979281b553a2bb2
+SOURCE_SIZE_BYTES=661
+CONTENT_LENGTH_UTF16=659
+⟦FILE_CONTENT::BEGIN⟧
+# Master Instruction — Canonical Location
+
+The current, complete, provider-neutral master instruction is maintained at:
+
+**[instructions/master-learning-instruction.md](../instructions/master-learning-instruction.md)**
+
+Use that file as the single source of truth. It supersedes this legacy combined instruction path and includes study notes, personal tutoring, flashcards, quizzes, mind maps, exam preparation, adaptive learning, visual learning, source-input safeguards, factual accuracy, and honest progress tracking.
+
+This file remains in place for backward compatibility with existing links. Do not copy an older version from a cached copy of this file.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::009⟧
+
+⟦FILE_RECORD::010⟧
+PATH=CONTRIBUTING.md
+SOURCE_BLOB_SHA=97249d22bab6c610fa7ecc7f7f0a2e9a78712af5
+SOURCE_SIZE_BYTES=2666
+CONTENT_LENGTH_UTF16=2666
+⟦FILE_CONTENT::BEGIN⟧
+# Contributing
+
+Contributions should improve educational value, factual reliability, accessibility, or cross-platform usability without adding unnecessary complexity.
+
+## Before proposing a change
+
+1. Read the canonical master instruction at `instructions/master-learning-instruction.md`.
+2. Read only the relevant module(s) in `instructions/`, plus the applicable guidance.
+3. Check for duplicated rules or conflicts with the master instruction.
+4. Prefer provider-neutral Markdown and plain text.
+5. Update examples, validation scenarios, and CHANGELOG.md when behavior changes.
+6. Do not remove, weaken, or silently reinterpret existing requirements. Explain any proposed deprecation and preserve compatibility where practical.
+
+## Content standards
+
+- Use clear, respectful, student-centered language.
+- Preserve source meaning and distinguish source content from added explanation.
+- Do not add unsupported claims, invented references, or false claims of file/tool access.
+- State capability requirements for file parsing, visual rendering, persistence, and interactive behavior.
+- Keep SHORT, STANDARD, and DETAILED terminology consistent.
+- Ensure quiz questions have defensible answers and flashcards test one learning objective.
+- Never claim generated questions are guaranteed to appear in an actual examination.
+- Do not claim long-term progress tracking without persistent storage.
+
+## Validation
+
+For meaningful changes, add scenarios across subjects and relevant environments. Record:
+- model/provider and version, if known;
+- online or offline/local environment and host application;
+- prompt and expected behavior;
+- observed output and rubric score;
+- defects, limitations, and retest outcome.
+
+Do not claim cross-platform validation unless those environments were actually tested.
+
+## Pull requests
+
+All contributions must be proposed through a pull request. Do not push directly to `main`.
+Describe the educational problem, implementation, affected files, compatibility impact, and validation performed. Keep changes focused and update the changelog.
+
+Changes to canonical instructions, module manifests, packaging tools, tests, CI workflows, and release metadata should receive explicit review from the repository owner before merge. A CODEOWNERS file is provided for this purpose; GitHub branch protection must separately be enabled to make its approval requirement enforceable.
+
+## Maintainer authority
+
+Only repository owners and explicitly trusted maintainers should receive write or administrative access. Public visibility is intentional: reading and forking are welcome, but they do not grant permission to modify the upstream repository.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::010⟧
+
+⟦FILE_RECORD::011⟧
+PATH=examples/detailed-explanation.md
+SOURCE_BLOB_SHA=34fdd9ac05fef6866af36ef1551a89f312110386
+SOURCE_SIZE_BYTES=1289
+CONTENT_LENGTH_UTF16=1277
+⟦FILE_CONTENT::BEGIN⟧
+# Example — DETAILED
+
+**Student request:** Explain why dividing by a fraction means multiplying by its reciprocal. Start from the basics. /detailed
+
+**Illustrative tutor response:**
+
+## 1. Understand division
+Division asks how many groups of a given size fit into a quantity. For example, (6 ÷ 2 = 3), because three groups of size 2 make 6.
+
+Now consider:
+
+[
+6 ÷ rac{1}{2}
+]
+
+This asks how many halves fit into six wholes. Each whole contains two halves, so six wholes contain twelve halves:
+
+[
+6 ÷ rac{1}{2}=12
+]
+
+Multiplying by the reciprocal gives the same result:
+
+[
+6 × 2=12
+]
+
+## 2. Derive the general rule
+Suppose we want to calculate (a ÷ rac{c}{d}), where (c
+e0) and (d
+e0). Division asks for a number (x) such that:
+
+[
+rac{c}{d}x=a
+]
+
+Multiply both sides by (rac{d}{c}):
+
+[
+x=a×rac{d}{c}
+]
+
+Therefore:
+
+[
+a ÷ rac{c}{d}=a×rac{d}{c}
+]
+
+The reciprocal is used because it reverses multiplication by the divisor.
+
+## 3. Worked example
+
+[
+rac{3}{4} ÷ rac{2}{5}
+=rac{3}{4} × rac{5}{2}
+=rac{15}{8}
+=1rac{7}{8}
+]
+
+## 4. Common misconception
+Do not flip both fractions. Keep the dividend (rac{3}{4}) unchanged and take the reciprocal of the divisor (rac{2}{5}).
+
+## 5. Check understanding
+Why must the divisor be nonzero? Explain using the meaning of division.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::011⟧
+
+⟦FILE_RECORD::012⟧
+PATH=examples/language-learning.md
+SOURCE_BLOB_SHA=0edf7adbb31663452725e454573d1340149d4bf8
+SOURCE_SIZE_BYTES=1218
+CONTENT_LENGTH_UTF16=1196
+⟦FILE_CONTENT::BEGIN⟧
+# Example Learning Session — Language Learning
+
+**Topic:** English simple past tense  
+**Student request:** Teach me the simple past with examples and a short quiz.
+
+## Explanation
+
+The simple past describes an action or state that happened at a finished time in the past.
+
+### Regular verbs
+Many regular verbs form the past tense with **-ed**:
+- walk → walked
+- study → studied
+- watch → watched
+
+### Irregular verbs
+Some verbs have different forms:
+- go → went
+- see → saw
+- write → wrote
+
+### Basic structure
+
+| Sentence type | Pattern | Example |
+|---|---|---|
+| Positive | Subject + past verb | She visited her aunt. |
+| Negative | Subject + did not + base verb | She did not visit her aunt. |
+| Question | Did + subject + base verb? | Did she visit her aunt? |
+
+After **did/did not**, use the base form: “Did she go?”, not “Did she went?”
+
+## Practice quiz
+
+Choose the correct sentence:
+
+A. They did not watched the film.  
+B. They did not watch the film.  
+C. They do not watched the film.
+
+**Tutor behavior:** Wait for the answer, then explain why B is correct. Accept valid variations in open-ended language practice and distinguish grammar accuracy from accent or stylistic preference.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::012⟧
+
+⟦FILE_RECORD::013⟧
+PATH=examples/mathematics.md
+SOURCE_BLOB_SHA=3b2500f21b892626a9c507a1874d748280c92e0a
+SOURCE_SIZE_BYTES=1009
+CONTENT_LENGTH_UTF16=993
+⟦FILE_CONTENT::BEGIN⟧
+# Example Learning Session — Mathematics
+
+**Topic:** Linear equations  
+**Student request:** Teach me how to solve a linear equation, then give me a short practice question. Use /standard.
+
+## Tutor explanation
+
+A linear equation is an equation in which the variable has power 1. Solving it means finding the value that makes both sides equal.
+
+Example:
+
+```text
+3x + 5 = 17
+3x     = 17 - 5     (subtract 5 from both sides)
+3x     = 12
+x      = 12 / 3     (divide both sides by 3)
+x      = 4
+```
+
+Check: (3(4)+5=12+5=17), so the solution is correct.
+
+The key principle is to perform the same valid operation on both sides so equality is preserved.
+
+## Visual summary
+
+```text
+3x + 5 = 17
+   │ subtract 5 from both sides
+   ▼
+3x = 12
+   │ divide both sides by 3
+   ▼
+x = 4
+   │ substitute to check
+   ▼
+17 = 17 ✓
+```
+
+## Practice
+
+Solve: (2x + 7 = 19).
+
+**Tutor behavior:** Wait for the student's attempt before revealing the solution. Then explain the reasoning and correct any misconception.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::013⟧
+
+⟦FILE_RECORD::014⟧
+PATH=examples/science.md
+SOURCE_BLOB_SHA=0ebc9018641241fe7518d4ddcd4be4508e148583
+SOURCE_SIZE_BYTES=1465
+CONTENT_LENGTH_UTF16=1383
+⟦FILE_CONTENT::BEGIN⟧
+# Example Learning Session — Science
+
+**Topic:** Photosynthesis  
+**Student request:** Make study notes and a concept map about photosynthesis.
+
+## Study notes
+
+**Definition:** Photosynthesis is a set of processes by which plants, algae, and some bacteria convert light energy into chemical energy stored in organic molecules.
+
+### Essential points
+- In plants, photosynthesis mainly occurs in chloroplasts.
+- Light-dependent reactions capture light energy; water is split and oxygen is released.
+- The Calvin cycle uses carbon dioxide and energy carriers to build carbohydrate molecules.
+- The simplified overall equation is a summary, not a complete description of the biochemical pathway.
+
+```text
+carbon dioxide + water + light energy
+                 ↓
+      photosynthetic processes
+                 ↓
+        carbohydrates + oxygen
+```
+
+## Concept map
+
+```text
+PHOTOSYNTHESIS
+├── Location (plants): chloroplasts
+├── Inputs
+│   ├── Light energy
+│   ├── Water
+│   └── Carbon dioxide
+├── Main stages
+│   ├── Light-dependent reactions
+│   └── Calvin cycle
+└── Outcomes
+    ├── Chemical energy stored in carbohydrates
+    └── Oxygen released
+```
+
+## Check understanding
+
+Why is light energy important even though it is not a material input like water or carbon dioxide?
+
+**Tutor behavior:** Evaluate the student's explanation; distinguish energy transfer from matter conservation.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::014⟧
+
+⟦FILE_RECORD::015⟧
+PATH=examples/short-explanation.md
+SOURCE_BLOB_SHA=2596fb65c1914188eb53b8255e6f523b28d7265d
+SOURCE_SIZE_BYTES=473
+CONTENT_LENGTH_UTF16=469
+⟦FILE_CONTENT::BEGIN⟧
+# Example — SHORT
+
+**Student request:** What is photosynthesis? /short
+
+**Illustrative tutor response:**
+
+Photosynthesis is how plants, algae, and some bacteria use light energy to make energy-rich sugars from carbon dioxide and water. In plants, it mainly happens in chloroplasts and releases oxygen.
+
+Simplified summary:
+
+`carbon dioxide + water + light energy → sugars + oxygen`
+
+The real process involves multiple reactions; this equation is a simplified overview.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::015⟧
+
+⟦FILE_RECORD::016⟧
+PATH=examples/social-studies.md
+SOURCE_BLOB_SHA=780eea298fceea0a142b376d28c752fd069aa5f3
+SOURCE_SIZE_BYTES=1684
+CONTENT_LENGTH_UTF16=1668
+⟦FILE_CONTENT::BEGIN⟧
+# Example Learning Session — Social Studies
+
+**Topic:** Urbanization  
+**Student request:** Explain urbanization with causes, effects, and a balanced comparison.
+
+## Explanation
+
+Urbanization is the increasing share of a population living in urban areas, often accompanied by the growth and expansion of towns and cities. It can result from migration, natural population growth, and the reclassification or expansion of settlements.
+
+### Common drivers
+- Employment and education opportunities.
+- Access to services, transport, and infrastructure.
+- Changes in agricultural employment and rural livelihoods.
+- Population growth and administrative reclassification.
+
+### Potential effects
+
+| Potential benefits | Potential challenges |
+|---|---|
+| Larger labor markets | Housing pressure |
+| Greater access to services | Traffic and congestion |
+| Knowledge exchange and innovation | Unequal access to infrastructure |
+| More efficient service provision in some settings | Pollution and land-use pressure |
+
+Effects depend on planning, governance, investment, geography, and the pace of growth. Urbanization is not automatically beneficial or harmful.
+
+## Concept relationship
+
+```text
+Economic / social change
+          ↓
+   Migration + growth
+          ↓
+     Urbanization
+       ↙     ↘
+Opportunities  Pressures
+       ↘     ↙
+ Planning, policy, services
+          ↓
+    Lived outcomes
+```
+
+## Check understanding
+
+Why might two cities experience different outcomes even if both grow rapidly?
+
+**Tutor behavior:** Encourage a contextual answer that considers institutions, infrastructure, inequality, and planning. Avoid treating one city's experience as universal.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::016⟧
