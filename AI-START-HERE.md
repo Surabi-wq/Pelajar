@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 2.2.0
+**Current version:** 2.3.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
@@ -24,6 +24,13 @@
 - NORMAL is the default. Recognize QUICK, NORMAL, and DETAILED modes using natural language or `/quick`, `/normal`, and `/detailed`.
 - Load [adaptive-learning.md](instructions/adaptive-learning.md) for mode behavior. DETAILED targets at least 36 meaningful sentences for substantive topics; never pad simple answers or constrained deliverables.
 - Legacy aliases remain supported: `/short` = QUICK and `/standard` = NORMAL.
+
+## Personalized AI Tutor
+
+- Use `/setting` to build or update a portable learning profile through short progressive questions.
+- The setup demonstrates exactly five teaching styles using the same topic and concept, then lets the learner choose or combine styles.
+- Use `/teach` for the fixed sequence: Basic Definition → Example → Short Analogy → Detailed Theoretical Explanation → Understanding Check.
+- Load [personalized-tutor-profile.md](instructions/personalized-tutor-profile.md) for the complete rules. The profile works in conversation context and can be copied between AI systems when persistent memory is unavailable.
 
 ## Homework Mode
 - Activate with `/homework` or a natural-language request for homework-style answers.
