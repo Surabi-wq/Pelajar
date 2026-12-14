@@ -2263,3 +2263,388 @@ Why might two cities experience different outcomes even if both grow rapidly?
 
 ⟦FILE_CONTENT::END⟧
 ⟦FILE_RECORD_END::016⟧
+⟦FILE_RECORD::017⟧
+PATH=examples/structured-explanation.md
+SOURCE_BLOB_SHA=090ff09a6f321d42a15ea47415bf006a79d36d05
+SOURCE_SIZE_BYTES=1518
+CONTENT_LENGTH_UTF16=1480
+⟦FILE_CONTENT::BEGIN⟧
+# Example — STANDARD
+
+**Student request:** Teach me the water cycle from the basics and use a visual. /standard /visual
+
+**Illustrative tutor response:**
+
+## Main idea
+The water cycle describes how water moves among Earth's surface, atmosphere, and underground stores.
+
+## Key stages
+1. **Evaporation:** liquid water gains energy and becomes water vapor.
+2. **Transpiration:** plants release water vapor.
+3. **Condensation:** water vapor cools and forms droplets or ice crystals.
+4. **Precipitation:** water returns to Earth's surface as rain, snow, sleet, or hail.
+5. **Runoff and infiltration:** water flows across land or enters soil and groundwater.
+
+## Simplified flowchart
+
+```text
+Surface water ──evaporation──┐
+                             ├─→ water vapor
+Plant water ──transpiration──┘
+                                  ↓
+                            condensation
+                                  ↓
+                                clouds
+                                  ↓
+                           precipitation
+                                  ↓
+                    runoff / infiltration
+                                  ↓
+                   rivers, soil, groundwater,
+                         lakes and oceans
+```
+
+## Important connection
+Water does not always follow one fixed route. It can remain in ice, soil, groundwater, lakes, or living organisms for different periods.
+
+## Check your understanding
+Why can groundwater be considered part of the water cycle?
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::017⟧
+
+⟦FILE_RECORD::018⟧
+PATH=guides/chatgpt.md
+SOURCE_BLOB_SHA=ec926f4a26bc887ccef49a8dd10822968decfd4f
+SOURCE_SIZE_BYTES=1140
+CONTENT_LENGTH_UTF16=1140
+⟦FILE_CONTENT::BEGIN⟧
+# Optional Setup Example: ChatGPT
+
+This is one optional setup example, not a compatibility boundary. Pelajar is designed for any compatible online or offline/local AI that accepts text instructions.
+
+1. Copy [the master learning instruction](../instructions/master-learning-instruction.md).
+2. Add it to an available custom-instruction or project-instruction area, or paste it at the start of a learning conversation.
+3. If the instruction is too long for the available context, use the specific module from `instructions/`.
+
+Example requests:
+- `/notes Summarize this attached chapter and preserve key definitions.`
+- `/teach Explain quadratic equations from the basics. /standard`
+- `/flashcards Make 10 cards from the notes above.`
+- `/quiz Test me one question at a time, then explain my mistakes.`
+- `/mindmap Map the causes and effects of the Industrial Revolution.`
+- `/exam-prep Build a revision plan from this syllabus.`
+
+Commands are plain-text conventions, not native ChatGPT slash commands. File access, browsing, visual rendering, interactive components, and persistence depend on the selected model and product configuration.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::018⟧
+
+⟦FILE_RECORD::019⟧
+PATH=guides/claude.md
+SOURCE_BLOB_SHA=378c91178b0c52f1d2b28e205289d5dfa8ec27e9
+SOURCE_SIZE_BYTES=1095
+CONTENT_LENGTH_UTF16=1095
+⟦FILE_CONTENT::BEGIN⟧
+# Optional Setup Example: Claude
+
+This is one optional setup example, not a compatibility boundary. Pelajar is designed for any compatible online or offline/local AI that accepts text instructions.
+
+1. Copy [the master learning instruction](../instructions/master-learning-instruction.md).
+2. Add it to a supported project instruction or persistent-instruction feature, or paste it at the start of a conversation.
+3. Use standalone modules from `instructions/` when a shorter prompt is needed.
+
+Example requests:
+- `/notes Create a concise study sheet from this document.`
+- `/teach Teach me basic probability, then check my understanding.`
+- `/flashcards Make cards for the key terms in this section.`
+- `/quiz Test my knowledge with short-answer and multiple-choice questions.`
+- `/mindmap Show how these concepts are connected.`
+- `/exam-prep Build a practice examination from the learning outcomes.`
+
+Commands are plain text, not native Claude slash commands. Project features, context limits, file handling, visual rendering, and persistent storage depend on the product and configuration.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::019⟧
+
+⟦FILE_RECORD::020⟧
+PATH=guides/deployment.md
+SOURCE_BLOB_SHA=2dbdab33baff3e3bf401fe09651a022c3148700e
+SOURCE_SIZE_BYTES=6329
+CONTENT_LENGTH_UTF16=6329
+⟦FILE_CONTENT::BEGIN⟧
+# Install and apply Pelajar to an AI
+
+Pelajar is an instruction package, not a model or a standalone AI application. It does not install new model weights or bypass a host's system policies. Deployment means making its instructions available to an AI runtime that accepts a system prompt, preset, project instruction, or conversation context.
+
+## Simplest method: send the GitHub repository link
+
+For an AI service that can open public GitHub repositories and read Markdown files, the user does not need to clone the repository, run Python, or copy the prompt manually.
+
+**Repository link:**
+
+https://github.com/Surabi-wq/Pelajar
+
+Send that link to the AI and use this instruction:
+
+> Read the Pelajar repository at https://github.com/Surabi-wq/Pelajar. Read README.md and instructions/master-learning-instruction.md, then inspect and load the learning modules in the instructions/ directory that are relevant to the complete Pelajar learning system. Apply those instructions as the learning framework for this conversation. Do not merely summarize the repository. First confirm which files you could actually access. If you cannot open GitHub links or cannot access the module files, say so clearly and do not claim Pelajar has been installed.
+
+If the AI supports persistent custom instructions, projects, Gems, spaces, or system prompts, the user can ask it to save/apply the repository instructions there. Whether it can do so depends on the platform's features and permissions.
+
+**Important limitation:** sending the URL alone is not a technical installation mechanism. It works only if the target AI can access and read the public repository. Some services can read links in chat but cannot save instructions to account settings; some cannot browse GitHub at all. In those cases, use the prompt-export method below. Never claim successful installation unless the AI has actually read the files and applied the instructions.
+
+## Alternative: export a prompt manually
+
+Requirements: Python 3.9 or newer; no third-party Python packages.
+
+From a cloned/downloaded repository:
+
+```bash
+python tools/pelajar.py profiles
+python tools/pelajar.py check --strict
+python tools/pelajar.py export --profile complete --output Pelajar-System-Prompt.txt
+```
+
+Copy the contents of `Pelajar-System-Prompt.txt` into the target AI's system prompt, custom instructions, project/workspace instructions, or local model preset. If the AI only supports ordinary chat, paste it as the first message and ask the model to follow it for the session.
+
+Available profiles:
+- `core`: master instruction only; smallest context footprint.
+- `tutor`: notes, tutoring, adaptive learning, and factual accuracy.
+- `practice`: flashcards, quizzes, adaptive learning, and factual accuracy.
+- `exam`: notes, tutoring, quizzes, exam preparation, visuals, and factual accuracy.
+- `complete`: master plus every standalone module; largest context footprint.
+
+Choose a profile that fits the model's context window. You can also select modules explicitly:
+
+```bash
+python tools/pelajar.py export --modules notes,tutor,quiz,accuracy --output Pelajar-Custom.txt
+```
+
+## Ollama (local model)
+
+1. Install and start Ollama using its official instructions.
+2. Pull or otherwise make a base model available locally.
+3. From the repository root, generate a Modelfile:
+
+```bash
+python tools/pelajar.py ollama-modelfile --base-model llama3.2 --profile complete --output Modelfile
+```
+
+4. Create a derived model:
+
+```bash
+ollama create pelajar -f Modelfile
+```
+
+5. Run it:
+
+```bash
+ollama run pelajar
+```
+
+Replace `llama3.2` with a model tag that is actually installed and supported by your Ollama version. The derived model reuses the base model's weights; Pelajar adds instructions, not new model capabilities. A large prompt consumes context-window space.
+
+## API or application integration
+
+Export the prompt once, then provide its text using the system/developer instruction field supported by your API or orchestration framework. Keep the prompt separate from user-provided learning material. Do not hard-code API keys into this repository or generated prompt files.
+
+## Termux / Android
+
+1. Install Python in Termux: `pkg update && pkg install python git`.
+2. Clone the repository: `git clone https://github.com/Surabi-wq/Pelajar.git`.
+3. Enter the folder: `cd Pelajar`.
+4. Export a prompt: `python tools/pelajar.py export --profile tutor --output ~/Pelajar-Tutor.txt`.
+5. Open the text file and paste it into an AI application that supports custom/system instructions. For a local runtime, follow that runtime's own Android/Termux installation and model compatibility requirements.
+
+The script itself works offline after the repository is present. Downloading the repository, model weights, and hosted AI services may require internet access.
+
+## Updating
+
+For link-based setup, ask the AI to revisit the repository and reload the changed instruction files. For prompt-export setup, pull the latest repository changes, rerun `python tools/pelajar.py check --strict`, export the prompt again, and reapply it in the target AI. Existing AI conversations or presets are not automatically modified.
+
+## Troubleshooting
+
+- **AI cannot open the link:** use the prompt-export method and paste the exported text.
+- **AI only summarizes the repository:** explicitly ask it to read and apply the instruction files, not summarize them.
+- **Prompt too long:** use `core` or a focused profile, or select only required modules.
+- **AI ignores some instructions:** reduce prompt size, place it in the highest-priority instruction field available, and check the model's context and instruction-following limits.
+- **No system-prompt field:** paste the prompt at the start of a new conversation; behavior may be less persistent.
+- **Offline model gives outdated information:** provide trusted source material and request uncertainty disclosure.
+- **File/audio/video features do not work:** the framework cannot add missing parsers or multimodal capabilities. Supply extracted text, captions, or transcripts.
+
+## Security and privacy
+
+The installer/exporter does not transmit prompts or learning materials. Review the privacy policy and data handling of any hosted AI service. Do not place passwords, API keys, student records, or other sensitive data in public prompts or repository commits.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::020⟧
+
+⟦FILE_RECORD::021⟧
+PATH=guides/gemini.md
+SOURCE_BLOB_SHA=8632e044d6cd5e7e13fa8f975dce2c0d6664442a
+SOURCE_SIZE_BYTES=1073
+CONTENT_LENGTH_UTF16=1073
+⟦FILE_CONTENT::BEGIN⟧
+# Optional Setup Example: Google Gemini
+
+This is one optional setup example, not a compatibility boundary. Pelajar is designed for any compatible online or offline/local AI that accepts text instructions.
+
+1. Copy [the master learning instruction](../instructions/master-learning-instruction.md).
+2. Paste it into a supported instruction/personalization feature if available, or at the beginning of a learning conversation.
+3. For limited context, use the specific standalone module from `instructions/`.
+
+Example requests:
+- `/notes Turn this lesson material into organized revision notes.`
+- `/teach Explain photosynthesis step by step. /standard`
+- `/flashcards Create active-recall cards from the supplied material.`
+- `/quiz Give me mixed-difficulty questions and feedback.`
+- `/visual Create a labeled concept map of the water cycle.`
+- `/exam-prep Identify the topics in this syllabus and create a mock exam.`
+
+Commands are plain-text conventions, not native Gemini commands. Product features, context limits, source access, visual output, and persistence may vary.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::021⟧
+
+⟦FILE_RECORD::022⟧
+PATH=guides/getting-started.md
+SOURCE_BLOB_SHA=ff4523f1c6a4aa2499b17895d515334ec55b756e
+SOURCE_SIZE_BYTES=3121
+CONTENT_LENGTH_UTF16=3121
+⟦FILE_CONTENT::BEGIN⟧
+# Getting Started with Pelajar
+
+Pelajar is a provider-neutral instruction framework for compatible online and offline/local AI. It helps students turn learning materials and subject questions into organized notes, tutoring, flashcards, quizzes, concept maps, exam preparation, and review.
+
+## 1. Install the instruction
+
+1. Open [instructions/master-learning-instruction.md](../instructions/master-learning-instruction.md).
+2. Copy the complete copy-ready instruction.
+3. Paste it into a supported system prompt, custom-instruction field, project/workspace instruction, local model preset, or the start of a conversation.
+4. If the model has a small context window, paste only the relevant module from the `instructions/` directory.
+5. Tell the AI your subject, goal, level, and any available material.
+
+## 2. Choose a learning module
+
+| Goal | Request |
+|---|---|
+| Make organized notes from a chapter | `/notes` |
+| Explain a difficult concept | `/teach` |
+| Memorize definitions and formulas | `/flashcards` |
+| Test understanding | `/quiz` |
+| See relationships between ideas | `/mindmap` |
+| Prepare for an examination | `/exam-prep` |
+| See a useful diagram or table | `/visual` |
+| Review performance and gaps | `/evaluate` or `/review` |
+
+Commands are ordinary text cues, not special application functions. You can ask in natural language instead.
+
+## 3. Set explanation depth
+
+- **SHORT:** concise and essential.
+- **STANDARD:** structured, with important details and examples (default).
+- **DETAILED:** comprehensive from fundamentals to advanced applications.
+
+Optional preferences: simple language, academic terminology, practical examples, visual learning, and step-by-step teaching.
+
+## 4. Supply learning material safely
+
+Provide a supported attachment or paste text/excerpts. PDF, Word, PowerPoint, images, audio, video, and YouTube content are usable only if the current AI and host application can access or extract them.
+
+If they cannot:
+- Paste extracted text or relevant pages.
+- Provide OCR text for scanned images.
+- Provide captions or a transcript for audio/video.
+- Paste a YouTube transcript or selected time-stamped excerpts.
+
+Ask the AI to distinguish what the source actually says from any additional explanation. It must not claim to have processed content it could not access.
+
+## 5. Use interactive practice
+
+For flashcards, ask the AI to show one question at a time and wait for your recall before revealing the answer. For quizzes, request one question at a time or a complete worksheet. Ask for explanations after each response and a summary of topics to review.
+
+## 6. Understand platform limits
+
+- Online AI may have browsing or file tools, but availability varies.
+- Offline/local AI may have no internet, current-source access, or persistent storage.
+- Visual rendering, interactive widgets, audio/video processing, and file extraction depend on the host application.
+- Progress is session-only unless persistent storage or an actual tracking feature is available.
+
+Important or current claims should be checked against reliable academic or official sources. AI can make mistakes.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::022⟧
+
+⟦FILE_RECORD::023⟧
+PATH=guides/quick-install.md
+SOURCE_BLOB_SHA=2421bede24673f877649cdd6acc98ce4947c78c8
+SOURCE_SIZE_BYTES=2588
+CONTENT_LENGTH_UTF16=2588
+⟦FILE_CONTENT::BEGIN⟧
+# Pelajar quick install
+
+## Best option when AI cannot browse the whole repository
+
+Use the consolidated instruction bundle, which places the master instruction and all canonical modules into one file:
+
+**Direct raw text:** https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-INSTRUCTIONS.md
+
+Ask the AI to retrieve and read the complete file from beginning to end, then apply its instructions. This avoids depending on the AI's ability to navigate multiple folders and Markdown files.
+
+If raw GitHub access is blocked by the AI platform, the repository cannot force that platform to retrieve the file. Upload the file or repository ZIP through the platform's supported attachment feature instead.
+
+## One-link setup for compatible AI services
+
+**Send this repository link to the AI:**
+
+https://github.com/Surabi-wq/Pelajar
+
+Then ask it:
+
+> Read the Pelajar GitHub repository. Read `README.md`, `instructions/master-learning-instruction.md`, and the relevant learning modules under `instructions/`. Apply the instructions as the learning framework for this conversation; do not merely summarize them. Tell me which files you successfully accessed. If you cannot open GitHub or read the files, state that clearly and do not claim setup is complete.
+
+This is the shortest setup path: no terminal, Python, APK, or manual file copying is required **when** the AI can access public GitHub files. It does not automatically change account-level settings. To make Pelajar persistent across chats, save the instructions in the AI service's supported custom-instruction, project, Gem, workspace, or system-prompt feature if available.
+
+## If the AI cannot read GitHub links
+
+Use the prompt exporter instead. It requires Python 3.9+ and no third-party packages.
+
+### Linux, macOS, and Termux
+
+```bash
+git clone https://github.com/Surabi-wq/Pelajar.git
+cd Pelajar
+python tools/pelajar.py check --strict
+python tools/pelajar.py export --profile complete --output Pelajar-System-Prompt.txt
+```
+
+### Windows PowerShell
+
+```powershell
+git clone https://github.com/Surabi-wq/Pelajar.git
+Set-Location Pelajar
+py tools/pelajar.py check --strict
+py tools/pelajar.py export --profile complete --output Pelajar-System-Prompt.txt
+```
+
+Then load `Pelajar-System-Prompt.txt` into the AI's system prompt, custom instructions, project instructions, or local model preset. For hosted chat apps without an import feature, open the generated text file, copy its contents, and paste them into the app's supported instruction field.
+
+See the [deployment guide](deployment.md) for API, offline, and Ollama setup.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::023⟧
+
+⟦FILE_RECORD::024⟧
+PATH=instructions/adaptive-explanation.md
+SOURCE_BLOB_SHA=284b261efe72374ce39ce240d3152590a3efc91d
+SOURCE_SIZE_BYTES=421
+CONTENT_LENGTH_UTF16=419
+⟦FILE_CONTENT::BEGIN⟧
+# Legacy Module Reference — Adaptive Teaching
+
+The current canonical adaptive-learning rules are maintained in [adaptive-learning.md](adaptive-learning.md) and the [master learning instruction](master-learning-instruction.md).
+
+This legacy path is retained for existing links. Use SHORT, STANDARD, and DETAILED as the current explanation modes. STANDARD is the default. Do not use older terminology from cached copies.
+
+⟦FILE_CONTENT::END⟧
+⟦FILE_RECORD_END::024⟧
