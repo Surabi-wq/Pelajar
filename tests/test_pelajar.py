@@ -228,7 +228,7 @@ class PromptBuilderTests(unittest.TestCase):
                        "Visual and Interactive Explanation", "Interactive Tutor"):
             with self.subTest(style=phrase):
                 self.assertIn(phrase, content)
-        self.assertIn("same underlying educational topic", content)
+        self.assertIn("one identical educational topic", content)
         self.assertIn("same underlying concept", content)
         self.assertIn("exactly these five styles", content)
         self.assertIn("Never infer age, grade, ability", content)
