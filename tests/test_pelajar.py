@@ -242,6 +242,8 @@ class PromptBuilderTests(unittest.TestCase):
     def test_portable_profile_does_not_require_persistent_memory(self):
         content = (ROOT / "instructions" / "personalized-tutor-profile.md").read_text(encoding="utf-8")
         self.assertIn("PELajar_PROFILE", content)
+        self.assertIn("[PELajar_PROFILE]", content)
+        self.assertIn("education_level:", content)
         self.assertIn("persistent memory is absent", content)
         self.assertIn("paste that block into another AI", content)
         self.assertIn("Never assume memory exists", content)
