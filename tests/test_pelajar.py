@@ -212,5 +212,49 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertIn("complete bundle", content)
 
 
+    def test_personalized_tutor_module_registered_and_in_tutor_profiles(self):
+        module = ROOT / "instructions" / "personalized-tutor-profile.md"
+        self.assertTrue(module.is_file())
+        self.assertIn("personalized-tutor", pelajar.MODULES)
+        for profile in ("tutor", "personalized-tutor", "complete"):
+            with self.subTest(profile=profile):
+                prompt = pelajar.read_prompt(profile)
+                self.assertIn("PERSONALIZED LEARNING PROFILE", prompt)
+                self.assertIn("STEP 1 — BASIC DEFINITION", prompt)
+
+    def test_setting_has_exactly_five_same_topic_style_demonstrations(self):
+        content = (ROOT / "instructions" / "personalized-tutor-profile.md").read_text(encoding="utf-8")
+        for phrase in ("Simple Explanation", "Academic Explanation", "Analogy-Based Explanation",
+                       "Visual and Interactive Explanation", "Interactive Tutor"):
+            with self.subTest(style=phrase):
+                self.assertIn(phrase, content)
+        self.assertIn("one identical educational topic", content)
+        self.assertIn("same underlying concept", content)
+        self.assertIn("exactly these five styles", content)
+        self.assertIn("Never infer age, grade, ability", content)
+
+    def test_teach_sequence_is_present_in_required_order(self):
+        content = (ROOT / "instructions" / "personalized-tutor-profile.md").read_text(encoding="utf-8")
+        headings = ["STEP 1 — BASIC DEFINITION", "STEP 2 — EXAMPLE", "STEP 3 — SHORT ANALOGY",
+                    "STEP 4 — DETAILED THEORETICAL EXPLANATION", "STEP 5 — UNDERSTANDING CHECK"]
+        positions = [content.index(item) for item in headings]
+        self.assertEqual(positions, sorted(positions))
+
+    def test_portable_profile_does_not_require_persistent_memory(self):
+        content = (ROOT / "instructions" / "personalized-tutor-profile.md").read_text(encoding="utf-8")
+        self.assertIn("PELajar_PROFILE", content)
+        self.assertIn("[PELajar_PROFILE]", content)
+        self.assertIn("education_level:", content)
+        self.assertIn("persistent memory is absent", content)
+        self.assertIn("paste that block into another AI", content)
+        self.assertIn("Never assume memory exists", content)
+
+    def test_universal_prompt_explains_setting_and_teach(self):
+        prompt = (ROOT / "AI-UNIVERSAL-PROMPT.md").read_text(encoding="utf-8")
+        self.assertIn("five teaching styles", prompt)
+        self.assertIn("UNDERSTANDING CHECK", prompt)
+        self.assertIn("PELajar_PROFILE", prompt)
+
+
 if __name__ == "__main__":
     unittest.main()

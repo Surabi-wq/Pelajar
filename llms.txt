@@ -1,6 +1,6 @@
 # Pelajar
 
-> Current version: 2.2.0
+> Current version: 2.3.0
 
 > Provider-neutral, modular AI learning instruction framework. Start with the lightweight AI entry point and load canonical modules only when needed.
 
@@ -22,6 +22,13 @@ If only one prompt can be supplied, use AI-UNIVERSAL-PROMPT.md. Otherwise read A
 ## Three-level answer depth
 
 Use NORMAL by default. QUICK provides essential information; DETAILED provides comprehensive academic coverage and targets at least 36 meaningful sentences for substantive topics without padding. See instructions/adaptive-learning.md. Legacy /short and /standard aliases remain supported.
+
+## Personalized AI Tutor
+
+- Personalized tutor module: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/personalized-tutor-profile.md
+- `/setting`: progressive profile setup, five same-topic style demonstrations, learner choice, and portable `PELajar_PROFILE`.
+- `/teach`: fixed sequence Basic Definition → Example → Short Analogy → Detailed Theoretical Explanation → Understanding Check.
+- Works with plain text and conversation context; persistent memory is optional and never assumed.
 
 ## Adaptive learning methods
 

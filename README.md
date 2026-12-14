@@ -2,9 +2,15 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 2.2.0  
+**Version:** 2.3.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
+
+## Personalized AI Tutor (2.3.0)
+
+Pelajar now includes a provider-neutral `/setting` and `/teach` workflow. `/setting` progressively builds a learner profile, compares five teaching styles on the same topic, and produces a portable text profile. `/teach` follows a fixed five-step lesson sequence and checks understanding. The profile can be copied between AI systems and does not depend on persistent memory.
+
+Canonical module: [instructions/personalized-tutor-profile.md](instructions/personalized-tutor-profile.md). The complete single-file bundle and CLI tutor profiles include this module.
 
 ## Project purpose
 

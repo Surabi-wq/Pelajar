@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "Pelajar",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "loading_strategy": "universal_prompt_or_master_then_relevant_modules",
   "entrypoint": "AI-START-HERE.md",
   "canonical_master": "instructions/master-learning-instruction.md",
@@ -30,7 +30,20 @@
       "triggers": [
         "/teach",
         "/tutor"
-      ]
+      ],
+      "description": "Tutor entry module; delegates personalized configuration and mandatory lesson sequence to personalized-tutor-profile.md."
+    },
+    {
+      "id": "personalized-tutor",
+      "path": "instructions/personalized-tutor-profile.md",
+      "triggers": [
+        "/setting",
+        "/teach",
+        "/tutor",
+        "personalized tutoring",
+        "learning profile configuration and import"
+      ],
+      "description": "Progressive learner profile setup, five same-topic teaching-style demonstrations, portable profile continuity, and a fixed five-step personalized lesson sequence."
     },
     {
       "id": "flashcards",
@@ -119,6 +132,6 @@
       "description": "Central adaptive engine that selects and applies a small set of complementary learning methods according to objective, subject, difficulty, prerequisites, demonstrated understanding, activity, and available capabilities."
     }
   ],
-  "preservation_policy": "Apply universal compatibility and response calibration to every request. All selected canonical instructions must be read and followed in full; never summarize or truncate a selected module. The latest specific user instruction takes priority.",
+  "preservation_policy": "Apply universal compatibility and response calibration to every request. All selected canonical instructions must be read and followed in full; never summarize or truncate a selected module. The latest specific user instruction takes priority. The personalized tutor module must preserve its five-style comparison and five-step teaching sequence exactly when those commands are invoked.",
   "universal_prompt": "AI-UNIVERSAL-PROMPT.md"
 }
