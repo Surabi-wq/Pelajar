@@ -20,6 +20,26 @@
 - The five-step lesson format is not forced onto unrelated requests or constrained deliverables.
 
 
+## [2.3.0] — 2026-12-14
+
+### Added — Personalized AI Tutor & Adaptive Teaching System
+- Provider-neutral `/setting` workflow with progressive, low-friction collection of learner level, prior knowledge, language, depth, preferences, interests, interaction style, and optional difficulties.
+- Exactly five same-topic teaching-style demonstrations: Simple, Academic, Analogy-Based, Visual and Interactive, and Interactive Tutor.
+- Learner-controlled selection or combination of styles and a concise portable `PELajar_PROFILE` text record.
+- `/teach` fixed five-step sequence: Basic Definition → Example → Short Analogy → Detailed Theoretical Explanation → Understanding Check.
+- Session-context continuity and profile import/export guidance for AI hosts without persistent memory.
+- Explicit provider-neutral fallback rules; no dependency on plugins, APIs, browsing, proprietary commands, or persistent memory.
+
+### Improved
+- Integrated the personalized tutor workflow into the master instruction, standalone universal prompt, quick start, complete bundle, module manifest, README, and CLI tutor profiles.
+- Added automated tests for exact teaching order, five-style consistency, portable profiles, no invented preferences, and profile availability.
+
+### Compatibility and integrity
+- Slash commands are ordinary text cues; natural-language equivalents are supported.
+- Persistent profile storage is never claimed unless the host actually supports it.
+- The five-step lesson format is not forced onto unrelated requests or constrained deliverables.
+
+
 ## [2.2.0] — 2026-12-13
 
 ### Added
