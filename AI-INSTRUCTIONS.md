@@ -21,6 +21,7 @@ Read this entire file from beginning to end. It contains the master instruction 
 9. instructions/adaptive-learning.md
 10. instructions/factual-accuracy.md
 11. instructions/response-calibration.md
+12. instructions/personalized-tutor-profile.md
 
 ---
 
