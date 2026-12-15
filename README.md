@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 2.3.0  
+**Version:** 2.3.1  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -64,7 +64,7 @@ Version 2.2.0 includes a plain-language compatibility layer that makes the AI id
 | Homework Mode | Assignment solving with command-word analysis, advanced problem decomposition, subject-specific methods, rubric alignment, and answer verification | `/homework` |
 | Adaptive teaching methods | Selects and applies a small set of methods from eight educational categories according to learning goals, subject, difficulty, prerequisites, and observed performance | Automatic; learners may request a named method |
 
-The current method library contains 78 curated entries across the eight categories. The task message did not include the enumerated source list of 120 methods, so the repository does not claim full 120-method coverage.
+The CLI now writes generated files atomically and validates Ollama model tags and Modelfile delimiters before export. These hardening changes add no runtime dependencies.\n\nThe current method library contains 78 curated entries across the eight categories. The task message did not include the enumerated source list of 120 methods, so the repository does not claim full 120-method coverage.
 | Response calibration | Request fidelity, completeness, proportional length | Every request |
 | Factual accuracy | Evidence, uncertainty, and academic integrity | Cross-cutting |
 
