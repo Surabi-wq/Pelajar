@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.3.1] — 2026-12-15
+
+### Improved — CLI reliability and package safety
+- Generated UTF-8 files are written to a temporary file and atomically replaced only after a complete successful write.
+- Strict Ollama base-model tag validation rejects whitespace, control characters, quotes, and path traversal patterns before generating a `FROM` directive.
+- Modelfile generation rejects embedded triple-quote delimiters that could break the `SYSTEM` block.
+- Added regression tests for model-tag validation, delimiter injection, and atomic UTF-8 output replacement.
+
+### Compatibility
+- Existing profiles, module IDs, prompt content, and CLI commands remain compatible.
+- No runtime dependencies added; Python standard library only.
+
 ## [2.3.0] — 2026-12-14
 
 ### Added — Personalized AI Tutor & Adaptive Teaching System
