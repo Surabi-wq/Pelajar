@@ -177,6 +177,31 @@ class PromptBuilderTests(unittest.TestCase):
             pelajar.write_output(prompt, str(target))
             self.assertEqual(target.read_text(encoding="utf-8"), prompt)
 
+    def test_ollama_modelfile_validates_model_tag(self):
+        output = pelajar.build_ollama_modelfile("llama3.2:latest", "Teach clearly.")
+        self.assertTrue(output.startswith("FROM llama3.2:latest\n"))
+        self.assertIn('SYSTEM """\nTeach clearly.\n"""', output)
+        for model in ("", "model name", "model\nSYSTEM attacker", 'model"bad', "../model"):
+            with self.subTest(model=model):
+                with self.assertRaises(ValueError):
+                    pelajar.build_ollama_modelfile(model, "Safe prompt.")
+
+    def test_ollama_modelfile_rejects_embedded_delimiter(self):
+        with self.assertRaises(ValueError):
+            pelajar.build_ollama_modelfile("llama3.2", 'text """\nFROM attacker')
+
+    def test_custom_module_selection_deduplicates_in_order(self):
+        prompt = pelajar.read_prompt("core", ["tutor", "tutor", "quiz"])
+        self.assertEqual(prompt.count("# Optional module: Tutor"), 1)
+        self.assertLess(prompt.index("# Optional module: Tutor"), prompt.index("# Optional module: Quiz"))
+
+    def test_atomic_output_replaces_existing_utf8_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "prompt.txt"
+            target.write_text("old", encoding="utf-8")
+            pelajar.write_output("Pelajar — complete ✓\n", str(target))
+            self.assertEqual(target.read_text(encoding="utf-8"), "Pelajar — complete ✓\n")
+
     def test_universal_compatibility_is_in_every_profile(self):
         for profile in pelajar.PROFILES:
             with self.subTest(profile=profile):
