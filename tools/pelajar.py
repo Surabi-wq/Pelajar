@@ -9,7 +9,10 @@ Uses only the Python standard library. Run from any working directory:
 from __future__ import annotations
 
 import argparse
+import os
+import re
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,8 +77,30 @@ def write_output(text: str, output: str) -> None:
         return
     target = Path(output).expanduser().resolve()
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(text, encoding="utf-8")
+    fd, temporary = tempfile.mkstemp(prefix=f".{target.name}.", suffix=".tmp", dir=str(target.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\\n") as stream:
+            stream.write(text)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, target)
+    except Exception:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
     print(f"Created: {target}")
+
+
+def build_ollama_modelfile(base_model: str, prompt: str) -> str:
+    """Build a safe, deterministic Ollama Modelfile."""
+    model = base_model.strip()
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}", model) or ".." in model:
+        raise ValueError("Invalid base model name; use a single Ollama model tag without whitespace or control characters")
+    if '"""' in prompt:
+        raise ValueError("Prompt contains the Modelfile triple-quote delimiter and cannot be embedded safely")
+    return f'FROM {model}\\n\\nSYSTEM """\\n{prompt.rstrip()}\\n"""\\n'
 
 
 def main() -> int:
@@ -119,10 +144,7 @@ def main() -> int:
         if args.command == "export":
             write_output(prompt, args.output)
             return 0
-        safe_model = args.base_model.replace('"', "").replace("\\", "").strip()
-        if not safe_model or any(ch in safe_model for ch in "\n\r"):
-            raise ValueError("Invalid base model name")
-        modelfile = f'FROM {safe_model}\n\nSYSTEM """\n{prompt.rstrip()}\n"""\n'
+        modelfile = build_ollama_modelfile(args.base_model, prompt)
         write_output(modelfile, args.output)
         return 0
     except (OSError, ValueError) as exc:
