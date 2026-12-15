@@ -58,7 +58,7 @@ def read_prompt(profile: str, selected: list[str] | None = None) -> str:
     if not compatibility_path.is_file():
         raise FileNotFoundError(f"Mandatory universal compatibility module not found: {compatibility_path}")
     sections.append("\n\n---\n\n# Mandatory module: Universal AI Compatibility\n\n" + compatibility_path.read_text(encoding="utf-8").strip())
-    names = PROFILES[profile] if selected is None else selected
+    names = PROFILES[profile] if selected is None else list(dict.fromkeys(selected))
     for name in names:
         if name in ("response-calibration", "universal-compatibility"):
             continue
@@ -79,7 +79,7 @@ def write_output(text: str, output: str) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix=f".{target.name}.", suffix=".tmp", dir=str(target.parent))
     try:
-        with os.fdopen(fd, "w", encoding="utf-8", newline="\\n") as stream:
+        with os.fdopen(fd, "w", encoding="utf-8", newline=None) as stream:
             stream.write(text)
             stream.flush()
             os.fsync(stream.fileno())
