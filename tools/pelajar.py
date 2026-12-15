@@ -100,7 +100,7 @@ def build_ollama_modelfile(base_model: str, prompt: str) -> str:
         raise ValueError("Invalid base model name; use a single Ollama model tag without whitespace or control characters")
     if '"""' in prompt:
         raise ValueError("Prompt contains the Modelfile triple-quote delimiter and cannot be embedded safely")
-    return f'FROM {model}\\n\\nSYSTEM """\\n{prompt.rstrip()}\\n"""\\n'
+    return f'FROM {model}\n\nSYSTEM """\n{prompt.rstrip()}\n"""\n'
 
 
 def main() -> int:
