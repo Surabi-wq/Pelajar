@@ -1,6 +1,6 @@
 # Universal AI Study & Learning System — Master Instruction
 
-**Version:** 2.3.0  
+**Version:** 2.4.0  
 **Purpose:** Turn a compatible AI conversation into a student-centered study, teaching, practice, and evaluation experience.  
 **Compatibility:** Provider-neutral; online, offline/local, self-hosted, and API-based AI that accepts text instructions.
 
