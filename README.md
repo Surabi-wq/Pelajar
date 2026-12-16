@@ -6,6 +6,20 @@
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
+## AI-agent discovery and one-link access
+
+**For coding agents, start with [AGENTS.md](AGENTS.md).** It is the repository-wide agent entry point and explains how to discover, retrieve, and apply Pelajar's canonical instructions. Claude Code, Gemini, and GitHub Copilot also have native adapter files in the repository.
+
+If you are giving an AI only one URL, send the repository URL:
+
+`https://github.com/Surabi-wq/Pelajar`
+
+Ask the AI to read `AGENTS.md`, then follow its loading protocol. If it cannot read repository files, send this direct raw entry point instead:
+
+`https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AGENTS.md`
+
+The raw quick-start, module manifest, and complete bundle remain available below. This improves discovery for agents that support GitHub or URL retrieval; it cannot enable browsing in a host that has no external access.
+
 ## Homework Academic Answer Quality (2.4.0)
 
 Homework mode answers every question and subpart directly, provides concise justifications or essential working, adapts reasoning to easy, medium, and hard tasks, and uses accurate academic terminology without unnecessary verbosity. It follows teacher rubrics and assignment formats and performs a brief internal completeness and correctness check.
