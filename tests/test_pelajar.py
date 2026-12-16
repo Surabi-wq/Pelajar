@@ -365,7 +365,7 @@ class PromptBuilderTests(unittest.TestCase):
         for phrase in ("systematic reviews/meta-analyses", "primary evidence", "counter-evidence",
                        "Never invent authors", "Never pretend to have searched",
                        "Analyze", "Evaluate", "Apply/transfer", "Synthesize/create",
-                       "less-discussed", "boundary conditions", "no arbitrary minimum citation count"):
+                       "less-discussed", "boundary conditions", "No arbitrary minimum citation count."):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, content)
 
