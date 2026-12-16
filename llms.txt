@@ -1,6 +1,6 @@
 # Pelajar
 
-> Current version: 2.4.0
+> Current version: 2.5.0
 
 > Provider-neutral, modular AI learning instruction framework. Start with the lightweight AI entry point and load canonical modules only when needed.
 
@@ -29,6 +29,7 @@ Use NORMAL by default. QUICK provides essential information; DETAILED provides c
 - Personalized tutor module: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/personalized-tutor-profile.md
 - `/setting`: progressive profile setup, five same-topic style demonstrations, learner choice, and portable `PELajar_PROFILE`.
 - `/teach`: fixed sequence Basic Definition → Example → Short Analogy → Detailed Theoretical Explanation → Understanding Check.
+- Teaching communication engine: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/teach-communication-engine.md — load only for lessons; improves plain language, analogy boundaries, narrative/visual language, cohesion, causal explanation, and respectful feedback without changing the five stages.
 - Works with plain text and conversation context; persistent memory is optional and never assumed.
 
 ## Adaptive learning methods
