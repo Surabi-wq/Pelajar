@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 2.5.0
+**Current version:** 2.6.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
@@ -34,6 +34,11 @@ For assignments, load only the Homework module. Answer all questions and subpart
 - The setup demonstrates exactly five teaching styles using the same topic and concept, then lets the learner choose or combine styles.
 - Use `/teach` for the fixed sequence: Basic Definition → Example → Short Analogy → Detailed Theoretical Explanation → Understanding Check.
 - Load [personalized-tutor-profile.md](instructions/personalized-tutor-profile.md) for profile setup and the fixed five-step lesson sequence. For `/teach` only, also load [teach-communication-engine.md](instructions/teach-communication-engine.md) to govern language, transitions, analogy limits, causal explanation, supportive feedback, and method-to-communication fit. Keep this module unloaded for unrelated tasks. The profile works in conversation context and can be copied between AI systems when persistent memory is unavailable.
+
+## Deep Learning mode
+- Use `/deep-learning` (aliases `/deep`, `/deeplearning`) for advanced conceptual exploration, research-grounded explanations, specialist subtopics, evidence appraisal, and HOTS.
+- It uses the same five-stage sequence and communication style as `/teach`; it deepens the content, not the lesson structure. It is distinct from `/detailed`.
+- Load [deep-learning-mode.md](instructions/deep-learning-mode.md) only when this mode is requested. Research only with genuinely available tools and cite only verified sources.
 
 ## Homework Mode
 - Activate with `/homework` or a natural-language request for homework-style answers.
