@@ -82,10 +82,13 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertIn("assignment-ready", prompt)
         self.assertIn("Never invent facts", prompt)
         self.assertIn("not a separate AI engine", prompt)
+        self.assertIn("answer everything", prompt.lower())
+        self.assertIn("explain why", prompt.lower())
+        self.assertIn("precise academic language", prompt.lower())
 
     def test_homework_profile_includes_full_quality_support(self):
         prompt = pelajar.read_prompt("homework")
-        for phrase in ("command words", "rubric", "quality-control pass", "Subject-specific"):
+        for phrase in ("command words", "rubric", "One-pass final check", "Subject accuracy"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, prompt)
         self.assertIn("homework", pelajar.PROFILES)
