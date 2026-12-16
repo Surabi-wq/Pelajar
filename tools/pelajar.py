@@ -23,6 +23,7 @@ MODULES = {
     "tutor": "ai-tutor.md",
     "personalized-tutor": "personalized-tutor-profile.md",
     "teach-communication": "teach-communication-engine.md",
+    "deep-learning": "deep-learning-mode.md",
     "flashcards": "flashcards.md",
     "quiz": "interactive-quizzes.md",
     "mindmap": "mind-maps.md",
@@ -43,6 +44,7 @@ PROFILES = {
     "homework": ["response-calibration", "universal-compatibility", "homework", "methods", "accuracy", "adaptive", "visual"],
     "methods": ["response-calibration", "universal-compatibility", "methods", "adaptive", "accuracy"],
     "personalized-tutor": ["response-calibration", "universal-compatibility", "tutor", "personalized-tutor", "teach-communication", "methods", "visual", "adaptive", "accuracy"],
+    "deep-learning": ["response-calibration", "universal-compatibility", "tutor", "personalized-tutor", "teach-communication", "deep-learning", "methods", "visual", "adaptive", "accuracy"],
     "complete": list(MODULES),
 }
 
