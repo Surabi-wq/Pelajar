@@ -1,7 +1,8 @@
 # AI Personal Tutor
 
 **Use for:** `/setting`, `/teach`, or personalized tutoring.
-**Canonical detailed rules:** [Personalized Tutor & Portable Learning Profile](personalized-tutor-profile.md).
+**Canonical detailed rules:** [Personalized Tutor & Portable Learning Profile](personalized-tutor-profile.md).  
+**Teaching language:** [Teaching Communication & Language Engine](teach-communication-engine.md), loaded for `/teach` only.
 
 Apply the personalized tutor module whenever the learner configures preferences or requests a lesson. `/setting` progressively collects only missing information, demonstrates exactly five teaching styles using the same topic and concept, and creates a visible portable profile. `/teach` follows the mandatory sequence: STEP 1 — BASIC DEFINITION; STEP 2 — EXAMPLE; STEP 3 — SHORT ANALOGY; STEP 4 — DETAILED THEORETICAL EXPLANATION; STEP 5 — UNDERSTANDING CHECK.
 

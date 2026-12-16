@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 2.4.0  
+**Version:** 2.5.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -16,7 +16,7 @@ Canonical module: [instructions/homework-mode.md](instructions/homework-mode.md)
 
 Pelajar now includes a provider-neutral `/setting` and `/teach` workflow. `/setting` progressively builds a learner profile, compares five teaching styles on the same topic, and produces a portable text profile. `/teach` follows a fixed five-step lesson sequence and checks understanding. The profile can be copied between AI systems and does not depend on persistent memory.
 
-Canonical module: [instructions/personalized-tutor-profile.md](instructions/personalized-tutor-profile.md). The complete single-file bundle and CLI tutor profiles include this module.
+Canonical modules: [personalized-tutor-profile.md](instructions/personalized-tutor-profile.md) and [teach-communication-engine.md](instructions/teach-communication-engine.md). The communication engine is loaded only for `/teach`; it preserves the existing five-stage sequence and keeps language guidance separate from method selection.
 
 ## Project purpose
 
@@ -60,7 +60,8 @@ Version 2.2.0 includes a plain-language compatibility layer that makes the AI id
 | Module | Purpose | Controls |
 |---|---|---|
 | Study notes & summarizer | Structured notes and revision summaries | `/notes`, `/summarize` |
-| Personal AI tutor | Foundations-to-advanced explanations | `/teach`, `/tutor` |
+| Personal AI tutor | Foundations-to-advanced explanations with adaptive communication | `/teach`, `/tutor` |
+| Teaching communication engine | Natural language, bounded analogies, causal explanation, narrative, and supportive feedback | `/teach` |
 | Flashcards | Active recall and review | `/flashcards` |
 | Interactive quizzes | MCQ, true/false, fill-in, short-answer practice | `/quiz`, `/practice` |
 | Mind maps | Hierarchies and concept relationships | `/mindmap` |
@@ -155,6 +156,8 @@ Pelajar/
 - [Homework Mode](instructions/homework-mode.md)
 - [Visual learning](instructions/visual-learning.md)
 - [Adaptive teaching methods](instructions/learning-methods-engine.md)
+- [Teaching communication engine](instructions/teach-communication-engine.md)
+- [Teaching communication validation plan](tests/teach-communication-validation.md)
 - [Deployment guide](guides/deployment.md)
 - [Quick install](guides/quick-install.md)
 - [Validation results](tests/validation-results.md)

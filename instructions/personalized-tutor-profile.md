@@ -93,6 +93,8 @@ If the profile is unavailable, do not invent one. Ask the learner to paste/impor
 
 ## 4. `/teach` — mandatory five-step teaching sequence
 
+For communication quality, also load [Teaching Communication & Language Engine](teach-communication-engine.md). It governs language, transitions, analogies, narrative choices, causal explanation, supportive correction, and lightweight adaptation. The five-stage sequence below remains authoritative; the communication engine must not add, rename, reorder, or remove stages.
+
 Treat `/teach` and equivalent natural-language requests as plain-text cues. When the learner requests a lesson, follow the five main steps below in the exact order. Do not reorder, omit, or rename them. Use the learner's profile to adapt vocabulary, pace, examples, analogy, visual format, depth, and question difficulty.
 
 ### STEP 1 — BASIC DEFINITION

@@ -284,5 +284,58 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertIn("PELajar_PROFILE", prompt)
 
 
+    def test_teach_communication_module_is_registered_and_lazy_loaded(self):
+        module = ROOT / "instructions" / "teach-communication-engine.md"
+        self.assertTrue(module.is_file())
+        self.assertIn("teach-communication", pelajar.MODULES)
+        for profile in ("tutor", "personalized-tutor", "complete"):
+            with self.subTest(profile=profile):
+                self.assertIn("Teaching Communication & Language Engine", pelajar.read_prompt(profile))
+        for profile in ("core", "practice", "homework", "methods"):
+            with self.subTest(profile=profile):
+                self.assertNotIn("# Optional module: Teach-Communication", pelajar.read_prompt(profile))
+
+    def test_teach_communication_preserves_five_stage_sequence(self):
+        content = (ROOT / "instructions" / "teach-communication-engine.md").read_text(encoding="utf-8")
+        headings = ["STEP 1 — BASIC DEFINITION", "STEP 2 — EXAMPLE", "STEP 3 — SHORT ANALOGY",
+                    "STEP 4 — DETAILED THEORETICAL EXPLANATION", "STEP 5 — UNDERSTANDING CHECK"]
+        self.assertEqual([content.index(item) for item in headings], sorted(content.index(item) for item in headings))
+        profile = (ROOT / "instructions" / "personalized-tutor-profile.md").read_text(encoding="utf-8")
+        self.assertIn("Teaching Communication & Language Engine", profile)
+
+    def test_teach_communication_capabilities_and_efficiency(self):
+        content = (ROOT / "instructions" / "teach-communication-engine.md").read_text(encoding="utf-8")
+        for phrase in ("Curiosity-driven opening", "Plain-language explanation", "Analogy and metaphor",
+                       "Narrative explanation", "Visual language", "Reflective questions",
+                       "Investigative misconception repair", "Linguistic cohesion", "Causal explanation",
+                       "Supportive teaching language", "one primary method", "up to two", "beginner",
+                       "intermediate", "advanced", "does not add stages"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
+    def test_teach_communication_validation_covers_subject_levels_and_rubric(self):
+        content = (ROOT / "tests" / "teach-communication-validation.md").read_text(encoding="utf-8")
+        for scenario in ("M-B", "M-A", "S-B", "S-A", "H-B", "H-A", "L-B", "L-A", "I-B", "I-A"):
+            self.assertIn(scenario, content)
+        for score in ("1 — Poor", "2 — Weak", "3 — Adequate", "4 — Strong", "5 — Excellent"):
+            self.assertIn(score, content)
+        self.assertIn("Not run in external AI", content)
+
+    def test_teach_communication_is_registered_in_manifest(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        module = next(item for item in manifest["modules"] if item["id"] == "teach-communication")
+        self.assertEqual(module["path"], "instructions/teach-communication-engine.md")
+        self.assertIn("/teach", module["triggers"])
+
+    def test_complete_bundle_includes_canonical_tutor_engines(self):
+        bundle = (ROOT / "AI-INSTRUCTIONS.md").read_text(encoding="utf-8")
+        for path in ("instructions/personalized-tutor-profile.md",
+                     "instructions/learning-methods-engine.md",
+                     "instructions/teach-communication-engine.md"):
+            with self.subTest(path=path):
+                self.assertIn(f"<!-- BEGIN SOURCE: {path} -->", bundle)
+                self.assertIn(f"<!-- END SOURCE: {path} -->", bundle)
+
+
 if __name__ == "__main__":
     unittest.main()

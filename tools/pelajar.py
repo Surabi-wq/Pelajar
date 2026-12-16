@@ -22,6 +22,7 @@ MODULES = {
     "notes": "study-notes.md",
     "tutor": "ai-tutor.md",
     "personalized-tutor": "personalized-tutor-profile.md",
+    "teach-communication": "teach-communication-engine.md",
     "flashcards": "flashcards.md",
     "quiz": "interactive-quizzes.md",
     "mindmap": "mind-maps.md",
@@ -36,12 +37,12 @@ MODULES = {
 }
 PROFILES = {
     "core": ["response-calibration", "universal-compatibility"],
-    "tutor": ["response-calibration", "universal-compatibility", "notes", "tutor", "personalized-tutor", "methods", "visual", "adaptive", "accuracy"],
+    "tutor": ["response-calibration", "universal-compatibility", "notes", "tutor", "personalized-tutor", "teach-communication", "methods", "visual", "adaptive", "accuracy"],
     "practice": ["response-calibration", "universal-compatibility", "flashcards", "quiz", "methods", "adaptive", "accuracy"],
     "exam": ["response-calibration", "universal-compatibility", "notes", "tutor", "quiz", "exam", "methods", "visual", "accuracy"],
     "homework": ["response-calibration", "universal-compatibility", "homework", "methods", "accuracy", "adaptive", "visual"],
     "methods": ["response-calibration", "universal-compatibility", "methods", "adaptive", "accuracy"],
-    "personalized-tutor": ["response-calibration", "universal-compatibility", "tutor", "personalized-tutor", "methods", "visual", "adaptive", "accuracy"],
+    "personalized-tutor": ["response-calibration", "universal-compatibility", "tutor", "personalized-tutor", "teach-communication", "methods", "visual", "adaptive", "accuracy"],
     "complete": list(MODULES),
 }
 
