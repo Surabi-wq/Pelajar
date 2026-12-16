@@ -1,4 +1,13 @@
-# Changelog\n\n## [Unreleased] — AI repository discovery\n\n### Added\n- Added a standard root-level `AGENTS.md` entry point with explicit repository discovery, raw URL fallback, module-loading, and integrity instructions.\n- Added lightweight Claude Code, Gemini, and GitHub Copilot instruction adapters that delegate to the canonical agent entry point.\n- Documented one-link repository access and agent discovery URLs in README and `llms.txt`.\n- Clarified that these files improve discovery but cannot grant URL access to AI hosts without browsing or repository retrieval capabilities.\n
+# Changelog
+
+## [Unreleased] — AI repository discovery
+
+### Added
+- Added a standard root-level `AGENTS.md` entry point with explicit repository discovery, raw URL fallback, module-loading, and integrity instructions.
+- Added lightweight Claude Code, Gemini, and GitHub Copilot instruction adapters that delegate to the canonical agent entry point.
+- Documented one-link repository access and agent discovery URLs in README and `llms.txt`.
+- Clarified that these files improve discovery but cannot grant URL access to AI hosts without browsing or repository retrieval capabilities.
+
 
 ## [2.6.0] — 2026-12-16
 
