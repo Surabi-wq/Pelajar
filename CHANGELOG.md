@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.5.0] — 2026-12-16
+
+### Added — Teaching Communication & Language Engine
+- Added an on-demand communication layer for `/teach`: curiosity-led openings, plain language, bounded analogies, purposeful storytelling and visual language, reflective questions, respectful misconception repair, cohesive transitions, causal explanations, and supportive feedback.
+- Integrated it with the personalized tutor while preserving the exact five-stage `/teach` sequence and leaving `/setting` behavior unchanged.
+- Reused the central adaptive method-selection engine: one primary method and up to two complementary methods; no duplicate 78-entry catalogue.
+- Added beginner/intermediate/advanced language demonstrations, analogy boundaries, narrative and misconception examples, a ten-scenario (five subjects × two levels) validation matrix, and a 1–5 quality rubric.
+
+### Efficiency and compatibility
+- Communication module loads only for tutor/teaching profiles; core, homework, and unrelated profiles remain lightweight.
+- Plain-text, provider-neutral instructions; no new runtime dependency, API, plugin, persistent memory, or visual capability requirement.
+- Automated checks validate module registration, lazy loading, required capabilities, five-stage order, and scenario/rubric coverage.
+
+### Validation boundary
+- Repository-level automated checks do not establish live performance across external AI providers or actual learner mastery. Ten live scenarios remain pending in target AI hosts and are explicitly marked as not run.
+
 ## [2.4.0] — 2026-12-16
 
 ### Major improvement — Homework Academic Answer Quality
