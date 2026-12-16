@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 2.5.0  
+**Version:** 2.6.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -61,7 +61,8 @@ Version 2.2.0 includes a plain-language compatibility layer that makes the AI id
 |---|---|---|
 | Study notes & summarizer | Structured notes and revision summaries | `/notes`, `/summarize` |
 | Personal AI tutor | Foundations-to-advanced explanations with adaptive communication | `/teach`, `/tutor` |
-| Teaching communication engine | Natural language, bounded analogies, causal explanation, narrative, and supportive feedback | `/teach` |
+| Teaching communication engine | Natural language, bounded analogies, causal explanation, narrative, and supportive feedback | `/teach`, reused by `/deep-learning` |
+| Deep Learning | Research-grounded advanced conceptual exploration, specialist topics, evidence appraisal, and HOTS using the five-stage tutor structure | `/deep-learning`, `/deep`, `/deeplearning` |
 | Flashcards | Active recall and review | `/flashcards` |
 | Interactive quizzes | MCQ, true/false, fill-in, short-answer practice | `/quiz`, `/practice` |
 | Mind maps | Hierarchies and concept relationships | `/mindmap` |
@@ -157,6 +158,8 @@ Pelajar/
 - [Visual learning](instructions/visual-learning.md)
 - [Adaptive teaching methods](instructions/learning-methods-engine.md)
 - [Teaching communication engine](instructions/teach-communication-engine.md)
+- [Deep Learning mode](instructions/deep-learning-mode.md)
+- [Deep Learning validation matrix](tests/deep-learning-validation.md)
 - [Teaching communication validation plan](tests/teach-communication-validation.md)
 - [Deployment guide](guides/deployment.md)
 - [Quick install](guides/quick-install.md)

@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.6.0] — 2026-12-16
+
+### Added — Deep Learning Mode
+- Added `/deep-learning` with `/deep` and `/deeplearning` aliases for advanced conceptual learning and research-grounded explanations.
+- Reuses the exact five-stage `/teach` structure and teaching communication engine; adds deeper theoretical mechanisms, specialist but relevant subtopics, evidence appraisal, competing explanations, boundary conditions, and HOTS assessment.
+- Adds discipline-sensitive source-quality guidance for primary research, systematic reviews, formal proofs, archives, official records, technical standards, and specialist scholarship.
+- Adds a ten-scenario validation matrix across mathematics, science, history, language, and informatics, with beginner-independent advanced reasoning tasks and a 1–5 rubric.
+
+### Efficiency and integrity
+- Dedicated CLI export profile; the module loads only when requested and is not added to core, homework, or ordinary practice profiles.
+- Research access is conditional on actual host tools. The module prohibits fabricated citations, unsupported browsing claims, arbitrary source quotas, and obscure facts without explanatory value.
+- Distinguishes Deep Learning mode from generic `/detailed` answers and from the computer-science topic of deep learning/neural networks.
+
+### Validation boundary
+- Automated checks verify registration, profile loading, five-stage order, evidence/HOTS rules, and scenario coverage. The ten external-model teaching scenarios remain unrun until executed and scored in target AI hosts.
+
 ## [2.5.0] — 2026-12-16
 
 ### Added — Teaching Communication & Language Engine

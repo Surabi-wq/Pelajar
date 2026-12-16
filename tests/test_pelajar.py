@@ -337,5 +337,54 @@ class PromptBuilderTests(unittest.TestCase):
                 self.assertIn(f"<!-- END SOURCE: {path} -->", bundle)
 
 
+    def test_deep_learning_module_is_registered_and_dedicated_profile_loads(self):
+        module = ROOT / "instructions" / "deep-learning-mode.md"
+        self.assertTrue(module.is_file())
+        self.assertIn("deep-learning", pelajar.MODULES)
+        prompt = pelajar.read_prompt("deep-learning")
+        for phrase in ("Deep Learning — Advanced Concept Exploration Engine",
+                       "STEP 1 — BASIC DEFINITION", "STEP 5 — UNDERSTANDING CHECK",
+                       "Research and source-quality protocol", "HOTS and advanced reasoning"):
+            self.assertIn(phrase, prompt)
+        for profile in ("core", "practice", "homework", "methods"):
+            with self.subTest(profile=profile):
+                self.assertNotIn("# Optional module: Deep-Learning", pelajar.read_prompt(profile))
+
+    def test_deep_learning_reuses_tutor_sequence_and_distinguishes_detailed_mode(self):
+        content = (ROOT / "instructions" / "deep-learning-mode.md").read_text(encoding="utf-8")
+        headings = ["STEP 1 — BASIC DEFINITION", "STEP 2 — EXAMPLE", "STEP 3 — SHORT ANALOGY",
+                    "STEP 4 — DETAILED THEORETICAL EXPLANATION", "STEP 5 — UNDERSTANDING CHECK"]
+        positions = [content.index(item) for item in headings]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn("distinct learning mode", content)
+        self.assertIn("not merely a longer answer", content)
+        self.assertIn("does not automatically mean the computer-science field", content)
+
+    def test_deep_learning_requires_research_integrity_and_hots(self):
+        content = (ROOT / "instructions" / "deep-learning-mode.md").read_text(encoding="utf-8")
+        for phrase in ("systematic reviews/meta-analyses", "primary evidence", "counter-evidence",
+                       "Never invent authors", "Never pretend to have searched",
+                       "Analyze", "Evaluate", "Apply/transfer", "Synthesize/create",
+                       "less-discussed", "boundary conditions", "No arbitrary minimum citation count."):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
+    def test_deep_learning_manifest_and_validation_matrix(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        item = next(x for x in manifest["modules"] if x["id"] == "deep-learning")
+        self.assertEqual(item["path"], "instructions/deep-learning-mode.md")
+        self.assertIn("/deep-learning", item["triggers"])
+        validation = (ROOT / "tests" / "deep-learning-validation.md").read_text(encoding="utf-8")
+        for scenario in ("DL-M1", "DL-M2", "DL-S1", "DL-S2", "DL-H1", "DL-H2",
+                         "DL-L1", "DL-L2", "DL-I1", "DL-I2"):
+            self.assertIn(scenario, validation)
+        self.assertIn("1 — Poor", validation)
+        self.assertIn("5 — Excellent", validation)
+
+    def test_complete_bundle_contains_deep_learning_module(self):
+        bundle = (ROOT / "AI-INSTRUCTIONS.md").read_text(encoding="utf-8")
+        self.assertIn("<!-- BEGIN SOURCE: instructions/deep-learning-mode.md -->", bundle)
+        self.assertIn("<!-- END SOURCE: instructions/deep-learning-mode.md -->", bundle)
+
 if __name__ == "__main__":
     unittest.main()
