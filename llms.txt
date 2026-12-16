@@ -1,6 +1,6 @@
 # Pelajar
 
-> Current version: 2.5.0
+> Current version: 2.6.0
 
 > Provider-neutral, modular AI learning instruction framework. Start with the lightweight AI entry point and load canonical modules only when needed.
 
@@ -31,6 +31,13 @@ Use NORMAL by default. QUICK provides essential information; DETAILED provides c
 - `/teach`: fixed sequence Basic Definition → Example → Short Analogy → Detailed Theoretical Explanation → Understanding Check.
 - Teaching communication engine: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/teach-communication-engine.md — load only for lessons; improves plain language, analogy boundaries, narrative/visual language, cohesion, causal explanation, and respectful feedback without changing the five stages.
 - Works with plain text and conversation context; persistent memory is optional and never assumed.
+
+## Deep Learning mode
+
+- `/deep-learning` (aliases `/deep`, `/deeplearning`) means advanced academic learning, not automatically the neural-network field.
+- Reuses the `/teach` five-stage sequence and communication style, with deeper theory, specialist subtopics, research evidence, limitations, and HOTS.
+- Canonical module: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/deep-learning-mode.md
+- Research is conditional on actual source access; fabricated citations or claims of browsing are prohibited.
 
 ## Adaptive learning methods
 
