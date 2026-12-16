@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "Pelajar",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "loading_strategy": "universal_prompt_or_master_then_relevant_modules",
   "entrypoint": "AI-START-HERE.md",
   "canonical_master": "instructions/master-learning-instruction.md",
@@ -153,8 +153,19 @@
         "practice, revision, independent learning, and learning strategy selection"
       ],
       "description": "Central adaptive engine that selects and applies a small set of complementary learning methods according to objective, subject, difficulty, prerequisites, demonstrated understanding, activity, and available capabilities."
+    },
+    {
+      "id": "student-friendly-output",
+      "path": "instructions/student-friendly-output.md",
+      "triggers": [
+        "student-friendly explanations",
+        "plain-language academic answers",
+        "tutoring and study notes",
+        "making AI output easier for students to understand"
+      ],
+      "description": "Cross-task readability standard: direct answer first, layered explanation, defined terms, accurate examples, appropriate depth, and evidence-based adaptation without sacrificing academic precision."
     }
   ],
-  "preservation_policy": "Apply universal compatibility and response calibration to every request. Load only relevant canonical modules in full. The latest specific user instruction takes priority. The personalized tutor module must preserve its five-style comparison and exact five-step teaching sequence; the teaching communication engine may improve delivery but must never alter that sequence. The Deep Learning mode is distinct from generic DETAILED answers and /teach: it reuses the tutor's exact five stages and communication engine, adds research/evidence and HOTS depth, and must not claim unavailable browsing or fabricated citations.",
+  "preservation_policy": "Apply universal compatibility and response calibration to every request. Load only relevant canonical modules in full. The latest specific user instruction takes priority. The personalized tutor module must preserve its five-style comparison and exact five-step teaching sequence; the teaching communication engine may improve delivery but must never alter that sequence. The Deep Learning mode is distinct from generic DETAILED answers and /teach: it reuses the tutor's exact five stages and communication engine, adds research/evidence and HOTS depth, and must not claim unavailable browsing or fabricated citations. Apply the student-friendly output standard to learning-oriented answers: explain unfamiliar terms and mechanisms in accessible language while preserving academic accuracy; do not force its structure onto constrained deliverables.",
   "universal_prompt": "AI-UNIVERSAL-PROMPT.md"
 }
