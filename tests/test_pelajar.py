@@ -327,5 +327,15 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertEqual(module["path"], "instructions/teach-communication-engine.md")
         self.assertIn("/teach", module["triggers"])
 
+    def test_complete_bundle_includes_canonical_tutor_engines(self):
+        bundle = (ROOT / "AI-INSTRUCTIONS.md").read_text(encoding="utf-8")
+        for path in ("instructions/personalized-tutor-profile.md",
+                     "instructions/learning-methods-engine.md",
+                     "instructions/teach-communication-engine.md"):
+            with self.subTest(path=path):
+                self.assertIn(f"<!-- BEGIN SOURCE: {path} -->", bundle)
+                self.assertIn(f"<!-- END SOURCE: {path} -->", bundle)
+
+
 if __name__ == "__main__":
     unittest.main()
