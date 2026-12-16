@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.4.0] — 2026-12-16
+
+### Major improvement — Homework Academic Answer Quality
+- Homework answers every question and subpart directly, preserving the original order and labels.
+- Each answer includes a concise, question-grounded reason, evidence, formula, or essential working where appropriate.
+- Difficulty calibration distinguishes easy recall, medium application, hard multi-step reasoning, and evaluative/high-mark tasks.
+- Strengthened command-word interpretation, discipline-specific terminology, rubric and format compliance, and a one-pass completeness and correctness check.
+- Removed filler, generic introductions, fixed sentence-count demands, and unnecessary teaching cycles from homework responses.
+- Updated the canonical module, master instruction, universal prompt, complete bundle, module manifest, README, and regression tests.
+
+### Compatibility and efficiency
+- Provider-neutral plain-text rules; no external tools, APIs, or additional runtime dependencies.
+- Homework module loads only for assignment requests; unrelated workflows remain unchanged.
+
 ## [2.3.1] — 2026-12-15
 
 ### Improved — CLI reliability and package safety
