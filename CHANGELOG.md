@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.7.0] — Student-Friendly AI Output
+
+### Added
+- Added a canonical student-friendly output module with layered explanations, plain-language terminology, accurate examples, worked steps, misconception handling, and a readability checklist.
+- Integrated the standard into the master instruction, universal single-prompt setup, quick start, module manifest, and AI discovery index.
+- Clarified that accessible language must preserve academic accuracy and must not override direct-answer or constrained homework formats.
+
+### Compatibility
+- Provider-neutral plain-text rules; no new runtime dependencies, APIs, memory, or platform-specific features.
+- Module is loaded only for learning-oriented explanations, tutoring, notes, and study support.
+
+# Changelog
+
 ## [Unreleased] — AI repository discovery
 
 ### Added
