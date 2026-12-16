@@ -293,7 +293,7 @@ class PromptBuilderTests(unittest.TestCase):
                 self.assertIn("Teaching Communication & Language Engine", pelajar.read_prompt(profile))
         for profile in ("core", "practice", "homework", "methods"):
             with self.subTest(profile=profile):
-                self.assertNotIn("Teaching Communication & Language Engine", pelajar.read_prompt(profile))
+                self.assertNotIn("# Optional module: Teach-Communication", pelajar.read_prompt(profile))
 
     def test_teach_communication_preserves_five_stage_sequence(self):
         content = (ROOT / "instructions" / "teach-communication-engine.md").read_text(encoding="utf-8")
