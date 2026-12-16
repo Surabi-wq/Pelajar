@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 2.6.0
+**Current version:** 2.7.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
@@ -17,6 +17,13 @@ For assignments, load only the Homework module. Answer all questions and subpart
 3. Do not load every module by default. Load additional modules only when the user's request needs them.
 4. Preserve every rule in the selected source file. This loading strategy reduces context use; it does not remove or weaken requirements.
 5. If the platform cannot open repository files, use the single-file [complete bundle](AI-INSTRUCTIONS.md) or import a generated prompt through the platform's supported file/instruction feature.
+
+## Student-friendly AI output (2.7.0)
+
+- For explanations, notes, and tutoring, make the answer clear to students without assuming age or grade.
+- Give the direct answer first, explain unfamiliar terms, show how or why, and use an accurate example when useful.
+- Keep academic precision; do not oversimplify important conditions or force a teaching format into homework/direct-answer tasks.
+- Load [student-friendly-output.md](instructions/student-friendly-output.md) for the complete output standard.
 
 ## Universal response compatibility
 - Apply [universal-compatibility.md](instructions/universal-compatibility.md) to interpret the user's goal, deliverable, scope, constraints, and success criteria before answering.
@@ -72,7 +79,7 @@ For assignments, load only the Homework module. Answer all questions and subpart
 - Adaptive teaching methods: [learning-methods-engine.md](instructions/learning-methods-engine.md)
 - Homework answers: [homework-mode.md](instructions/homework-mode.md)
 - Response calibration: [response-calibration.md](instructions/response-calibration.md)
-- Factual accuracy: [factual-accuracy.md](instructions/factual-accuracy.md)
+- Factual accuracy: [factual-accuracy.md](instructions/factual-accuracy.md)\n- Student-friendly output: [student-friendly-output.md](instructions/student-friendly-output.md)
 
 ## Minimal loading policy
 - Every request: master instruction.
