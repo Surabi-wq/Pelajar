@@ -2,9 +2,15 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 2.3.1  
+**Version:** 2.4.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
+
+## Homework Academic Answer Quality (2.4.0)
+
+Homework mode answers every question and subpart directly, provides concise justifications or essential working, adapts reasoning to easy, medium, and hard tasks, and uses accurate academic terminology without unnecessary verbosity. It follows teacher rubrics and assignment formats and performs a brief internal completeness and correctness check.
+
+Canonical module: [instructions/homework-mode.md](instructions/homework-mode.md).
 
 ## Personalized AI Tutor (2.3.0)
 

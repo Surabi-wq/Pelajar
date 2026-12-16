@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "Pelajar",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "loading_strategy": "universal_prompt_or_master_then_relevant_modules",
   "entrypoint": "AI-START-HERE.md",
   "canonical_master": "instructions/master-learning-instruction.md",
@@ -116,9 +116,10 @@
       "triggers": [
         "/homework",
         "natural-language homework and assignment requests",
-        "worksheets, problem sets, essays, projects, source-based questions, and assignment review"
+        "worksheets, problem sets, essays, projects, source-based questions, and assignment review",
+        "easy, medium, advanced, and evaluative homework"
       ],
-      "description": "High-quality assignment solving with command-word interpretation, difficulty-aware depth, subject-specific methods, rubric alignment, complete subpart coverage, and final quality control."
+      "description": "Direct, complete assignment answers with concise justifications, difficulty-calibrated reasoning, accurate academic terminology, rubric alignment, and coverage checks."
     },
     {
       "id": "methods",

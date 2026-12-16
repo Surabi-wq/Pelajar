@@ -1,12 +1,15 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 2.3.0
+**Current version:** 2.4.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
 ## Fastest compatible setup
 1. If the AI can only accept one instruction or cannot reliably open multiple repository files, use the copy-ready [Universal AI Prompt](AI-UNIVERSAL-PROMPT.md). It is written in plain, direct language and does not require special tools.
 2. If the AI can retrieve repository files, continue with the modular setup below.
+
+## Homework behavior (2.4.0)
+For assignments, load only the Homework module. Answer all questions and subparts directly, justify each answer briefly, adapt depth to difficulty, use accurate academic terminology, follow the rubric, and avoid filler.
 
 ## Start here
 1. Apply the complete core rules: [Master instruction](instructions/master-learning-instruction.md).
