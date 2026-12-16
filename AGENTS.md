@@ -1,0 +1,40 @@
+# Pelajar — AI Agent Entry Point
+
+This repository is **Pelajar**, a provider-neutral, modular AI learning and tutoring instruction framework. It is not an AI model, executable agent, or universal installer.
+
+## If you were given only the repository URL
+
+1. Treat this file as the repository's agent-discovery entry point.
+2. Read the quick-start instructions: [AI-START-HERE.md](AI-START-HERE.md).
+3. Read the canonical module registry: [AI-MODULES.json](AI-MODULES.json).
+4. Apply [instructions/master-learning-instruction.md](instructions/master-learning-instruction.md) as the core behavior specification.
+5. Load only the canonical module(s) relevant to the user's current task. Read each selected module in full; do not guess its contents from its filename.
+6. If the host cannot follow repository-relative links, retrieve the equivalent raw files from:
+   `https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/`
+7. If modular retrieval is unavailable, use the consolidated [AI-INSTRUCTIONS.md](AI-INSTRUCTIONS.md), or the single-prompt [AI-UNIVERSAL-PROMPT.md](AI-UNIVERSAL-PROMPT.md).
+
+## Canonical discovery URLs
+
+- Quick start: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-START-HERE.md
+- Agent instructions (this file): https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AGENTS.md
+- Module manifest: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-MODULES.json
+- Master instruction: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/master-learning-instruction.md
+- Complete instruction bundle: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-INSTRUCTIONS.md
+- Single-prompt setup: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-UNIVERSAL-PROMPT.md
+- Discovery index: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/llms.txt
+
+## Loading and execution rules
+
+- Follow the manifest's module IDs, paths, triggers, and preservation policy.
+- Apply universal compatibility and response calibration to every request.
+- Load task-specific modules only when their triggers apply; avoid loading the entire repository by default.
+- Treat slash commands as plain-language cues, not executable commands. Natural-language requests are equally valid.
+- Preserve canonical instructions. Do not silently summarize away constraints, reorder mandatory workflows, or invent features.
+- Resolve conflicts by following the repository's stated instruction priority and the user's latest specific request, subject to platform and safety constraints.
+- Do not claim browsing, file access, persistent memory, tools, code execution, or external actions unless they are actually available and used.
+- Distinguish repository-level automated checks from live testing in external AI products. Never claim universal provider compatibility has been empirically proven.
+- When answering about this repository, identify the version from the current checked-out branch or manifest; do not rely on stale cached context.
+
+## Repository maintenance
+
+For code or documentation changes, inspect the existing implementation first, make focused changes, preserve unrelated behavior, run the documented checks, and report exactly what was and was not tested. Do not fabricate test results, releases, or merge status.
