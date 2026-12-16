@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 2.6.0  
+**Version:** 2.7.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -31,6 +31,12 @@ Canonical module: [instructions/homework-mode.md](instructions/homework-mode.md)
 Pelajar now includes a provider-neutral `/setting` and `/teach` workflow. `/setting` progressively builds a learner profile, compares five teaching styles on the same topic, and produces a portable text profile. `/teach` follows a fixed five-step lesson sequence and checks understanding. The profile can be copied between AI systems and does not depend on persistent memory.
 
 Canonical modules: [personalized-tutor-profile.md](instructions/personalized-tutor-profile.md) and [teach-communication-engine.md](instructions/teach-communication-engine.md). The communication engine is loaded only for `/teach`; it preserves the existing five-stage sequence and keeps language guidance separate from method selection.
+
+## Student-Friendly AI Output (2.7.0)
+
+Pelajar now includes a dedicated standard to make AI explanations easier for students to understand. It directs the AI to give the main answer first, explain technical terms in familiar language, show how or why a concept works, use accurate examples, and adapt to the learner's demonstrated understanding. It preserves academic terminology and important qualifications instead of oversimplifying. It also respects direct-answer and homework formats.
+
+Canonical module: [instructions/student-friendly-output.md](instructions/student-friendly-output.md).
 
 ## Project purpose
 
