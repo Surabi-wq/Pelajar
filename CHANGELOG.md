@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.8.0] — Operational Slash Command Execution
+
+### Added
+- Added a command execution engine that detects multiple slash commands, normalizes aliases, composes compatible learning modules on the same question, and verifies actual output behavior.
+- Added explicit execution requirements and conflict handling for /deep-learning, /teach, /quiz, /visual, /flashcards, /homework, /notes, /mindmap, /setting, and answer-depth modifiers.
+- Added /sit as an alias for /setting.
+- Integrated command routing into the master instruction, quick start, universal prompt, README, and module manifest.
+- Clarified that slash commands are provider-neutral text conventions and do not create unavailable platform tools or native UI.
+
+
+
 ## [2.7.0] — Student-Friendly AI Output
 
 ### Added
