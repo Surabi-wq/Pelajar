@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "Pelajar",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "loading_strategy": "universal_prompt_or_master_then_relevant_modules",
   "entrypoint": "AI-START-HERE.md",
   "canonical_master": "instructions/master-learning-instruction.md",
@@ -109,6 +109,16 @@
       ]
     },
     {
+      "id": "visual-response",
+      "path": "instructions/visual-response-standard.md",
+      "triggers": [
+        "all AI modes and providers",
+        "visual response and communication quality",
+        "choosing, formatting, validating, and safely rendering educational visuals"
+      ],
+      "description": "Mandatory cross-cutting presentation standard: clear language, purposeful visual selection, progressive information architecture, portable rendering fallbacks, data integrity, and safe handling of untrusted visual payloads. Supplements rather than replaces learning methods and tutor workflows."
+    },
+    {
       "id": "visual",
       "path": "instructions/visual-learning.md",
       "triggers": [
@@ -187,6 +197,6 @@
       "description": "Operational command router: detects every requested slash command, normalizes aliases, composes compatible modules on the same topic, resolves conflicts, and verifies visible evidence of execution."
     }
   ],
-  "preservation_policy": "Apply universal compatibility and response calibration to every request. Load only relevant canonical modules in full. The latest specific user instruction takes priority. The personalized tutor module must preserve its five-style comparison and exact five-step teaching sequence; the teaching communication engine may improve delivery but must never alter that sequence. The Deep Learning mode is distinct from generic DETAILED answers and /teach: it reuses the tutor's exact five stages and communication engine, adds research/evidence and HOTS depth, and must not claim unavailable browsing or fabricated citations. Apply the student-friendly output standard to learning-oriented answers: explain unfamiliar terms and mechanisms in accessible language while preserving academic accuracy; do not force its structure onto constrained deliverables. When one or more slash commands are present, load slash-command-execution.md and execute every compatible command on the same user question; do not merely acknowledge commands. /sit aliases /setting. Verify the behavior of each requested command and be honest about unavailable platform capabilities. Apply cross-model-answer-quality.md to every request to establish a consistent minimum answer-quality contract across providers. This module supplements rather than replaces task modules and preserves all canonical learning methods, source mappings, and YouTube references; it cannot guarantee equal model capabilities.",
+  "preservation_policy": "Apply universal compatibility and response calibration to every request. Load only relevant canonical modules in full. The latest specific user instruction takes priority. The personalized tutor module must preserve its five-style comparison and exact five-step teaching sequence; the teaching communication engine may improve delivery but must never alter that sequence. The Deep Learning mode is distinct from generic DETAILED answers and /teach: it reuses the tutor's exact five stages and communication engine, adds research/evidence and HOTS depth, and must not claim unavailable browsing or fabricated citations. Apply the student-friendly output standard to learning-oriented answers: explain unfamiliar terms and mechanisms in accessible language while preserving academic accuracy; do not force its structure onto constrained deliverables. When one or more slash commands are present, load slash-command-execution.md and execute every compatible command on the same user question; do not merely acknowledge commands. /sit aliases /setting. Verify the behavior of each requested command and be honest about unavailable platform capabilities. Apply cross-model-answer-quality.md to every request to establish a consistent minimum answer-quality contract across providers. This module supplements rather than replaces task modules and preserves all canonical learning methods, source mappings, and YouTube references; it cannot guarantee equal model capabilities. Apply visual-response-standard.md across every AI mode as a presentation and communication layer. It must not replace or modify existing educational modules, tutor sequences, slash-command behavior, learning methodologies, curated entries, source mappings, or YouTube references. Select visuals only when useful, preserve meaning across renderers, provide text fallbacks, and treat generated markup and visual definitions as untrusted input.",
   "universal_prompt": "AI-UNIVERSAL-PROMPT.md"
 }
