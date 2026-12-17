@@ -26,7 +26,9 @@ This repository is **Pelajar**, a provider-neutral, modular AI learning and tuto
 
 ## Loading and execution rules
 
-- Apply `instructions/cross-model-answer-quality.md` to every request as the shared minimum answer-quality contract across providers. Preserve canonical learning-method files and their source references; this layer must not rewrite or remove them.
+- Apply `instructions/cross-model-answer-quality.md` to every request as the shared minimum answer-quality contract across providers.
+- Apply `instructions/visual-response-standard.md` as the cross-cutting presentation layer: select purposeful visuals, preserve data integrity, provide renderer-compatible fallbacks, and treat generated visual payloads as untrusted.
+- Preserve canonical learning-method files, tutor stages, slash-command behavior, and their source references; these cross-cutting layers must not rewrite or remove them.
 
 - Follow the manifest's module IDs, paths, triggers, and preservation policy.
 - Apply universal compatibility and response calibration to every request.
