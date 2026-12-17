@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.9.0] — Cross-Model Answer Quality & Consistency
+
+### Added
+- Added a mandatory cross-provider quality floor for request understanding, complete coverage, accessible explanation, evidence discipline, and final verification.
+- Added a constrained-model fallback that prioritizes the core answer, required subparts, essential reasoning, and verification before optional detail.
+- Added consistent explanation and task patterns for factual answers, procedures, comparisons, calculations, and source-based work.
+- Explicitly preserved the existing learning-method library and canonical source references, including supplied YouTube references.
+- Clarified that instruction consistency cannot guarantee equal underlying model capabilities or paid-tier equivalence.
+
+### Compatibility
+- Provider-neutral plain-language requirements; no new runtime dependencies or assumed tools.
+
+
 ## [2.8.0] — Operational Slash Command Execution
 
 ### Added
