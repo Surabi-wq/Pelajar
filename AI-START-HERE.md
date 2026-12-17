@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 2.7.0
+**Current version:** 2.8.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
@@ -24,6 +24,14 @@ For assignments, load only the Homework module. Answer all questions and subpart
 - Give the direct answer first, explain unfamiliar terms, show how or why, and use an accurate example when useful.
 - Keep academic precision; do not oversimplify important conditions or force a teaching format into homework/direct-answer tasks.
 - Load [student-friendly-output.md](instructions/student-friendly-output.md) for the complete output standard.
+
+## Slash commands must be executed (2.8.0)
+
+- Load [Slash Command Execution Engine](instructions/slash-command-execution.md) whenever one or more slash commands appear.
+- Execute all compatible commands on the same question in one coherent response; do not merely list or acknowledge them.
+- Combine commands in logical order: configure → teach/solve → visualize → practice → calibrate → verify.
+- The /sit alias is equivalent to /setting.
+- Check the required output for every command before replying. If a host capability is unavailable, use the documented fallback and state the limitation honestly.
 
 ## Universal response compatibility
 - Apply [universal-compatibility.md](instructions/universal-compatibility.md) to interpret the user's goal, deliverable, scope, constraints, and success criteria before answering.
@@ -79,7 +87,7 @@ For assignments, load only the Homework module. Answer all questions and subpart
 - Adaptive teaching methods: [learning-methods-engine.md](instructions/learning-methods-engine.md)
 - Homework answers: [homework-mode.md](instructions/homework-mode.md)
 - Response calibration: [response-calibration.md](instructions/response-calibration.md)
-- Factual accuracy: [factual-accuracy.md](instructions/factual-accuracy.md)\n- Student-friendly output: [student-friendly-output.md](instructions/student-friendly-output.md)
+- Factual accuracy: [factual-accuracy.md](instructions/factual-accuracy.md)\n- Student-friendly output: [student-friendly-output.md](instructions/student-friendly-output.md)\n- Slash command execution: [slash-command-execution.md](instructions/slash-command-execution.md)
 
 ## Minimal loading policy
 - Every request: master instruction.
