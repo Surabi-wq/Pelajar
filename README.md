@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 2.7.0  
+**Version:** 2.8.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -31,6 +31,12 @@ Canonical module: [instructions/homework-mode.md](instructions/homework-mode.md)
 Pelajar now includes a provider-neutral `/setting` and `/teach` workflow. `/setting` progressively builds a learner profile, compares five teaching styles on the same topic, and produces a portable text profile. `/teach` follows a fixed five-step lesson sequence and checks understanding. The profile can be copied between AI systems and does not depend on persistent memory.
 
 Canonical modules: [personalized-tutor-profile.md](instructions/personalized-tutor-profile.md) and [teach-communication-engine.md](instructions/teach-communication-engine.md). The communication engine is loaded only for `/teach`; it preserves the existing five-stage sequence and keeps language guidance separate from method selection.
+
+## Slash Command Execution (2.8.0)
+
+Slash commands are operational instructions, not decorative labels. Pelajar's command router detects multiple commands in one request, combines their canonical modules on the same topic, and checks that each requested behavior appears in the result. For example, /deep-learning /quiz /visual produces a deep lesson, a relevant visual (or a text fallback), and a quiz as the understanding check. /sit is an alias for /setting.
+
+Canonical specification: [instructions/slash-command-execution.md](instructions/slash-command-execution.md).
 
 ## Student-Friendly AI Output (2.7.0)
 
