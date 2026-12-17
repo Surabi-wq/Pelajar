@@ -87,7 +87,9 @@ For assignments, load only the Homework module. Answer all questions and subpart
 - Adaptive teaching methods: [learning-methods-engine.md](instructions/learning-methods-engine.md)
 - Homework answers: [homework-mode.md](instructions/homework-mode.md)
 - Response calibration: [response-calibration.md](instructions/response-calibration.md)
-- Factual accuracy: [factual-accuracy.md](instructions/factual-accuracy.md)\n- Student-friendly output: [student-friendly-output.md](instructions/student-friendly-output.md)\n- Slash command execution: [slash-command-execution.md](instructions/slash-command-execution.md)
+- Factual accuracy: [factual-accuracy.md](instructions/factual-accuracy.md)
+- Student-friendly output: [student-friendly-output.md](instructions/student-friendly-output.md)
+- Slash command execution: [slash-command-execution.md](instructions/slash-command-execution.md)
 
 ## Minimal loading policy
 - Every request: master instruction.
