@@ -10,7 +10,8 @@
 - Gemini adapter: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/GEMINI.md
 - GitHub Copilot instructions: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/.github/copilot-instructions.md
 - Single-prompt setup (works where only one text instruction can be supplied): https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-UNIVERSAL-PROMPT.md
-- Student-friendly output standard: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/student-friendly-output.md\n- Universal compatibility rules: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/universal-compatibility.md
+- Student-friendly output standard: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/student-friendly-output.md
+- Universal compatibility rules: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/universal-compatibility.md
 - Quick start for AI agents: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-START-HERE.md
 - Mandatory response calibration: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/response-calibration.md
 - Homework answer-quality module: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/homework-mode.md
@@ -56,5 +57,9 @@ Choose one subject-appropriate visual only when it improves understanding. Use a
 This repository contains text instructions and packaging tools; it is not a model or universal installer. External URL access, context capacity, file import, persistent settings, tools, and model behavior depend on each AI provider and host application.
 
 Homework Mode: instructions/homework-mode.md — activate with /homework for complete, rubric-aware assignment solving with difficulty-adaptive reasoning, subject-specific methods, and final answer verification. Load only for homework tasks.
-\n## Student-friendly output (2.7.0)\n\nUse the direct answer first, explain unfamiliar terms, show mechanisms and accurate examples where useful, and adapt language to the learner's demonstrated level. Preserve academic accuracy and the requested output format. Canonical module: instructions/student-friendly-output.md.\n
+
+## Student-friendly output (2.7.0)
+
+Use the direct answer first, explain unfamiliar terms, show mechanisms and accurate examples where useful, and adapt language to the learner's demonstrated level. Preserve academic accuracy and the requested output format. Canonical module: instructions/student-friendly-output.md.
+
 - Slash command execution engine: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/slash-command-execution.md
