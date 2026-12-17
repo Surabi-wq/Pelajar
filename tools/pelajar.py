@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "instructions" / "master-learning-instruction.md"
-MANDATORY_QUALITY_MODULES = ("student-friendly-output.md", "slash-command-execution.md", "cross-model-answer-quality.md")
+MANDATORY_QUALITY_MODULES = (("student-friendly-output.md", "Student-Friendly Output"), ("slash-command-execution.md", "Slash Command Execution"), ("cross-model-answer-quality.md", "Cross-Model Answer Quality"))
 ENTRYPOINTS = [ROOT / "AI-UNIVERSAL-PROMPT.md", ROOT / "AI-START-HERE.md", ROOT / "AI-MODULES.json", ROOT / "AI-INSTRUCTIONS.md", ROOT / "llms.txt"]
 MODULES = {
     "notes": "study-notes.md",
@@ -65,7 +65,7 @@ def read_prompt(profile: str, selected: list[str] | None = None) -> str:
     if not compatibility_path.is_file():
         raise FileNotFoundError(f"Mandatory universal compatibility module not found: {compatibility_path}")
     sections.append("\n\n---\n\n# Mandatory module: Universal AI Compatibility\n\n" + compatibility_path.read_text(encoding="utf-8").strip())
-    for filename, title in (("student-friendly-output.md", "Student-Friendly Output"), ("slash-command-execution.md", "Slash Command Execution"), ("cross-model-answer-quality.md", "Cross-Model Answer Quality")):
+    for filename, title in MANDATORY_QUALITY_MODULES:
         mandatory_path = ROOT / "instructions" / filename
         if not mandatory_path.is_file():
             raise FileNotFoundError(f"Mandatory quality module not found: {mandatory_path}")
