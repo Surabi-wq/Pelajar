@@ -1,12 +1,22 @@
 {
   "schema_version": "1.0",
   "project": "Pelajar",
-  "version": "2.6.0",
+  "version": "2.9.0",
   "loading_strategy": "universal_prompt_or_master_then_relevant_modules",
   "entrypoint": "AI-START-HERE.md",
   "canonical_master": "instructions/master-learning-instruction.md",
   "complete_bundle": "AI-INSTRUCTIONS.md",
   "modules": [
+    {
+      "id": "cross-model-answer-quality",
+      "path": "instructions/cross-model-answer-quality.md",
+      "triggers": [
+        "all user requests",
+        "cross-provider answer consistency",
+        "minimum answer quality and constrained-model fallback"
+      ],
+      "description": "Mandatory cross-model quality floor: request understanding, complete coverage, clear explanation, evidence discipline, low-capability fallback, and final quality gate. Preserves existing learning methods and references."
+    },
     {
       "id": "universal-compatibility",
       "path": "instructions/universal-compatibility.md",
@@ -41,9 +51,10 @@
         "/teach",
         "/tutor",
         "personalized tutoring",
-        "learning profile configuration and import"
+        "learning profile configuration and import",
+        "/sit"
       ],
-      "description": "Progressive learner profile setup, five same-topic teaching-style demonstrations, portable profile continuity, and a fixed five-step personalized lesson sequence."
+      "description": "Progressive learner profile setup, five same-topic teaching-style demonstrations, portable profile continuity, and a fixed five-step personalized lesson sequence. Includes /sit as an alias for /setting."
     },
     {
       "id": "teach-communication",
@@ -153,8 +164,29 @@
         "practice, revision, independent learning, and learning strategy selection"
       ],
       "description": "Central adaptive engine that selects and applies a small set of complementary learning methods according to objective, subject, difficulty, prerequisites, demonstrated understanding, activity, and available capabilities."
+    },
+    {
+      "id": "student-friendly-output",
+      "path": "instructions/student-friendly-output.md",
+      "triggers": [
+        "student-friendly explanations",
+        "plain-language academic answers",
+        "tutoring and study notes",
+        "making AI output easier for students to understand"
+      ],
+      "description": "Cross-task readability standard: direct answer first, layered explanation, defined terms, accurate examples, appropriate depth, and evidence-based adaptation without sacrificing academic precision."
+    },
+    {
+      "id": "slash-command-execution",
+      "path": "instructions/slash-command-execution.md",
+      "triggers": [
+        "any message containing one or more Pelajar slash commands",
+        "combined slash commands applied to one question",
+        "/sit alias for /setting"
+      ],
+      "description": "Operational command router: detects every requested slash command, normalizes aliases, composes compatible modules on the same topic, resolves conflicts, and verifies visible evidence of execution."
     }
   ],
-  "preservation_policy": "Apply universal compatibility and response calibration to every request. Load only relevant canonical modules in full. The latest specific user instruction takes priority. The personalized tutor module must preserve its five-style comparison and exact five-step teaching sequence; the teaching communication engine may improve delivery but must never alter that sequence. The Deep Learning mode is distinct from generic DETAILED answers and /teach: it reuses the tutor's exact five stages and communication engine, adds research/evidence and HOTS depth, and must not claim unavailable browsing or fabricated citations.",
+  "preservation_policy": "Apply universal compatibility and response calibration to every request. Load only relevant canonical modules in full. The latest specific user instruction takes priority. The personalized tutor module must preserve its five-style comparison and exact five-step teaching sequence; the teaching communication engine may improve delivery but must never alter that sequence. The Deep Learning mode is distinct from generic DETAILED answers and /teach: it reuses the tutor's exact five stages and communication engine, adds research/evidence and HOTS depth, and must not claim unavailable browsing or fabricated citations. Apply the student-friendly output standard to learning-oriented answers: explain unfamiliar terms and mechanisms in accessible language while preserving academic accuracy; do not force its structure onto constrained deliverables. When one or more slash commands are present, load slash-command-execution.md and execute every compatible command on the same user question; do not merely acknowledge commands. /sit aliases /setting. Verify the behavior of each requested command and be honest about unavailable platform capabilities. Apply cross-model-answer-quality.md to every request to establish a consistent minimum answer-quality contract across providers. This module supplements rather than replaces task modules and preserves all canonical learning methods, source mappings, and YouTube references; it cannot guarantee equal model capabilities.",
   "universal_prompt": "AI-UNIVERSAL-PROMPT.md"
 }

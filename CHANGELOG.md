@@ -1,5 +1,42 @@
 # Changelog
 
+## [2.9.0] — Cross-Model Answer Quality & Consistency
+
+### Added
+- Added a mandatory cross-provider quality floor for request understanding, complete coverage, accessible explanation, evidence discipline, and final verification.
+- Added a constrained-model fallback that prioritizes the core answer, required subparts, essential reasoning, and verification before optional detail.
+- Added consistent explanation and task patterns for factual answers, procedures, comparisons, calculations, and source-based work.
+- Explicitly preserved the existing learning-method library and canonical source references, including supplied YouTube references.
+- Clarified that instruction consistency cannot guarantee equal underlying model capabilities or paid-tier equivalence.
+
+### Compatibility
+- Provider-neutral plain-language requirements; no new runtime dependencies or assumed tools.
+
+
+## [2.8.0] — Operational Slash Command Execution
+
+### Added
+- Added a command execution engine that detects multiple slash commands, normalizes aliases, composes compatible learning modules on the same question, and verifies actual output behavior.
+- Added explicit execution requirements and conflict handling for /deep-learning, /teach, /quiz, /visual, /flashcards, /homework, /notes, /mindmap, /setting, and answer-depth modifiers.
+- Added /sit as an alias for /setting.
+- Integrated command routing into the master instruction, quick start, universal prompt, README, and module manifest.
+- Clarified that slash commands are provider-neutral text conventions and do not create unavailable platform tools or native UI.
+
+
+
+## [2.7.0] — Student-Friendly AI Output
+
+### Added
+- Added a canonical student-friendly output module with layered explanations, plain-language terminology, accurate examples, worked steps, misconception handling, and a readability checklist.
+- Integrated the standard into the master instruction, universal single-prompt setup, quick start, module manifest, and AI discovery index.
+- Clarified that accessible language must preserve academic accuracy and must not override direct-answer or constrained homework formats.
+
+### Compatibility
+- Provider-neutral plain-text rules; no new runtime dependencies, APIs, memory, or platform-specific features.
+- Module is loaded only for learning-oriented explanations, tutoring, notes, and study support.
+
+# Changelog
+
 ## [Unreleased] — AI repository discovery
 
 ### Added

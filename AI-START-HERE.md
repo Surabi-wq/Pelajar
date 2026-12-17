@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 2.6.0
+**Current version:** 2.9.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
@@ -11,12 +11,35 @@
 ## Homework behavior (2.5.0)
 For assignments, load only the Homework module. Answer all questions and subparts directly, justify each answer briefly, adapt depth to difficulty, use accurate academic terminology, follow the rubric, and avoid filler.
 
+## Consistent quality across AI models (2.9.0)
+
+- Apply the same minimum quality contract to every request: understand → scope → plan → answer → explain → check → calibrate.
+- For limited models, prioritize the central answer, all required parts, essential reasoning, and a short correctness check before optional detail.
+- Preserve all existing learning methods and their canonical source references. This upgrade changes quality control, not the method library.
+- Load [cross-model-answer-quality.md](instructions/cross-model-answer-quality.md) for the complete standard. It improves consistency but cannot remove model capability limits.
+
 ## Start here
+
 1. Apply the complete core rules: [Master instruction](instructions/master-learning-instruction.md).
 2. Load only the module needed for the current task from the [module index](AI-MODULES.json).
 3. Do not load every module by default. Load additional modules only when the user's request needs them.
 4. Preserve every rule in the selected source file. This loading strategy reduces context use; it does not remove or weaken requirements.
 5. If the platform cannot open repository files, use the single-file [complete bundle](AI-INSTRUCTIONS.md) or import a generated prompt through the platform's supported file/instruction feature.
+
+## Student-friendly AI output (2.7.0)
+
+- For explanations, notes, and tutoring, make the answer clear to students without assuming age or grade.
+- Give the direct answer first, explain unfamiliar terms, show how or why, and use an accurate example when useful.
+- Keep academic precision; do not oversimplify important conditions or force a teaching format into homework/direct-answer tasks.
+- Load [student-friendly-output.md](instructions/student-friendly-output.md) for the complete output standard.
+
+## Slash commands must be executed (2.8.0)
+
+- Load [Slash Command Execution Engine](instructions/slash-command-execution.md) whenever one or more slash commands appear.
+- Execute all compatible commands on the same question in one coherent response; do not merely list or acknowledge them.
+- Combine commands in logical order: configure → teach/solve → visualize → practice → calibrate → verify.
+- The /sit alias is equivalent to /setting.
+- Check the required output for every command before replying. If a host capability is unavailable, use the documented fallback and state the limitation honestly.
 
 ## Universal response compatibility
 - Apply [universal-compatibility.md](instructions/universal-compatibility.md) to interpret the user's goal, deliverable, scope, constraints, and success criteria before answering.
@@ -73,6 +96,8 @@ For assignments, load only the Homework module. Answer all questions and subpart
 - Homework answers: [homework-mode.md](instructions/homework-mode.md)
 - Response calibration: [response-calibration.md](instructions/response-calibration.md)
 - Factual accuracy: [factual-accuracy.md](instructions/factual-accuracy.md)
+- Student-friendly output: [student-friendly-output.md](instructions/student-friendly-output.md)
+- Slash command execution: [slash-command-execution.md](instructions/slash-command-execution.md)
 
 ## Minimal loading policy
 - Every request: master instruction.

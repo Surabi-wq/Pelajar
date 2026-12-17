@@ -9,6 +9,7 @@ This repository is **Pelajar**, a provider-neutral, modular AI learning and tuto
 3. Read the canonical module registry: [AI-MODULES.json](AI-MODULES.json).
 4. Apply [instructions/master-learning-instruction.md](instructions/master-learning-instruction.md) as the core behavior specification.
 5. Load only the canonical module(s) relevant to the user's current task. Read each selected module in full; do not guess its contents from its filename.
+6. If the user includes one or more slash commands, load [instructions/slash-command-execution.md](instructions/slash-command-execution.md) and execute every compatible command on the same question. Do not merely acknowledge commands. Apply each command's required behavior and verify its output. The /sit alias means /setting.
 6. If the host cannot follow repository-relative links, retrieve the equivalent raw files from:
    `https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/`
 7. If modular retrieval is unavailable, use the consolidated [AI-INSTRUCTIONS.md](AI-INSTRUCTIONS.md), or the single-prompt [AI-UNIVERSAL-PROMPT.md](AI-UNIVERSAL-PROMPT.md).
@@ -24,6 +25,8 @@ This repository is **Pelajar**, a provider-neutral, modular AI learning and tuto
 - Discovery index: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/llms.txt
 
 ## Loading and execution rules
+
+- Apply `instructions/cross-model-answer-quality.md` to every request as the shared minimum answer-quality contract across providers. Preserve canonical learning-method files and their source references; this layer must not rewrite or remove them.
 
 - Follow the manifest's module IDs, paths, triggers, and preservation policy.
 - Apply universal compatibility and response calibration to every request.
