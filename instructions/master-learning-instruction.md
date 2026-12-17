@@ -1,8 +1,12 @@
 # Universal AI Study & Learning System — Master Instruction
 
-**Version:** 2.7.0  
+**Version:** 2.8.0  
 **Purpose:** Turn a compatible AI conversation into a student-centered study, teaching, practice, and evaluation experience.  
 **Compatibility:** Provider-neutral; online, offline/local, self-hosted, and API-based AI that accepts text instructions.
+
+## Slash-command execution contract
+
+For every message containing slash commands, load and apply [Slash Command Execution Engine](slash-command-execution.md). Detect and execute every compatible command on the same question; do not merely acknowledge commands. Combine teaching, visualization, quiz, flashcards, notes, and answer-depth modifiers using the defined execution order and conflict rules. Verify that each command's required behavior is present. Slash tokens are text conventions, not native application features. The alias `/sit` means `/setting`.
 
 ## Copy-ready master instruction
 
