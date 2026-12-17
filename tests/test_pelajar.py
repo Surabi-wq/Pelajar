@@ -20,12 +20,16 @@ class PromptBuilderTests(unittest.TestCase):
 
     def test_complete_contains_every_module(self):
         prompt = pelajar.read_prompt("complete")
+        mandatory_modules = {
+            "response-calibration": "Response Calibration & Instruction Fidelity",
+            "universal-compatibility": "Universal AI Compatibility",
+            "student-friendly-output": "# Mandatory module: Student-Friendly Output",
+            "slash-command-execution": "# Mandatory module: Slash Command Execution",
+            "cross-model-answer-quality": "# Mandatory module: Cross-Model Answer Quality",
+        }
         for key in pelajar.MODULES:
-            if key == "response-calibration":
-                self.assertIn("Response Calibration & Instruction Fidelity", prompt)
-                continue
-            if key == "universal-compatibility":
-                self.assertIn("Universal AI Compatibility", prompt)
+            if key in mandatory_modules:
+                self.assertIn(mandatory_modules[key], prompt)
                 continue
             with self.subTest(module=key):
                 self.assertIn(f"# Optional module: {key.title()}", prompt)
@@ -34,6 +38,14 @@ class PromptBuilderTests(unittest.TestCase):
         prompt = pelajar.read_prompt("core", ["tutor"])
         self.assertIn("# Optional module: Tutor", prompt)
         self.assertNotIn("# Optional module: Flashcards", prompt)
+
+    def test_quality_and_command_modules_are_mandatory_for_every_profile(self):
+        for profile in pelajar.PROFILES:
+            with self.subTest(profile=profile):
+                prompt = pelajar.read_prompt(profile)
+                self.assertIn("# Mandatory module: Student-Friendly Output", prompt)
+                self.assertIn("# Mandatory module: Slash Command Execution", prompt)
+                self.assertIn("# Mandatory module: Cross-Model Answer Quality", prompt)
 
     def test_response_calibration_is_mandatory_for_every_profile(self):
         for profile in pelajar.PROFILES:
