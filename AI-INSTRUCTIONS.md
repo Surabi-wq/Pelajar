@@ -10,7 +10,6 @@
 Read this entire file from beginning to end. It contains the master instruction and all current canonical learning modules in one document. Do not stop after the introduction or summarize only the first section. Apply the master instruction and select relevant modules for each request. Do not claim access to files outside this bundle unless you actually opened them.
 
 ## Contents
-18. instructions/cross-model-answer-quality.md
 1. instructions/master-learning-instruction.md
 2. instructions/study-notes.md
 3. instructions/ai-tutor.md
@@ -28,6 +27,7 @@ Read this entire file from beginning to end. It contains the master instruction 
 15. instructions/deep-learning-mode.md
 16. instructions/student-friendly-output.md
 17. instructions/slash-command-execution.md
+18. instructions/cross-model-answer-quality.md
 
 ---
 
