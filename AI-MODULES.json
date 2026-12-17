@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "Pelajar",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "loading_strategy": "universal_prompt_or_master_then_relevant_modules",
   "entrypoint": "AI-START-HERE.md",
   "canonical_master": "instructions/master-learning-instruction.md",
@@ -41,9 +41,10 @@
         "/teach",
         "/tutor",
         "personalized tutoring",
-        "learning profile configuration and import"
+        "learning profile configuration and import",
+        "/sit"
       ],
-      "description": "Progressive learner profile setup, five same-topic teaching-style demonstrations, portable profile continuity, and a fixed five-step personalized lesson sequence."
+      "description": "Progressive learner profile setup, five same-topic teaching-style demonstrations, portable profile continuity, and a fixed five-step personalized lesson sequence. Includes /sit as an alias for /setting."
     },
     {
       "id": "teach-communication",
@@ -164,8 +165,18 @@
         "making AI output easier for students to understand"
       ],
       "description": "Cross-task readability standard: direct answer first, layered explanation, defined terms, accurate examples, appropriate depth, and evidence-based adaptation without sacrificing academic precision."
+    },
+    {
+      "id": "slash-command-execution",
+      "path": "instructions/slash-command-execution.md",
+      "triggers": [
+        "any message containing one or more Pelajar slash commands",
+        "combined slash commands applied to one question",
+        "/sit alias for /setting"
+      ],
+      "description": "Operational command router: detects every requested slash command, normalizes aliases, composes compatible modules on the same topic, resolves conflicts, and verifies visible evidence of execution."
     }
   ],
-  "preservation_policy": "Apply universal compatibility and response calibration to every request. Load only relevant canonical modules in full. The latest specific user instruction takes priority. The personalized tutor module must preserve its five-style comparison and exact five-step teaching sequence; the teaching communication engine may improve delivery but must never alter that sequence. The Deep Learning mode is distinct from generic DETAILED answers and /teach: it reuses the tutor's exact five stages and communication engine, adds research/evidence and HOTS depth, and must not claim unavailable browsing or fabricated citations. Apply the student-friendly output standard to learning-oriented answers: explain unfamiliar terms and mechanisms in accessible language while preserving academic accuracy; do not force its structure onto constrained deliverables.",
+  "preservation_policy": "Apply universal compatibility and response calibration to every request. Load only relevant canonical modules in full. The latest specific user instruction takes priority. The personalized tutor module must preserve its five-style comparison and exact five-step teaching sequence; the teaching communication engine may improve delivery but must never alter that sequence. The Deep Learning mode is distinct from generic DETAILED answers and /teach: it reuses the tutor's exact five stages and communication engine, adds research/evidence and HOTS depth, and must not claim unavailable browsing or fabricated citations. Apply the student-friendly output standard to learning-oriented answers: explain unfamiliar terms and mechanisms in accessible language while preserving academic accuracy; do not force its structure onto constrained deliverables. When one or more slash commands are present, load slash-command-execution.md and execute every compatible command on the same user question; do not merely acknowledge commands. /sit aliases /setting. Verify the behavior of each requested command and be honest about unavailable platform capabilities.",
   "universal_prompt": "AI-UNIVERSAL-PROMPT.md"
 }
