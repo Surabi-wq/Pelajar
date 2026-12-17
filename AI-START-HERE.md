@@ -11,13 +11,14 @@
 ## Homework behavior (2.5.0)
 For assignments, load only the Homework module. Answer all questions and subparts directly, justify each answer briefly, adapt depth to difficulty, use accurate academic terminology, follow the rubric, and avoid filler.
 
-## Start here
 ## Consistent quality across AI models (2.9.0)
 
 - Apply the same minimum quality contract to every request: understand → scope → plan → answer → explain → check → calibrate.
 - For limited models, prioritize the central answer, all required parts, essential reasoning, and a short correctness check before optional detail.
 - Preserve all existing learning methods and their canonical source references. This upgrade changes quality control, not the method library.
 - Load [cross-model-answer-quality.md](instructions/cross-model-answer-quality.md) for the complete standard. It improves consistency but cannot remove model capability limits.
+
+## Start here
 
 1. Apply the complete core rules: [Master instruction](instructions/master-learning-instruction.md).
 2. Load only the module needed for the current task from the [module index](AI-MODULES.json).
