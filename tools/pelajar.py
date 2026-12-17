@@ -65,6 +65,11 @@ def read_prompt(profile: str, selected: list[str] | None = None) -> str:
     if not compatibility_path.is_file():
         raise FileNotFoundError(f"Mandatory universal compatibility module not found: {compatibility_path}")
     sections.append("\n\n---\n\n# Mandatory module: Universal AI Compatibility\n\n" + compatibility_path.read_text(encoding="utf-8").strip())
+    for filename, title in (("student-friendly-output.md", "Student-Friendly Output"), ("slash-command-execution.md", "Slash Command Execution"), ("cross-model-answer-quality.md", "Cross-Model Answer Quality")):
+        mandatory_path = ROOT / "instructions" / filename
+        if not mandatory_path.is_file():
+            raise FileNotFoundError(f"Mandatory quality module not found: {mandatory_path}")
+        sections.append(f"\n\n---\n\n# Mandatory module: {title}\n\n" + mandatory_path.read_text(encoding="utf-8").strip())
     names = PROFILES[profile] if selected is None else list(dict.fromkeys(selected))
     for name in names:
         if name in ("response-calibration", "universal-compatibility", "student-friendly-output", "slash-command-execution", "cross-model-answer-quality"):
