@@ -1,6 +1,6 @@
 # Pelajar
 
-> Current version: 2.7.0
+> Current version: 2.8.0
 
 > Provider-neutral, modular AI learning instruction framework. Start with the lightweight AI entry point and load canonical modules only when needed.
 
@@ -57,3 +57,4 @@ This repository contains text instructions and packaging tools; it is not a mode
 
 Homework Mode: instructions/homework-mode.md — activate with /homework for complete, rubric-aware assignment solving with difficulty-adaptive reasoning, subject-specific methods, and final answer verification. Load only for homework tasks.
 \n## Student-friendly output (2.7.0)\n\nUse the direct answer first, explain unfamiliar terms, show mechanisms and accurate examples where useful, and adapt language to the learner's demonstrated level. Preserve academic accuracy and the requested output format. Canonical module: instructions/student-friendly-output.md.\n
+- Slash command execution engine: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/slash-command-execution.md
