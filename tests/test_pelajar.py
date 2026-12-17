@@ -26,6 +26,7 @@ class PromptBuilderTests(unittest.TestCase):
             "student-friendly-output": "# Mandatory module: Student-Friendly Output",
             "slash-command-execution": "# Mandatory module: Slash Command Execution",
             "cross-model-answer-quality": "# Mandatory module: Cross-Model Answer Quality",
+            "visual-response": "# Mandatory module: Visual Response & Communication Standard",
         }
         for key in pelajar.MODULES:
             if key in mandatory_modules:
@@ -46,6 +47,7 @@ class PromptBuilderTests(unittest.TestCase):
                 self.assertIn("# Mandatory module: Student-Friendly Output", prompt)
                 self.assertIn("# Mandatory module: Slash Command Execution", prompt)
                 self.assertIn("# Mandatory module: Cross-Model Answer Quality", prompt)
+                self.assertIn("# Mandatory module: Visual Response & Communication Standard", prompt)
 
     def test_response_calibration_is_mandatory_for_every_profile(self):
         for profile in pelajar.PROFILES:
@@ -397,6 +399,24 @@ class PromptBuilderTests(unittest.TestCase):
         bundle = (ROOT / "AI-INSTRUCTIONS.md").read_text(encoding="utf-8")
         self.assertIn("<!-- BEGIN SOURCE: instructions/deep-learning-mode.md -->", bundle)
         self.assertIn("<!-- END SOURCE: instructions/deep-learning-mode.md -->", bundle)
+
+    def test_visual_response_standard_covers_portability_integrity_and_security(self):
+        content = (ROOT / "instructions" / "visual-response-standard.md").read_text(encoding="utf-8")
+        for phrase in ("Adaptive visual selection", "Never fabricate numbers", "Mermaid", "LaTeX", "plain-text fallback", "untrusted input", "Do not execute generated scripts", "preserve", "YouTube references"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
+    def test_visual_response_is_mandatory_in_all_export_profiles(self):
+        for profile in pelajar.PROFILES:
+            with self.subTest(profile=profile):
+                prompt = pelajar.read_prompt(profile)
+                self.assertIn("# Mandatory module: Visual Response & Communication Standard", prompt)
+
+    def test_visual_response_manifest_matches_packager(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        item = next(x for x in manifest["modules"] if x["id"] == "visual-response")
+        self.assertEqual(item["path"], "instructions/visual-response-standard.md")
+        self.assertIn("all AI modes and providers", item["triggers"])
 
 if __name__ == "__main__":
     unittest.main()

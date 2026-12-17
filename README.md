@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 2.9.0  
+**Version:** 3.0.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -49,6 +49,12 @@ Canonical module: [instructions/student-friendly-output.md](instructions/student
 A mandatory quality layer establishes a consistent minimum standard across different AI providers and model tiers. It standardizes request understanding, answer coverage, accessible explanation, evidence handling, constrained-model fallback, and final verification. It does not claim to make a smaller or free model technically equivalent to a stronger model. Existing learning methods and their source references are preserved.
 
 Canonical module: [instructions/cross-model-answer-quality.md](instructions/cross-model-answer-quality.md).
+
+## Visual Response & Communication Standard (3.0.0)
+
+A mandatory cross-cutting layer standardizes how all AI modes present answers: clear language, progressive structure, purposeful tables/diagrams/charts/equations, renderer-aware Markdown/Mermaid/LaTeX, and equivalent text fallbacks. It also defines data-integrity and application-layer security requirements for untrusted HTML, SVG, URLs, Mermaid, chart configurations, and code. It supplements existing modules and preserves the tutor sequence, learning-method library, slash commands, and source references.
+
+Canonical module: [instructions/visual-response-standard.md](instructions/visual-response-standard.md).
 
 ## Project purpose
 

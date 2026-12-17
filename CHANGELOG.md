@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.0.0] — Visual Response & Communication Standard
+
+### Added
+- Added a mandatory cross-cutting visual communication standard for all AI modes and providers.
+- Added purpose-based selection rules for tables, flowcharts, mind maps, diagrams, timelines, charts, mathematical notation, code, and supported interactive simulations.
+- Added progressive information architecture, renderer-aware portable syntax, and equivalent plain-text fallbacks.
+- Added data-integrity requirements and application-layer security guidance for untrusted HTML, SVG, URLs, Mermaid, chart JSON, and code; arbitrary scripts and unrestricted external resources must not execute.
+- Integrated the standard into the master instruction, universal prompt, quick start, module manifest, prompt packager, README, discovery index, and complete bundle.
+- Added regression tests to ensure the standard is included in every generated prompt profile.
+
+### Preservation and compatibility
+- Existing learning methodologies, tutor stages, slash-command workflows, curated source mappings, and YouTube references remain canonical and unchanged.
+- Provider-neutral plain-language instructions; no new runtime dependencies or assumption that all renderers support the same syntax.
+
+
 ## [2.9.0] — Cross-Model Answer Quality & Consistency
 
 ### Added

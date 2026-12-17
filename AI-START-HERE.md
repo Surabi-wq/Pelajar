@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 2.9.0
+**Current version:** 3.0.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
@@ -17,6 +17,14 @@ For assignments, load only the Homework module. Answer all questions and subpart
 - For limited models, prioritize the central answer, all required parts, essential reasoning, and a short correctness check before optional detail.
 - Preserve all existing learning methods and their canonical source references. This upgrade changes quality control, not the method library.
 - Load [cross-model-answer-quality.md](instructions/cross-model-answer-quality.md) for the complete standard. It improves consistency but cannot remove model capability limits.
+
+## Visual response and communication standard (3.0.0)
+
+- Apply [visual-response-standard.md](instructions/visual-response-standard.md) across every AI mode.
+- Select visuals by educational purpose; never add them for decoration or invent chart data.
+- Use portable Markdown and supported renderers; provide equivalent text fallbacks when rich rendering is unavailable.
+- Treat generated HTML, SVG, URLs, Mermaid, chart JSON, and code as untrusted; validate and sanitize in the application layer, and never execute arbitrary scripts.
+- This is a presentation layer: preserve all existing learning methods, tutor stages, slash commands, and source references.
 
 ## Start here
 
@@ -90,6 +98,7 @@ For assignments, load only the Homework module. Answer all questions and subpart
 - Quizzes and practice: [interactive-quizzes.md](instructions/interactive-quizzes.md)
 - Mind maps: [mind-maps.md](instructions/mind-maps.md)
 - Exam preparation: [exam-preparation.md](instructions/exam-preparation.md)
+- Visual response and communication: [visual-response-standard.md](instructions/visual-response-standard.md)
 - Visual learning: [visual-learning.md](instructions/visual-learning.md)
 - Adaptive learning: [adaptive-learning.md](instructions/adaptive-learning.md)
 - Adaptive teaching methods: [learning-methods-engine.md](instructions/learning-methods-engine.md)

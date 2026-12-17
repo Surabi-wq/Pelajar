@@ -1,6 +1,6 @@
 # Pelajar
 
-> Current version: 2.9.0
+> Current version: 3.0.0
 
 > Provider-neutral, modular AI learning instruction framework. Start with the lightweight AI entry point and load canonical modules only when needed.
 
@@ -11,6 +11,7 @@
 - GitHub Copilot instructions: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/.github/copilot-instructions.md
 - Single-prompt setup (works where only one text instruction can be supplied): https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-UNIVERSAL-PROMPT.md
 - Student-friendly output standard: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/student-friendly-output.md
+- Visual response and communication standard: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/visual-response-standard.md
 - Cross-model answer quality standard: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/cross-model-answer-quality.md
 - Universal compatibility rules: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/universal-compatibility.md
 - Quick start for AI agents: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-START-HERE.md
@@ -48,6 +49,10 @@ Use NORMAL by default. QUICK provides essential information; DETAILED provides c
 ## Adaptive learning methods
 
 See instructions/learning-methods-engine.md for the eight-category selection engine and its current 78-entry curated method library. The enumerated 120-method source list was not included in the task message, so full 120-item coverage is not claimed.
+
+## Visual response and communication standard
+
+Apply `instructions/visual-response-standard.md` across all modes. Choose visuals only when useful, keep data grounded, use portable syntax with text fallbacks, and treat generated markup/visual payloads as untrusted. Preserve all existing methods, tutor sequences, and source references.
 
 ## Visual learning
 
