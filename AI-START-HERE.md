@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 2.8.0
+**Current version:** 2.9.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
@@ -11,7 +11,15 @@
 ## Homework behavior (2.5.0)
 For assignments, load only the Homework module. Answer all questions and subparts directly, justify each answer briefly, adapt depth to difficulty, use accurate academic terminology, follow the rubric, and avoid filler.
 
+## Consistent quality across AI models (2.9.0)
+
+- Apply the same minimum quality contract to every request: understand → scope → plan → answer → explain → check → calibrate.
+- For limited models, prioritize the central answer, all required parts, essential reasoning, and a short correctness check before optional detail.
+- Preserve all existing learning methods and their canonical source references. This upgrade changes quality control, not the method library.
+- Load [cross-model-answer-quality.md](instructions/cross-model-answer-quality.md) for the complete standard. It improves consistency but cannot remove model capability limits.
+
 ## Start here
+
 1. Apply the complete core rules: [Master instruction](instructions/master-learning-instruction.md).
 2. Load only the module needed for the current task from the [module index](AI-MODULES.json).
 3. Do not load every module by default. Load additional modules only when the user's request needs them.
