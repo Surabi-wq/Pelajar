@@ -65,6 +65,13 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertIn("# Optional module: Visual", prompt)
         self.assertIn("Interaction levels", prompt)
 
+
+    def test_visual_response_standard_covers_accessibility(self):
+        content = (ROOT / "instructions" / "visual-response-standard.md").read_text(encoding="utf-8")
+        for phrase in ("alternative text", "reading order", "Never use color as the only signal", "mobile-unfriendly", "semantic heading styles"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
     def test_visual_module_distinguishes_real_interaction_and_fallback(self):
         content = (ROOT / "instructions" / "visual-learning.md").read_text(encoding="utf-8")
         for phrase in ("Native interaction", "Conversation interaction", "Static fallback", "mobile"):

@@ -1,6 +1,6 @@
 # Visual Response & Communication Standard
 
-**Version:** 3.0.0  
+**Version:** 3.0.1  
 **Status:** Mandatory cross-cutting presentation standard  
 **Scope:** All response types and all compatible AI providers; apply the relevant parts to educational and non-educational requests.
 
@@ -111,7 +111,22 @@ Treat generated HTML, SVG, URLs, Mermaid definitions, chart JSON, code, and othe
 
 These are application-layer requirements. A text-only AI must not claim to have sanitized or sandboxed content unless it actually has the relevant implementation capability.
 
-## 9. Final communication check
+## 9. Accessibility and mobile legibility
+
+Make visual information usable without relying on color, fine visual detail, or a wide screen.
+
+- Give meaningful images and diagrams concise alternative text when the output format supports it. Describe the instructional purpose and essential information, not every decorative detail; mark purely decorative images as decorative where the host supports that distinction.
+- Keep diagram labels readable, use clear reading order, and explain important arrows, symbols, abbreviations, and relationships in nearby text.
+- Never use color as the only signal. Pair color with labels, patterns, shapes, line styles, or a legend, and maintain sufficient text/background contrast.
+- Use descriptive link text that identifies the destination or action; avoid vague labels such as "click here" when a clearer label is possible.
+- Keep tables narrow and simple. Avoid merged cells and unnecessarily long column headings; convert complex or mobile-unfriendly comparisons into short sections or lists.
+- Give charts a concise textual statement of the main pattern and include the relevant units, categories, and time span in text or labels.
+- Use headings in a logical hierarchy. Do not simulate headings with bold text alone when semantic heading styles are available.
+- Do not communicate status or correctness through emoji or color alone; include explicit words such as "correct", "warning", or "example" when needed.
+
+If the host cannot provide semantic alt text or accessible controls, include an equivalent plain-language description in the response. Do not claim full accessibility compliance based only on prompt instructions; application accessibility must be tested in the actual renderer.
+
+## 10. Final communication check
 
 Before responding, verify:
 
@@ -123,6 +138,6 @@ Before responding, verify:
 - No unsupported interactivity, tool use, rendering, execution, or source access is claimed.
 - The output is complete, readable, and free of redundant decoration.
 
-## 10. Governing principle
+## 11. Governing principle
 
 Visual presentation exists to improve comprehension, navigation, and practical use. Accuracy and educational meaning take priority over appearance. When a visual adds no meaningful value, a clear written explanation is the correct output.
