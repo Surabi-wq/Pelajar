@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.1] — Visual accessibility and responsive communication
+
+### Added
+- Added practical accessibility guidance for alternative text, reading order, contrast, non-color cues, descriptive links, semantic headings, and chart summaries.
+- Added mobile-legibility guidance for compact tables and text equivalents for visuals.
+- Clarified that prompt-level guidance does not prove accessibility compliance in a host renderer.
+
+### Preservation
+- Existing visual selection, accuracy, portability, security, tutor workflows, and learning methods remain unchanged.
+
+
 ## [3.0.0] — Visual Response & Communication Standard
 
 ### Added
