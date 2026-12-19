@@ -66,6 +66,16 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertIn("Interaction levels", prompt)
 
 
+    def test_release_metadata_matches_visual_standard(self):
+        visual = (ROOT / "instructions" / "visual-response-standard.md").read_text(encoding="utf-8")
+        version_match = re.search(r"^\\*\\*Version:\\*\\*\\s+([0-9.]+)", visual, re.MULTILINE)
+        self.assertIsNotNone(version_match)
+        version = version_match.group(1)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        self.assertIn(f"**Version:** {version}", readme)
+        self.assertEqual(manifest["version"], version)
+
     def test_visual_response_standard_covers_accessibility(self):
         content = (ROOT / "instructions" / "visual-response-standard.md").read_text(encoding="utf-8")
         for phrase in ("alternative text", "reading order", "Never use color as the only signal", "mobile-unfriendly", "semantic heading styles"):
