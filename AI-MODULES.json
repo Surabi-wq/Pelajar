@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "Pelajar",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "loading_strategy": "universal_prompt_or_master_then_relevant_modules",
   "entrypoint": "AI-START-HERE.md",
   "canonical_master": "instructions/master-learning-instruction.md",
@@ -116,7 +116,7 @@
         "visual response and communication quality",
         "choosing, formatting, validating, and safely rendering educational visuals"
       ],
-      "description": "Mandatory cross-cutting presentation standard: clear language, purposeful visual selection, progressive information architecture, portable rendering fallbacks, data integrity, and safe handling of untrusted visual payloads. Supplements rather than replaces learning methods and tutor workflows."
+      "description": "Mandatory cross-cutting presentation standard: clear language, purposeful visual selection, progressive information architecture, portable rendering fallbacks, data integrity, safe handling of untrusted visual payloads, accessibility, and mobile legibility. Supplements rather than replaces learning methods and tutor workflows."
     },
     {
       "id": "visual",
