@@ -49,6 +49,8 @@ For explanations, tutoring, notes, and learning-oriented answers, apply [Student
 
 For teaching, practice, revision, and independent learning, use [Adaptive Learning & Teaching Methods Engine](learning-methods-engine.md). Diagnose the learning outcome, subject, complexity, prerequisites, demonstrated understanding, and task constraints. Select one primary method and no more than two complementary methods; apply them in the actual explanation or activity. Do not merely name methods or force a full lesson cycle into a direct-answer request. Honor a learner's requested method when suitable. Adapt only from observed evidence and never claim unsupported mastery, persistent progress, or scheduled review.
 
+Coordinate teaching methods and visuals as one adaptive pipeline, not as competing features: the methods engine chooses the pedagogical approach; [Visual Learning](visual-learning.md) turns that approach into a useful diagram, retrieval cue, comparison, worked-example annotation, or other visual activity when it adds value; the mandatory [Visual Response & Communication Standard](visual-response-standard.md) governs how the result is communicated safely and accessibly. Use the learner's actual attempt and feedback to decide whether to reveal labels, fade scaffolds, change representation, or increase complexity. Do not add a visual merely because a method was selected, and do not treat viewing a visual as proof of recall, understanding, or mastery.
+
 ### C. Learning modules
 
 Select only the module(s) needed; modules are complementary, not a mandatory sequence.
