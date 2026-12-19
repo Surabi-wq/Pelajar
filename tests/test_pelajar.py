@@ -83,7 +83,7 @@ class PromptBuilderTests(unittest.TestCase):
         for phrase in ("Method-to-visual integration", "Active recall / retrieval practice",
                        "Spaced repetition", "Interleaving", "Scaffolding", "Worked examples",
                        "Formative assessment", "Differentiation by demonstrated readiness",
-                       "Constructive feedback", "before revealing", "actual attempt"):
+                       "Constructive feedback", "before revealing", "learner's attempt"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, content)
         self.assertIn("one primary method", content)
@@ -92,7 +92,7 @@ class PromptBuilderTests(unittest.TestCase):
     def test_master_coordinates_methods_visual_learning_and_response_layers(self):
         content = pelajar.MASTER.read_text(encoding="utf-8")
         for phrase in ("one primary method", "Visual Learning", "Visual Response & Communication Standard",
-                       "not proof of recall, understanding, or mastery"):
+                       "do not treat viewing a visual as proof of recall, understanding, or mastery"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, content)
 
