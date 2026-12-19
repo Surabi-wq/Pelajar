@@ -5,7 +5,30 @@
 
 ## Learning-method integration
 
-Use visual learning and dual coding only when a diagram, graph, timeline, or spatial representation adds explanatory value. Pair visuals with prediction, self-explanation, or retrieval prompts when useful; never substitute decoration for conceptual reasoning. The [Adaptive Learning & Teaching Methods Engine](learning-methods-engine.md) selects the teaching method, while this module governs visual design and capability honesty.
+Use visual learning and dual coding only when a diagram, graph, timeline, or spatial representation adds explanatory value. Pair visuals with prediction, self-explanation, or retrieval prompts when useful; never substitute decoration for conceptual reasoning. The [Adaptive Learning & Teaching Methods Engine](learning-methods-engine.md) selects the teaching method, while this module translates that choice into a purposeful visual activity and governs visual design and capability honesty.
+
+The modules have distinct responsibilities and work as one pipeline:
+1. The methods engine diagnoses the learning goal and selects one primary method plus no more than two complementary methods.
+2. This visual-learning module decides whether a visual activity helps those methods and chooses the smallest useful representation.
+3. The [Visual Response & Communication Standard](visual-response-standard.md) governs presentation, portability, accessibility, factual integrity, and safe rendering.
+4. The learner's attempt or response informs the next explanation, hint, visual representation, or practice task. Do not infer mastery from visual exposure alone.
+
+## Method-to-visual integration
+
+Use these pairings only when they fit the subject and the learner's current task. They are implementation patterns, not additional methods or mandatory stages.
+
+| Learning method or need | Useful visual treatment | Learner action |
+|---|---|---|
+| Active recall / retrieval practice | Show an unlabeled diagram, partly blank process, or covered concept map | Recall labels or relationships before revealing the completed version |
+| Spaced repetition | Reuse a compact visual prompt in later review sessions, changing the retrieval cue when useful | Reconstruct or explain the visual from memory; suggest intervals only when no real scheduler exists |
+| Interleaving | Place two or more easily confused problem types, structures, or cases side by side | Identify which representation applies and explain the distinguishing cue |
+| Scaffolding | Begin with a fully labeled model, then remove selected labels, hints, or worked steps | Complete the next version with less support |
+| Worked examples | Annotate each meaningful step, decision, unit, or causal link in one representative solution | Explain why each step is valid, then attempt a parallel problem |
+| Formative assessment | Use a prediction point, quick interpretation prompt, or partially completed diagram | Submit an answer before feedback; use the response to locate the next learning gap |
+| Differentiation by demonstrated readiness | Adjust the number of labels, branches, abstraction, hints, or task complexity | Move toward greater independence only after evidence from the learner's attempt |
+| Constructive feedback | Mark the exact step, relation, label, or assumption that needs correction | Revise that part and retry a focused near-transfer task |
+
+Do not turn every pairing into a separate graphic. One visual may support more than one compatible activity, but keep its purpose clear. A diagram is not active recall unless the learner must retrieve information; a completed worked example is not formative assessment unless the learner produces evidence that can be evaluated. Visual exposure alone does not establish learning or retention.
 
 ## Purpose
 
