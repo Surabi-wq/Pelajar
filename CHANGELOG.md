@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased] — Adaptive learning and visual integration
+
+### Improved
+- Connected the existing adaptive teaching-method engine, visual-learning module, and mandatory visual-response standard through one explicit responsibility pipeline.
+- Added practical method-to-visual patterns for active recall, spaced review, interleaving, scaffolding, worked examples, formative assessment, readiness-based differentiation, and constructive feedback.
+- Clarified that visuals must elicit learner action when used for retrieval or assessment; visual exposure alone is not evidence of learning or mastery.
+- Added regression tests for the integrated learning-and-visual workflow.
+
+### Preservation and compatibility
+- Kept the existing method catalogue, tutor sequence, slash commands, module registry, and provider-neutral visual rules intact.
+- No new dependencies, runtime features, mandatory visual quotas, or unsupported pedagogical guarantees.
+
+
 ## [3.0.1] — Visual accessibility and responsive communication
 
 ### Added
