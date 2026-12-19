@@ -80,9 +80,11 @@ For assignments, load only the Homework module. Answer all questions and subpart
 - Follow explicit user constraints; do not default to either terse or verbose answers.
 
 
-## Purposeful visual learning
-- Use one relevant visual by default when it materially clarifies a concept; do not add visuals merely for decoration.
-- Load [visual-learning.md](instructions/visual-learning.md) when a visual is explicitly requested or when a process, structure, spatial relationship, or data pattern needs detailed visual treatment. Let the concise master rule handle simple cases.
+## Coordinated adaptive learning and visual learning
+- For tutoring, practice, revision, and independent learning, load [learning-methods-engine.md](instructions/learning-methods-engine.md) to select one primary method and up to two complementary methods from the learner's goal and observed evidence.
+- When a visual materially helps, load [visual-learning.md](instructions/visual-learning.md) to turn the selected method into a purposeful learner activity—for example, recall missing diagram labels, compare interleaved cases, or complete a faded worked example.
+- Apply [visual-response-standard.md](instructions/visual-response-standard.md) for readable, accessible, accurate, portable presentation and safe rendering.
+- Keep the responsibilities separate: methods choose the learning activity; visual learning designs the visual task; the response standard governs presentation. Do not force a visual, and do not treat viewing it as proof of understanding.
 - Use real host controls only when supported; otherwise use turn-by-turn conversation or a labeled static fallback.
 
 ## Adaptive teaching-method selection
