@@ -78,6 +78,24 @@ class PromptBuilderTests(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, content)
 
+    def test_visual_learning_integrates_methods_with_purposeful_learner_actions(self):
+        content = (ROOT / "instructions" / "visual-learning.md").read_text(encoding="utf-8")
+        for phrase in ("Method-to-visual integration", "Active recall / retrieval practice",
+                       "Spaced repetition", "Interleaving", "Scaffolding", "Worked examples",
+                       "Formative assessment", "Differentiation by demonstrated readiness",
+                       "Constructive feedback", "before revealing", "learner's attempt"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+        self.assertIn("one primary method", content)
+        self.assertIn("Visual Response & Communication Standard", content)
+
+    def test_master_coordinates_methods_visual_learning_and_response_layers(self):
+        content = pelajar.MASTER.read_text(encoding="utf-8")
+        for phrase in ("one primary method", "Visual Learning", "Visual Response & Communication Standard",
+                       "do not treat viewing a visual as proof of recall, understanding, or mastery"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
     def test_quiz_and_flashcard_modules_are_honest_about_controls(self):
         quiz = (ROOT / "instructions" / "interactive-quizzes.md").read_text(encoding="utf-8")
         cards = (ROOT / "instructions" / "flashcards.md").read_text(encoding="utf-8")

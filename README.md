@@ -56,6 +56,8 @@ A mandatory cross-cutting layer standardizes how all AI modes present answers: c
 
 Canonical module: [instructions/visual-response-standard.md](instructions/visual-response-standard.md).
 
+For learning tasks, visual presentation is coordinated with the adaptive teaching-method engine: methods determine the learning activity, the visual-learning module turns it into a purposeful visual task (such as recalling diagram labels or completing a faded worked example), and the visual-response standard governs accessible, accurate rendering. Visuals are used only when they add value; seeing a diagram is not treated as proof of understanding.
+
 ## Project purpose
 
 Pelajar helps students understand, organize, remember, practice, and evaluate academic subjects through structured AI-assisted learning. It prioritizes conceptual understanding, knowledge retention, active recall, factual accuracy, and independent thinking.
