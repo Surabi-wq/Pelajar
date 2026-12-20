@@ -28,6 +28,7 @@ class PromptBuilderTests(unittest.TestCase):
             "cross-model-answer-quality": "# Mandatory module: Cross-Model Answer Quality",
             "visual-response": "# Mandatory module: Visual Response & Communication Standard",
             "response-intelligence": "# Mandatory module: Response Intelligence & Academic Reasoning",
+            "knowledge-pathway-mastery": "# Mandatory module: Knowledge Pathway & Mastery Evidence",
         }
         for key in pelajar.MODULES:
             if key in mandatory_modules:
@@ -519,6 +520,22 @@ class PromptBuilderTests(unittest.TestCase):
                 self.assertIn(command, slash)
         master = pelajar.MASTER.read_text(encoding="utf-8")
         self.assertIn("Intelligent Learning & Retention System", master)
+
+    def test_knowledge_pathway_engine_is_registered_and_mandatory(self):
+        self.assertEqual(pelajar.MODULES["knowledge-pathway-mastery"], "knowledge-pathway-mastery-engine.md")
+        for profile in pelajar.PROFILES:
+            with self.subTest(profile=profile):
+                self.assertIn("Knowledge Pathway & Mastery Evidence", pelajar.read_prompt(profile))
+
+    def test_knowledge_pathway_commands_and_evidence_safeguards(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        entry = next(item for item in manifest["modules"] if item["id"] == "knowledge-pathway-mastery")
+        for command in ("/pathway", "/prerequisites", "/mastery-map", "/diagnostic"):
+            self.assertIn(command, entry["triggers"])
+        module = (ROOT / "instructions" / "knowledge-pathway-mastery-engine.md").read_text(encoding="utf-8")
+        for phrase in ("Not assessed", "observable", "uncertain", "low-stakes", "persistent", "Final quality check"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, module)
 
 if __name__ == "__main__":
     unittest.main()
