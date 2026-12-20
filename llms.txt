@@ -1,6 +1,6 @@
 # Pelajar
 
-> Current version: 3.2.0
+> Current version: 3.3.0
 
 > Provider-neutral, modular AI learning instruction framework. Start with the lightweight AI entry point and load canonical modules only when needed.
 
@@ -81,3 +81,10 @@ Apply the response intelligence engine to substantive answers: decompose claims,
 - Canonical module: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/adaptive-academic-intelligence.md
 - Uses bounded draft-challenge-test-revise self-correction, scientific and causal reasoning, misconception diagnosis, progressive depth, and transfer checks.
 - It supplements the 3.1.0 response intelligence engine and preserves existing methods, tutor stages, slash commands, and source references.
+
+
+## Intelligent Learning & Retention System (3.3.0)
+
+- Canonical module: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/intelligent-learning-retention.md
+- Commands: `/study-plan`, `/review-plan`, and `/retention`.
+- Operationalizes retrieval practice, adjustable spacing, feedback, cumulative review, interleaving, and transfer without claiming guaranteed retention or persistent tracking.

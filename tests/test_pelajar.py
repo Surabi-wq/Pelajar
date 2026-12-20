@@ -496,5 +496,29 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertEqual(module["path"], "instructions/adaptive-academic-intelligence.md")
         self.assertIn("self-correction", " ".join(module["triggers"]).lower())
 
+
+    def test_intelligent_learning_retention_is_registered_and_in_learning_profiles(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        module = next(item for item in manifest["modules"] if item["id"] == "intelligent-learning-retention")
+        self.assertEqual(module["path"], "instructions/intelligent-learning-retention.md")
+        for profile in ("practice", "exam", "methods", "complete"):
+            with self.subTest(profile=profile):
+                self.assertIn("Intelligent Learning & Retention System", pelajar.read_prompt(profile))
+        self.assertNotIn("# Optional module: Intelligent-Learning-Retention", pelajar.read_prompt("core"))
+
+    def test_intelligent_learning_retention_covers_operational_planning(self):
+        content = (ROOT / "instructions" / "intelligent-learning-retention.md").read_text(encoding="utf-8")
+        for phrase in ("Retrieval practice", "Adaptive review scheduling", "Review outcomes", "When to interleave", "Generate a usable schedule", "Progress and plan adjustment", "Copyable progress record", "Final quality check"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
+    def test_study_plan_commands_are_operationally_registered(self):
+        slash = (ROOT / "instructions" / "slash-command-execution.md").read_text(encoding="utf-8")
+        for command in ("/study-plan", "/review-plan", "/retention"):
+            with self.subTest(command=command):
+                self.assertIn(command, slash)
+        master = pelajar.MASTER.read_text(encoding="utf-8")
+        self.assertIn("Intelligent Learning & Retention System", master)
+
 if __name__ == "__main__":
     unittest.main()
