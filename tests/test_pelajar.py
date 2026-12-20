@@ -542,6 +542,13 @@ class PromptBuilderTests(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, content)
 
+    def test_manifest_preservation_policy_has_no_duplicate_adaptive_clause(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        policy = manifest["preservation_policy"]
+        clause = ("Apply adaptive-academic-intelligence.md to substantive answers when review, "
+                  "scientific reasoning, misconception repair, or learner-depth adaptation materially improves quality.")
+        self.assertEqual(policy.count(clause), 1)
+
     def test_core_profile_contains_universal_orchestration_without_optional_module_body(self):
         prompt = pelajar.read_prompt("core")
         self.assertIn("Universal Response Orchestration & Interaction Intelligence", prompt)
