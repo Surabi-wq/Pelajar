@@ -468,5 +468,33 @@ class PromptBuilderTests(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, content)
 
+
+    def test_adaptive_academic_intelligence_is_mandatory_for_every_profile(self):
+        for profile in pelajar.PROFILES:
+            with self.subTest(profile=profile):
+                prompt = pelajar.read_prompt(profile)
+                self.assertIn("# Mandatory module: Adaptive Academic Intelligence", prompt)
+
+    def test_adaptive_academic_intelligence_covers_review_and_learning_adaptation(self):
+        content = (ROOT / "instructions" / "adaptive-academic-intelligence.md").read_text(encoding="utf-8")
+        for phrase in ("Draft", "Challenge", "Test", "Revise", "Error severity", "Scientific and causal reasoning", "Misconception diagnosis and repair", "Adaptive knowledge depth", "Progressive disclosure", "Final release checklist"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
+    def test_adaptive_engine_preserves_tutor_sequence_and_existing_modules(self):
+        content = (ROOT / "instructions" / "adaptive-academic-intelligence.md").read_text(encoding="utf-8")
+        self.assertIn("exact five-step lesson sequence", content)
+        self.assertIn("learning-methods-engine.md", content)
+        self.assertIn("slash-command execution", content)
+        tutor = (ROOT / "instructions" / "personalized-tutor-profile.md").read_text(encoding="utf-8")
+        self.assertIn("Basic Definition", tutor)
+        self.assertIn("Understanding Check", tutor)
+
+    def test_adaptive_academic_intelligence_is_registered_in_manifest(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        module = next(item for item in manifest["modules"] if item["id"] == "adaptive-academic-intelligence")
+        self.assertEqual(module["path"], "instructions/adaptive-academic-intelligence.md")
+        self.assertIn("self-correction", " ".join(module["triggers"]).lower())
+
 if __name__ == "__main__":
     unittest.main()
