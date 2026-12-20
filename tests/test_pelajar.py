@@ -425,5 +425,35 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertEqual(item["path"], "instructions/visual-response-standard.md")
         self.assertIn("all AI modes and providers", item["triggers"])
 
+
+    def test_response_intelligence_is_mandatory_in_every_profile(self):
+        content = (ROOT / "instructions" / "response-intelligence-engine.md").read_text(encoding="utf-8")
+        for phrase in ("claim type", "Theory must explain", "Evidence state", "Reasoning integrity checks",
+                       "Quantitative, mathematical, and technical verification", "misconception", "Final answer quality gate",
+                       "does not replace or rewrite"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+        for profile in pelajar.PROFILES:
+            with self.subTest(profile=profile):
+                self.assertIn("# Mandatory module: Response Intelligence & Academic Reasoning", pelajar.read_prompt(profile))
+
+    def test_response_intelligence_is_registered_and_preserves_existing_modules(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        item = next(x for x in manifest["modules"] if x["id"] == "response-intelligence")
+        self.assertEqual(item["path"], "instructions/response-intelligence-engine.md")
+        self.assertIn("all substantive AI responses", item["triggers"])
+        master = pelajar.MASTER.read_text(encoding="utf-8")
+        self.assertIn("Response Intelligence & Academic Reasoning Engine", master)
+        self.assertIn("learning-methods-engine.md", master)
+        self.assertIn("personalized-tutor-profile.md", master)
+
+    def test_response_intelligence_preserves_exact_tutor_sequence(self):
+        content = (ROOT / "instructions" / "response-intelligence-engine.md").read_text(encoding="utf-8")
+        tutor = (ROOT / "instructions" / "personalized-tutor-profile.md").read_text(encoding="utf-8")
+        headings = ["STEP 1 — BASIC DEFINITION", "STEP 2 — EXAMPLE", "STEP 3 — SHORT ANALOGY",
+                    "STEP 4 — DETAILED THEORETICAL EXPLANATION", "STEP 5 — UNDERSTANDING CHECK"]
+        self.assertEqual([tutor.index(x) for x in headings], sorted(tutor.index(x) for x in headings))
+        self.assertIn("does not replace or rewrite", content)
+
 if __name__ == "__main__":
     unittest.main()
