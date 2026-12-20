@@ -28,6 +28,7 @@ class PromptBuilderTests(unittest.TestCase):
             "cross-model-answer-quality": "# Mandatory module: Cross-Model Answer Quality",
             "visual-response": "# Mandatory module: Visual Response & Communication Standard",
             "response-intelligence": "# Mandatory module: Response Intelligence & Academic Reasoning",
+            "knowledge-pathway-mastery": "# Mandatory module: Knowledge Pathway & Mastery Evidence",
         }
         for key in pelajar.MODULES:
             if key in mandatory_modules:
