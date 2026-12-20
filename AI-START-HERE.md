@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 3.0.0
+**Current version:** 3.1.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
@@ -25,6 +25,13 @@ For assignments, load only the Homework module. Answer all questions and subpart
 - Use portable Markdown and supported renderers; provide equivalent text fallbacks when rich rendering is unavailable.
 - Treat generated HTML, SVG, URLs, Mermaid, chart JSON, and code as untrusted; validate and sanitize in the application layer, and never execute arbitrary scripts.
 - This is a presentation layer: preserve all existing learning methods, tutor stages, slash commands, and source references.
+
+## Response Intelligence & Academic Reasoning (3.1.0)
+
+- Apply [response-intelligence-engine.md](instructions/response-intelligence-engine.md) to substantive answers to strengthen correctness, theoretical explanation, reasoning validity, evidence calibration, quantitative verification, and precise misconception repair.
+- Improve the answer's substance, not merely its formatting. Explain relevant principles and mechanisms, test assumptions and boundaries, and state uncertainty honestly.
+- This is a reasoning layer. Preserve the existing learning-method library, tutor's exact five stages, Deep Learning workflow, slash commands, homework rules, source mappings, and YouTube references.
+- The ten-scenario manual evaluation matrix is in `tests/response-intelligence-validation.md`; external provider tests are not claimed as completed by repository CI.
 
 ## Start here
 
