@@ -456,5 +456,17 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertEqual([tutor.index(x) for x in headings], sorted(tutor.index(x) for x in headings))
         self.assertIn("does not replace or rewrite", content)
 
+
+    def test_response_intelligence_validation_matrix_covers_subjects_and_rubric(self):
+        content = (ROOT / "tests" / "response-intelligence-validation.md").read_text(encoding="utf-8")
+        for scenario in ("RI-M1", "RI-M2", "RI-S1", "RI-S2", "RI-H1", "RI-L1", "RI-C1", "RI-E1", "RI-A1", "RI-D1"):
+            with self.subTest(scenario=scenario):
+                self.assertIn(scenario, content)
+        for phrase in ("Factual/domain correctness", "Theory and mechanism", "Reasoning validity",
+                       "Evidence and uncertainty", "Student comprehension", "Practical usefulness",
+                       "Not run across external AI providers"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
 if __name__ == "__main__":
     unittest.main()
