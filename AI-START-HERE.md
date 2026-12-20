@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 3.1.0
+**Current version:** 3.3.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
