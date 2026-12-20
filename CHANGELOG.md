@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.2.0] - Adaptive Academic Intelligence
+
+- Added a bounded draft-review-revise workflow for self-correction and release checks.
+- Added task-specific scientific and causal reasoning guidance.
+- Added evidence-based misconception diagnosis and repair.
+- Added progressive knowledge-depth adaptation and transfer-oriented feedback.
+- Registered the engine as mandatory in every generated prompt profile.
+- Added regression tests for mandatory packaging, manifest registration, and preservation of tutor workflows.
+
 ## [3.0.1] — Visual accessibility and responsive communication
 
 ### Added
