@@ -63,6 +63,20 @@
 
 # Changelog
 
+## [3.1.0] — Response Intelligence & Academic Reasoning
+
+### Added
+- Added a mandatory substantive answer-quality engine focused on correctness, theoretical depth, valid reasoning, evidence calibration, quantitative verification, and practical usefulness.
+- Added claim decomposition, discipline-sensitive evidence matching, premise/inference/counterexample/causality checks, and explicit uncertainty calibration.
+- Added student-oriented misconception diagnosis, prerequisite repair, worked-example guidance, and transfer-focused support without forcing a lesson template.
+- Added regression coverage for mandatory profile inclusion, manifest registration, and preservation of the tutor sequence and existing learning modules.
+- Integrated the canonical module into the master instruction, universal prompt, all exported profiles, module manifest, README, and complete instruction bundle.
+
+### Preservation and compatibility
+- The module strengthens response substance, not visual presentation; it does not replace existing learning methods, tutor stages, slash commands, homework rules, curated entries, source mappings, or YouTube references.
+- No runtime dependencies, APIs, persistent memory, or provider-specific features added.
+- Cross-model behavior remains bounded by each model's actual knowledge, reasoning capacity, context, and tools.
+
 ## [Unreleased] — AI repository discovery
 
 ### Added
