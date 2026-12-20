@@ -43,6 +43,7 @@ MODULES = {
     "response-intelligence": "response-intelligence-engine.md",
     "adaptive-academic-intelligence": "adaptive-academic-intelligence.md",
     "knowledge-pathway-mastery": "knowledge-pathway-mastery-engine.md",
+    "knowledge-pathway-mastery": "knowledge-pathway-mastery-engine.md",
     "intelligent-learning-retention": "intelligent-learning-retention.md",
 }
 PROFILES = {
