@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 3.3.0  
+**Version:** 3.4.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -229,3 +229,8 @@ The adaptive academic intelligence engine adds a bounded self-correction workflo
 ## Intelligent Learning & Retention System (3.3.0)
 
 Pelajar now operationalizes study planning and memory retention through `/study-plan`, `/review-plan`, and `/retention`. The module turns retrieval practice, spaced review, cumulative practice, feedback, interleaving, and transfer into feasible schedules that adapt to observed learner performance. Review intervals are flexible suggestions rather than universal guarantees; no persistent tracking or reminders are claimed without real support. See [the canonical module](instructions/intelligent-learning-retention.md).
+
+
+## Knowledge Pathway & Mastery Evidence (3.4.0)
+
+The 3.4.0 engine turns learning goals into prerequisite-aware pathways and observable competency criteria. It distinguishes required prerequisites from optional support and parallel concepts, builds low-stakes diagnostic checks, and calibrates progress labels to actual learner work, independence, prompting, and transfer. It introduces `/pathway`, `/prerequisites`, `/mastery-map`, and `/diagnostic`. Progress is explicitly provisional: no durable mastery or persistent analytics are claimed without sufficient evidence and real storage. See [the canonical module](instructions/knowledge-pathway-mastery-engine.md).
