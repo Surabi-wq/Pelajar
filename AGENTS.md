@@ -46,3 +46,8 @@ This repository is **Pelajar**, a provider-neutral, modular AI learning and tuto
 ## Repository maintenance
 
 For code or documentation changes, inspect the existing implementation first, make focused changes, preserve unrelated behavior, run the documented checks, and report exactly what was and was not tested. Do not fabricate test results, releases, or merge status.
+
+
+## Knowledge pathway and mastery evidence (3.4.0)
+
+When a request involves prerequisite mapping, a learning sequence, competency criteria, or a mastery diagnosis, load `instructions/knowledge-pathway-mastery-engine.md`. Recognize `/pathway`, `/prerequisites`, `/mastery-map`, and `/diagnostic`. Base progress judgments on observable evidence and distinguish unassessed knowledge from demonstrated gaps. Never claim persistent learner analytics or durable mastery without actual support.
