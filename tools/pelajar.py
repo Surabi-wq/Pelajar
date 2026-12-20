@@ -42,14 +42,15 @@ MODULES = {
     "visual-response": "visual-response-standard.md",
     "response-intelligence": "response-intelligence-engine.md",
     "adaptive-academic-intelligence": "adaptive-academic-intelligence.md",
+    "intelligent-learning-retention": "intelligent-learning-retention.md",
 }
 PROFILES = {
     "core": ["response-calibration", "universal-compatibility"],
     "tutor": ["response-calibration", "universal-compatibility", "notes", "tutor", "personalized-tutor", "teach-communication", "methods", "visual", "adaptive", "accuracy"],
-    "practice": ["response-calibration", "universal-compatibility", "flashcards", "quiz", "methods", "adaptive", "accuracy"],
-    "exam": ["response-calibration", "universal-compatibility", "notes", "tutor", "quiz", "exam", "methods", "visual", "accuracy"],
+    "practice": ["response-calibration", "universal-compatibility", "flashcards", "quiz", "methods", "adaptive", "accuracy", "intelligent-learning-retention"],
+    "exam": ["response-calibration", "universal-compatibility", "notes", "tutor", "quiz", "exam", "methods", "visual", "accuracy", "intelligent-learning-retention"],
     "homework": ["response-calibration", "universal-compatibility", "homework", "methods", "accuracy", "adaptive", "visual"],
-    "methods": ["response-calibration", "universal-compatibility", "methods", "adaptive", "accuracy"],
+    "methods": ["response-calibration", "universal-compatibility", "methods", "adaptive", "accuracy", "intelligent-learning-retention"],
     "personalized-tutor": ["response-calibration", "universal-compatibility", "tutor", "personalized-tutor", "teach-communication", "methods", "visual", "adaptive", "accuracy"],
     "deep-learning": ["response-calibration", "universal-compatibility", "tutor", "personalized-tutor", "teach-communication", "deep-learning", "methods", "visual", "adaptive", "accuracy"],
     "complete": list(MODULES),
