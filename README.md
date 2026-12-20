@@ -32,7 +32,7 @@ The new mandatory response-intelligence layer improves the substance of AI answe
 - More useful student feedback through precise misconception diagnosis, prerequisite repair, worked examples, and transfer support.
 - A final quality gate for correctness, completeness, grounding, theory, reasoning, comprehension, utility, and integrity.
 
-This module is mandatory in all exported prompt profiles. It supplements the existing learning-method catalogue, tutor's exact five-stage sequence, Deep Learning workflow, slash commands, homework rules, source mappings, and YouTube references. It does not guarantee that different AI models have identical underlying knowledge or capabilities.
+A ten-scenario cross-subject evaluation matrix and a six-dimension scoring rubric are provided in `tests/response-intelligence-validation.md`. These manual external-model scenarios are clearly distinguished from the automated repository checks. This module is mandatory in all exported prompt profiles. It supplements the existing learning-method catalogue, tutor's exact five-stage sequence, Deep Learning workflow, slash commands, homework rules, source mappings, and YouTube references. It does not guarantee that different AI models have identical underlying knowledge or capabilities.
 
 ## Homework Academic Answer Quality (2.4.0)
 
