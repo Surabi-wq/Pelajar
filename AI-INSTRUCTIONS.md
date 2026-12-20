@@ -2633,6 +2633,3 @@ Before sending a substantive answer, confirm:
 **Core rule:** Review the answer to find a real defect, repair it with evidence, and deliver the clearest justified result—not an endless loop of self-criticism.
 
 <!-- END SOURCE: instructions/adaptive-academic-intelligence.md -->
-
-
-<!-- END SOURCE: instructions/adaptive-academic-intelligence.md -->
