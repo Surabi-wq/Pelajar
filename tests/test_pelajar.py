@@ -27,6 +27,7 @@ class PromptBuilderTests(unittest.TestCase):
             "slash-command-execution": "# Mandatory module: Slash Command Execution",
             "cross-model-answer-quality": "# Mandatory module: Cross-Model Answer Quality",
             "visual-response": "# Mandatory module: Visual Response & Communication Standard",
+            "response-intelligence": "# Mandatory module: Response Intelligence & Academic Reasoning",
         }
         for key in pelajar.MODULES:
             if key in mandatory_modules:
@@ -428,7 +429,7 @@ class PromptBuilderTests(unittest.TestCase):
 
     def test_response_intelligence_is_mandatory_in_every_profile(self):
         content = (ROOT / "instructions" / "response-intelligence-engine.md").read_text(encoding="utf-8")
-        for phrase in ("claim type", "Theory must explain", "Evidence state", "Reasoning integrity checks",
+        for phrase in ("Claim type", "Theory must explain", "Evidence state", "Reasoning integrity checks",
                        "Quantitative, mathematical, and technical verification", "misconception", "Final answer quality gate",
                        "does not replace or rewrite"):
             with self.subTest(phrase=phrase):
