@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] — Manifest consistency
+
+### Fixed
+- Removed a duplicated adaptive-academic-intelligence instruction from the machine-readable preservation policy.
+- Added a regression test to prevent the same policy clause from being duplicated again.
+
+
 ## [3.4.0] — 2026-12-20
 
 ### Major addition — Universal Response Orchestration & Interaction Intelligence
