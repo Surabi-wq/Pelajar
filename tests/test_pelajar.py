@@ -487,8 +487,8 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertIn("learning-methods-engine.md", content)
         self.assertIn("slash-command execution", content)
         tutor = (ROOT / "instructions" / "personalized-tutor-profile.md").read_text(encoding="utf-8")
-        self.assertIn("Basic Definition", tutor)
-        self.assertIn("Understanding Check", tutor)
+        self.assertIn("STEP 1 — BASIC DEFINITION", tutor)
+        self.assertIn("STEP 5 — UNDERSTANDING CHECK", tutor)
 
     def test_adaptive_academic_intelligence_is_registered_in_manifest(self):
         manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
