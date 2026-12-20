@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.3.0] - Intelligent Learning & Retention System
+
+- Added an operational study and review planning engine.
+- Added `/study-plan`, `/review-plan`, and `/retention` commands.
+- Added adaptive review outcomes, retrieval practice, adjustable spacing, feedback, and transfer planning.
+- Integrated the module into practice, exam, and methods prompt profiles.
+- Added regression tests for manifest registration, profile packaging, and command routing.
+
 ## [3.2.0] - Adaptive Academic Intelligence
 
 - Added a bounded draft-review-revise workflow for self-correction and release checks.
