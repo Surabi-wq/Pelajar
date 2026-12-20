@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "instructions" / "master-learning-instruction.md"
-MANDATORY_QUALITY_MODULES = (("student-friendly-output.md", "Student-Friendly Output"), ("slash-command-execution.md", "Slash Command Execution"), ("cross-model-answer-quality.md", "Cross-Model Answer Quality"), ("visual-response-standard.md", "Visual Response & Communication Standard"), ("response-intelligence-engine.md", "Response Intelligence & Academic Reasoning"))
+MANDATORY_QUALITY_MODULES = (("student-friendly-output.md", "Student-Friendly Output"), ("slash-command-execution.md", "Slash Command Execution"), ("cross-model-answer-quality.md", "Cross-Model Answer Quality"), ("visual-response-standard.md", "Visual Response & Communication Standard"), ("response-intelligence-engine.md", "Response Intelligence & Academic Reasoning"), ("adaptive-academic-intelligence.md", "Adaptive Academic Intelligence"))
 ENTRYPOINTS = [ROOT / "AI-UNIVERSAL-PROMPT.md", ROOT / "AI-START-HERE.md", ROOT / "AI-MODULES.json", ROOT / "AI-INSTRUCTIONS.md", ROOT / "llms.txt"]
 MODULES = {
     "notes": "study-notes.md",
@@ -41,14 +41,16 @@ MODULES = {
     "cross-model-answer-quality": "cross-model-answer-quality.md",
     "visual-response": "visual-response-standard.md",
     "response-intelligence": "response-intelligence-engine.md",
+    "adaptive-academic-intelligence": "adaptive-academic-intelligence.md",
+    "intelligent-learning-retention": "intelligent-learning-retention.md",
 }
 PROFILES = {
     "core": ["response-calibration", "universal-compatibility"],
     "tutor": ["response-calibration", "universal-compatibility", "notes", "tutor", "personalized-tutor", "teach-communication", "methods", "visual", "adaptive", "accuracy"],
-    "practice": ["response-calibration", "universal-compatibility", "flashcards", "quiz", "methods", "adaptive", "accuracy"],
-    "exam": ["response-calibration", "universal-compatibility", "notes", "tutor", "quiz", "exam", "methods", "visual", "accuracy"],
+    "practice": ["response-calibration", "universal-compatibility", "flashcards", "quiz", "methods", "adaptive", "accuracy", "intelligent-learning-retention"],
+    "exam": ["response-calibration", "universal-compatibility", "notes", "tutor", "quiz", "exam", "methods", "visual", "accuracy", "intelligent-learning-retention"],
     "homework": ["response-calibration", "universal-compatibility", "homework", "methods", "accuracy", "adaptive", "visual"],
-    "methods": ["response-calibration", "universal-compatibility", "methods", "adaptive", "accuracy"],
+    "methods": ["response-calibration", "universal-compatibility", "methods", "adaptive", "accuracy", "intelligent-learning-retention"],
     "personalized-tutor": ["response-calibration", "universal-compatibility", "tutor", "personalized-tutor", "teach-communication", "methods", "visual", "adaptive", "accuracy"],
     "deep-learning": ["response-calibration", "universal-compatibility", "tutor", "personalized-tutor", "teach-communication", "deep-learning", "methods", "visual", "adaptive", "accuracy"],
     "complete": list(MODULES),
