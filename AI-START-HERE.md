@@ -146,3 +146,11 @@ Use `/study-plan` to build a realistic study plan, `/review-plan` to schedule re
 - Distinguish prerequisites from optional supporting concepts; show why important dependencies matter.
 - Judge progress from observable work, independence, prompting, and transfer—not from confidence or one correct answer. Mark missing evidence as not assessed.
 - Canonical module: [knowledge-pathway-mastery-engine.md](instructions/knowledge-pathway-mastery-engine.md).
+
+
+## Knowledge Pathway & Mastery Evidence (3.4.0)
+
+- Use `/pathway` to build a prerequisite-aware learning sequence, `/prerequisites` to map required foundations, `/mastery-map` to define competencies and evidence, and `/diagnostic` to create a low-stakes baseline check.
+- Distinguish prerequisites from optional supporting concepts; show why important dependencies matter.
+- Judge progress from observable work, independence, prompting, and transfer—not from confidence or one correct answer. Mark missing evidence as not assessed.
+- Canonical module: [knowledge-pathway-mastery-engine.md](instructions/knowledge-pathway-mastery-engine.md).
