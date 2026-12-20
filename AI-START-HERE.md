@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 3.1.0
+**Current version:** 3.3.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
@@ -128,3 +128,13 @@ Read source files fully when they are loaded. Report inaccessible files honestly
 **Repository:** https://github.com/Surabi-wq/Pelajar  
 **Complete bundle:** https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-INSTRUCTIONS.md  
 **Raw master:** https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/master-learning-instruction.md
+
+
+## Adaptive Academic Intelligence (3.2.0)
+
+Apply the adaptive academic intelligence engine to substantive responses when review and learning adaptation matter. It provides a bounded draft-challenge-test-revise workflow, scientific reasoning, misconception repair, and progressive depth. It supplements rather than replaces existing modules. See [instructions/adaptive-academic-intelligence.md](instructions/adaptive-academic-intelligence.md).
+
+
+## Intelligent Learning & Retention System (3.3.0)
+
+Use `/study-plan` to build a realistic study plan, `/review-plan` to schedule review based on actual recall, or `/retention` to apply retrieval and spacing strategies. Canonical module: [instructions/intelligent-learning-retention.md](instructions/intelligent-learning-retention.md).
