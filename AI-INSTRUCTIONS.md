@@ -1,6 +1,6 @@
 # PELAJAR — COMPLETE AI INSTRUCTION BUNDLE
 
-**Version:** 3.0.0
+**Version:** 3.3.0
 **Purpose:** Single-file entry point for AI services that cannot reliably traverse an entire GitHub repository.
 **Source repository:** https://github.com/Surabi-wq/Pelajar
 **Canonical source files:** The files listed below in `instructions/`. If this bundle and a canonical source file differ, prefer the latest canonical source file.
