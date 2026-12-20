@@ -234,3 +234,8 @@ Pelajar now operationalizes study planning and memory retention through `/study-
 ## Knowledge Pathway & Mastery Evidence (3.4.0)
 
 The 3.4.0 engine turns learning goals into prerequisite-aware pathways and observable competency criteria. It distinguishes required prerequisites from optional support and parallel concepts, builds low-stakes diagnostic checks, and calibrates progress labels to actual learner work, independence, prompting, and transfer. It introduces `/pathway`, `/prerequisites`, `/mastery-map`, and `/diagnostic`. Progress is explicitly provisional: no durable mastery or persistent analytics are claimed without sufficient evidence and real storage. See [the canonical module](instructions/knowledge-pathway-mastery-engine.md).
+
+
+## Knowledge Pathway & Mastery Evidence (3.4.0)
+
+The 3.4.0 engine turns learning goals into prerequisite-aware pathways and observable competency criteria. It distinguishes required prerequisites from optional support and parallel concepts, builds low-stakes diagnostic checks, and calibrates progress labels to actual learner work, independence, prompting, and transfer. It introduces `/pathway`, `/prerequisites`, `/mastery-map`, and `/diagnostic`. Progress is explicitly provisional: no durable mastery or persistent analytics are claimed without sufficient evidence and real storage. See [the canonical module](instructions/knowledge-pathway-mastery-engine.md).
