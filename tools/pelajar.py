@@ -42,7 +42,6 @@ MODULES = {
     "visual-response": "visual-response-standard.md",
     "response-intelligence": "response-intelligence-engine.md",
     "adaptive-academic-intelligence": "adaptive-academic-intelligence.md",
-    "adaptive-academic-intelligence": "adaptive-academic-intelligence.md",
 }
 PROFILES = {
     "core": ["response-calibration", "universal-compatibility"],
