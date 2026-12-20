@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.4.0] - Knowledge Pathway & Mastery Evidence
+
+- Added prerequisite-aware concept mapping and flexible learning sequences.
+- Added observable competency definitions and evidence criteria by learning objective.
+- Added low-stakes diagnostic baselines and transparent, provisional progress states.
+- Added `/pathway`, `/prerequisites`, `/mastery-map`, and `/diagnostic` command conventions.
+- Integrated the module into every generated prompt profile and the AI discovery entry points.
+- Added regression tests for registration, packaging, and evidence-calibration safeguards.
+
+
 ## [3.3.0] - Intelligent Learning & Retention System
 
 - Added an operational study and review planning engine.
