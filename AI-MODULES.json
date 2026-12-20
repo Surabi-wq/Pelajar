@@ -20,18 +20,6 @@
       "description": "Adaptive review workflow for draft-challenge-test-revise, error severity, scientific reasoning, misconception repair, progressive depth, and task-specific verification. Supplements response intelligence and preserves existing learning methods and tutor workflows."
     },
     {
-      "id": "adaptive-academic-intelligence",
-      "path": "instructions/adaptive-academic-intelligence.md",
-      "triggers": [
-        "all substantive responses requiring careful review",
-        "self-correction and answer revision",
-        "scientific and causal reasoning",
-        "misconception diagnosis and repair",
-        "adaptive depth and learning transfer"
-      ],
-      "description": "Adaptive review workflow for draft-challenge-test-revise, error severity, scientific reasoning, misconception repair, progressive depth, and task-specific verification. Supplements response intelligence and preserves all existing learning methods and tutor workflows."
-    },
-    {
       "id": "response-intelligence",
       "path": "instructions/response-intelligence-engine.md",
       "triggers": [
