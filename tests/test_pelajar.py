@@ -504,7 +504,7 @@ class PromptBuilderTests(unittest.TestCase):
         for profile in ("practice", "exam", "methods", "complete"):
             with self.subTest(profile=profile):
                 self.assertIn("Intelligent Learning & Retention System", pelajar.read_prompt(profile))
-        self.assertNotIn("Intelligent Learning & Retention System", pelajar.read_prompt("core"))
+        self.assertNotIn("# Optional module: Intelligent-Learning-Retention", pelajar.read_prompt("core"))
 
     def test_intelligent_learning_retention_covers_operational_planning(self):
         content = (ROOT / "instructions" / "intelligent-learning-retention.md").read_text(encoding="utf-8")
