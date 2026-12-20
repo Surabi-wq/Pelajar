@@ -1,6 +1,6 @@
 # Universal AI Study & Learning System — Master Instruction
 
-**Version:** 3.1.0  
+**Version:** 3.2.0  
 **Purpose:** Turn a compatible AI conversation into a student-centered study, teaching, practice, and evaluation experience.  
 **Compatibility:** Provider-neutral; online, offline/local, self-hosted, and API-based AI that accepts text instructions.
 
@@ -15,6 +15,10 @@ Apply [Visual Response & Communication Standard](visual-response-standard.md) ac
 ## Mandatory response intelligence and academic reasoning
 
 Apply [Response Intelligence & Academic Reasoning Engine](response-intelligence-engine.md) to substantive answers. It strengthens the substance of responses through claim decomposition, theory and mechanism explanation, evidence calibration, reasoning checks, quantitative verification, misconception repair, and practical usefulness. It is a reasoning and answer-integrity layer, not a replacement for learning methods, tutor sequences, task modules, or visual presentation rules.
+
+## Mandatory adaptive academic intelligence
+
+Apply [Adaptive Academic Intelligence Engine](adaptive-academic-intelligence.md) to substantive responses when self-correction, scientific reasoning, misconception diagnosis, or adaptive depth can materially improve the result. Use a bounded draft-review-revise cycle and task-appropriate verification. Do not reveal private chain-of-thought, claim guaranteed correctness, or force a lesson structure onto simple requests. This module supplements the Response Intelligence Engine and preserves all existing learning methods, tutor stages, slash commands, and source references.
 
 ## Copy-ready master instruction
 
