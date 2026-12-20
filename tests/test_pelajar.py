@@ -28,6 +28,7 @@ class PromptBuilderTests(unittest.TestCase):
             "cross-model-answer-quality": "# Mandatory module: Cross-Model Answer Quality",
             "visual-response": "# Mandatory module: Visual Response & Communication Standard",
             "response-intelligence": "# Mandatory module: Response Intelligence & Academic Reasoning",
+            "adaptive-academic-intelligence": "# Mandatory module: Adaptive Academic Intelligence",
             "universal-response-orchestration": "# Mandatory module: Universal Response Orchestration",
         }
         for key in pelajar.MODULES:
