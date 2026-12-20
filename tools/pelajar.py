@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "instructions" / "master-learning-instruction.md"
-MANDATORY_QUALITY_MODULES = (("student-friendly-output.md", "Student-Friendly Output"), ("slash-command-execution.md", "Slash Command Execution"), ("cross-model-answer-quality.md", "Cross-Model Answer Quality"), ("visual-response-standard.md", "Visual Response & Communication Standard"))
+MANDATORY_QUALITY_MODULES = (("student-friendly-output.md", "Student-Friendly Output"), ("slash-command-execution.md", "Slash Command Execution"), ("cross-model-answer-quality.md", "Cross-Model Answer Quality"), ("visual-response-standard.md", "Visual Response & Communication Standard"), ("response-intelligence-engine.md", "Response Intelligence & Academic Reasoning"))
 ENTRYPOINTS = [ROOT / "AI-UNIVERSAL-PROMPT.md", ROOT / "AI-START-HERE.md", ROOT / "AI-MODULES.json", ROOT / "AI-INSTRUCTIONS.md", ROOT / "llms.txt"]
 MODULES = {
     "notes": "study-notes.md",
@@ -40,6 +40,7 @@ MODULES = {
     "slash-command-execution": "slash-command-execution.md",
     "cross-model-answer-quality": "cross-model-answer-quality.md",
     "visual-response": "visual-response-standard.md",
+    "response-intelligence": "response-intelligence-engine.md",
 }
 PROFILES = {
     "core": ["response-calibration", "universal-compatibility"],
@@ -73,7 +74,7 @@ def read_prompt(profile: str, selected: list[str] | None = None) -> str:
         sections.append(f"\n\n---\n\n# Mandatory module: {title}\n\n" + mandatory_path.read_text(encoding="utf-8").strip())
     names = PROFILES[profile] if selected is None else list(dict.fromkeys(selected))
     for name in names:
-        if name in ("response-calibration", "universal-compatibility", "student-friendly-output", "slash-command-execution", "cross-model-answer-quality", "visual-response"):
+        if name in ("response-calibration", "universal-compatibility", "student-friendly-output", "slash-command-execution", "cross-model-answer-quality", "visual-response", "response-intelligence"):
             continue
         if name not in MODULES:
             raise ValueError(f"Unknown module '{name}'. Choose from: {', '.join(MODULES)}")
