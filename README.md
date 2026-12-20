@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 3.0.0  
+**Version:** 3.1.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -19,6 +19,20 @@ Ask the AI to read `AGENTS.md`, then follow its loading protocol. If it cannot r
 `https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AGENTS.md`
 
 The raw quick-start, module manifest, and complete bundle remain available below. This improves discovery for agents that support GitHub or URL retrieval; it cannot enable browsing in a host that has no external access.
+
+## Response Intelligence & Academic Reasoning (3.1.0)
+
+The new mandatory response-intelligence layer improves the substance of AI answers rather than only changing their presentation. It adds:
+
+- Question decomposition into central claims, subquestions, assumptions, and evidence requirements.
+- More rigorous theoretical explanations that connect foundations, principles, mechanisms, derivations, applications, and boundary conditions.
+- Evidence calibration that distinguishes verified facts, strong general knowledge, inference, estimates, disputed findings, and unknowns.
+- Reasoning checks for premises, logical validity, counterexamples, causality, confounding, measurement, and scope.
+- Verification of calculations, units, proofs, technical assumptions, edge cases, and claims about execution.
+- More useful student feedback through precise misconception diagnosis, prerequisite repair, worked examples, and transfer support.
+- A final quality gate for correctness, completeness, grounding, theory, reasoning, comprehension, utility, and integrity.
+
+This module is mandatory in all exported prompt profiles. It supplements the existing learning-method catalogue, tutor's exact five-stage sequence, Deep Learning workflow, slash commands, homework rules, source mappings, and YouTube references. It does not guarantee that different AI models have identical underlying knowledge or capabilities.
 
 ## Homework Academic Answer Quality (2.4.0)
 
