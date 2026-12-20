@@ -28,6 +28,8 @@ class PromptBuilderTests(unittest.TestCase):
             "cross-model-answer-quality": "# Mandatory module: Cross-Model Answer Quality",
             "visual-response": "# Mandatory module: Visual Response & Communication Standard",
             "response-intelligence": "# Mandatory module: Response Intelligence & Academic Reasoning",
+            "adaptive-academic-intelligence": "# Mandatory module: Adaptive Academic Intelligence",
+            "universal-response-orchestration": "# Mandatory module: Universal Response Orchestration",
         }
         for key in pelajar.MODULES:
             if key in mandatory_modules:
@@ -49,6 +51,7 @@ class PromptBuilderTests(unittest.TestCase):
                 self.assertIn("# Mandatory module: Slash Command Execution", prompt)
                 self.assertIn("# Mandatory module: Cross-Model Answer Quality", prompt)
                 self.assertIn("# Mandatory module: Visual Response & Communication Standard", prompt)
+                self.assertIn("# Mandatory module: Universal Response Orchestration", prompt)
 
     def test_response_calibration_is_mandatory_for_every_profile(self):
         for profile in pelajar.PROFILES:
@@ -519,6 +522,30 @@ class PromptBuilderTests(unittest.TestCase):
                 self.assertIn(command, slash)
         master = pelajar.MASTER.read_text(encoding="utf-8")
         self.assertIn("Intelligent Learning & Retention System", master)
+
+
+    def test_universal_response_orchestration_is_mandatory_for_every_profile(self):
+        for profile in pelajar.PROFILES:
+            with self.subTest(profile=profile):
+                prompt = pelajar.read_prompt(profile)
+                self.assertIn("# Mandatory module: Universal Response Orchestration", prompt)
+                self.assertIn("Intent-to-outcome compiler", prompt)
+                self.assertIn("Capability negotiation", prompt)
+
+    def test_orchestration_module_is_registered_and_preserves_learning_system(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["version"], "3.4.0")
+        module = next(item for item in manifest["modules"] if item["id"] == "universal-response-orchestration")
+        self.assertEqual(module["path"], "instructions/universal-response-orchestration.md")
+        content = (ROOT / "instructions" / "universal-response-orchestration.md").read_text(encoding="utf-8")
+        for phrase in ("Intent-to-outcome compiler", "Select a response strategy by task shape", "Adaptive response architecture", "Dynamic effort and context allocation", "Interaction intelligence", "Capability negotiation", "Preservation of Pelajar's learning system", "exact five-stage lesson sequence"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
+    def test_core_profile_contains_universal_orchestration_without_optional_module_body(self):
+        prompt = pelajar.read_prompt("core")
+        self.assertIn("Universal Response Orchestration & Interaction Intelligence", prompt)
+        self.assertNotIn("# Optional module: Universal-Response-Orchestration", prompt)
 
 if __name__ == "__main__":
     unittest.main()

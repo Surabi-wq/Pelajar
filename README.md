@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 3.3.0  
+**Version:** 3.4.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -69,6 +69,22 @@ Canonical module: [instructions/cross-model-answer-quality.md](instructions/cros
 A mandatory cross-cutting layer standardizes how all AI modes present answers: clear language, progressive structure, purposeful tables/diagrams/charts/equations, renderer-aware Markdown/Mermaid/LaTeX, and equivalent text fallbacks. It also defines data-integrity and application-layer security requirements for untrusted HTML, SVG, URLs, Mermaid, chart configurations, and code. It supplements existing modules and preserves the tutor sequence, learning-method library, slash commands, and source references.
 
 Canonical module: [instructions/visual-response-standard.md](instructions/visual-response-standard.md).
+
+## Universal Response Orchestration & Interaction Intelligence (3.4.0)
+
+Pelajar 3.4.0 adds a mandatory cross-provider execution layer. Instead of only standardizing answer quality, it standardizes how an AI turns a user's intent into an observable outcome:
+
+- Intent-to-outcome compilation: identifies the requested deliverable, constraints, audience, success test, and risk.
+- Task-shape routing: selects different execution strategies for direct answers, learning, troubleshooting, analysis, creative work, implementation, research, planning, external actions, and transformations.
+- Adaptive effort: allocates verification and context according to complexity, uncertainty, impact, and reversibility.
+- Interaction intelligence: treats corrections and feedback as updated requirements and changes the responsible process.
+- Capability negotiation: uses real host tools where available and provides honest fallbacks where not.
+- Completion evidence: distinguishes a finished artifact/action from a suggestion, attempt, or blocked operation.
+- Creative first-principles reasoning: encourages novel solutions while keeping hypotheses distinct from verified outcomes.
+
+This is a significant response-behavior upgrade, not a replacement learning system. The canonical learning-method catalogue, tutor's exact five-stage sequence, Deep Learning workflow, slash commands, source mappings, and YouTube references remain protected.
+
+Canonical module: [instructions/universal-response-orchestration.md](instructions/universal-response-orchestration.md).
 
 ## Project purpose
 

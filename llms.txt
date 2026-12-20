@@ -1,6 +1,6 @@
 # Pelajar
 
-> Current version: 3.3.0
+> Current version: 3.4.0
 
 > Provider-neutral, modular AI learning instruction framework. Start with the lightweight AI entry point and load canonical modules only when needed.
 
@@ -13,6 +13,7 @@
 - Student-friendly output standard: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/student-friendly-output.md
 - Visual response and communication standard: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/visual-response-standard.md
 - Response intelligence and academic reasoning engine: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/response-intelligence-engine.md
+- Universal response orchestration standard: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/universal-response-orchestration.md
 - Cross-model answer quality standard: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/cross-model-answer-quality.md
 - Universal compatibility rules: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/universal-compatibility.md
 - Quick start for AI agents: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-START-HERE.md

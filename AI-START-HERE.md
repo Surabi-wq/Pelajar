@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 3.3.0
+**Current version:** 3.4.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
@@ -32,6 +32,13 @@ For assignments, load only the Homework module. Answer all questions and subpart
 - Improve the answer's substance, not merely its formatting. Explain relevant principles and mechanisms, test assumptions and boundaries, and state uncertainty honestly.
 - This is a reasoning layer. Preserve the existing learning-method library, tutor's exact five stages, Deep Learning workflow, slash commands, homework rules, source mappings, and YouTube references.
 - The ten-scenario manual evaluation matrix is in `tests/response-intelligence-validation.md`; external provider tests are not claimed as completed by repository CI.
+
+## Universal Response Orchestration (3.4.0) — mandatory
+
+- Apply [Universal Response Orchestration & Interaction Intelligence](instructions/universal-response-orchestration.md) to every request.
+- Interpret the user's desired outcome and deliverable, route by task shape, adapt effort to complexity and risk, use available capabilities honestly, and verify completion.
+- Treat user corrections as updated requirements and change the responsible part of the process.
+- This is a response-execution standard, not a new learning-method catalogue. Preserve all existing methods, curated references, slash commands, and exact tutor stages.
 
 ## Start here
 

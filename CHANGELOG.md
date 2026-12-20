@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.4.0] — 2026-12-20
+
+### Major addition — Universal Response Orchestration & Interaction Intelligence
+- Added a mandatory provider-neutral execution layer for every user request: intent-to-outcome compilation, deliverable recognition, task-shape routing, adaptive effort, interaction feedback loops, capability negotiation, and evidence-based completion gates.
+- Standardized distinct execution strategies for factual answers, learning, procedures, analysis, creative work, coding/implementation, research, planning, external actions, and transformations.
+- Added first-principles creative reasoning while separating hypotheses, assumptions, verified facts, and completed actions.
+- Integrated the module into the master instruction, universal prompt, quick start, manifest, prompt packager, complete bundle, README, and regression tests.
+- Made the new orchestration module mandatory in every exported prompt profile, including the lightweight core profile.
+
+### Preservation and compatibility
+- Preserved all existing learning methods, curated entries, source mappings, YouTube references, slash commands, and exact five-stage tutor sequence.
+- No provider-specific API, runtime dependency, or unavailable tool capability is assumed.
+- Cross-provider consistency is defined as shared behavior standards and observable completion criteria, not identical model capabilities.
+
+### Validation boundary
+- Repository tests validate packaging, routing metadata, and preservation rules. Live behavior across external AI providers requires separate scenario-based evaluation and is not claimed by repository CI.
+
+
 ## [3.3.0] - Intelligent Learning & Retention System
 
 - Added an operational study and review planning engine.
