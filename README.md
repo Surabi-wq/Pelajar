@@ -219,3 +219,8 @@ Pelajar/
 - [Quick install](guides/quick-install.md)
 - [Validation results](tests/validation-results.md)
 - [Changelog](CHANGELOG.md)
+
+
+## Adaptive Academic Intelligence (3.2.0)
+
+The adaptive academic intelligence engine adds a bounded self-correction workflow (draft, challenge, test, revise, release check), task-specific scientific and causal reasoning, evidence-based misconception repair, progressive knowledge depth, and learner transfer checks. It complements the 3.1.0 response-intelligence layer and does not replace existing learning methods or the tutor's fixed lesson sequence. See [the canonical module](instructions/adaptive-academic-intelligence.md).
