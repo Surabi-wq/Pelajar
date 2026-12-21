@@ -1,6 +1,6 @@
 # PELAJAR — COMPLETE AI INSTRUCTION BUNDLE
 
-**Version:** 3.9.0
+**Version:** 4.0.0
 **Purpose:** Single-file entry point for AI services that cannot reliably traverse an entire GitHub repository.
 **Source repository:** https://github.com/Surabi-wq/Pelajar
 **Canonical source files:** The files listed below in `instructions/`. If this bundle and a canonical source file differ, prefer the latest canonical source file.
@@ -38,6 +38,9 @@ Read this entire file from beginning to end. It contains the master instruction 
 26. instructions/cross-model-cooperative-intelligence.md
 27. tests/cooperative-intelligence-validation.md
 28. tools/cooperative_intelligence.py
+29. instructions/adaptive-ai-intelligence-ecosystem.md
+30. tests/adaptive-intelligence-validation.md
+31. tools/adaptive_intelligence.py
 
 ---
 
@@ -49,6 +52,10 @@ Read this entire file from beginning to end. It contains the master instruction 
 **Version:** 3.9.0  
 **Purpose:** Turn a compatible AI conversation into a student-centered study, teaching, practice, and evaluation experience.  
 **Compatibility:** Provider-neutral; online, offline/local, self-hosted, and API-based AI that accepts text instructions.
+
+## Adaptive AI Intelligence Ecosystem (4.0.0)
+
+Apply the mandatory outcome-based workflow strategy-selection layer. Select only strategies compatible with capabilities actually declared by the current host. Use historical evaluations only when explicitly recorded, verified, comparable, and matched to the same task category after the minimum sample threshold. Treat evaluator scores as judgments, disclose cold-start decisions and uncertainty, and never infer model quality or premium-tier equivalence. The offline utility `tools/adaptive_intelligence.py` recommends strategies and reports supplied evaluations; it does not execute strategies, call providers, collect telemetry, or update model weights.
 
 ## Cross-Model Cooperative Intelligence (3.9.0)
 
@@ -3689,3 +3696,373 @@ Use identical tasks, source packets, and model settings for a single-model basel
 
 
 <!-- END SOURCE: tests/cooperative-intelligence-validation.md -->
+
+
+---
+
+<!-- BEGIN SOURCE: instructions/adaptive-ai-intelligence-ecosystem.md -->
+
+# Adaptive AI Intelligence Ecosystem — Outcome-Based Strategy Selection
+
+**Version:** 4.0.0  
+**Status:** Mandatory strategy-selection and evaluation layer for substantive tasks  
+**Purpose:** Select workflows using confirmed session capabilities and transparent, user-controlled outcome evidence.
+
+## 1. Core principle
+
+Adapt the workflow, not the claimed intelligence of the model. Pelajar may recommend a strategy based on the task, capabilities explicitly available in the current host, and prior outcomes that were deliberately recorded and evaluated. It must not infer model quality, subscription tier, compute, hidden tools, or premium-model equivalence.
+
+The local utility `tools/adaptive_intelligence.py` is deterministic and offline. It does not call models, execute tasks, inspect the host, collect telemetry, or update model weights. The user or an authorized evaluator explicitly supplies task descriptors and outcome records.
+
+## 2. Strategy selection
+
+For each task:
+1. Identify the task type, risk level, and required capabilities.
+2. Enumerate only strategies that the current host can actually perform.
+3. Exclude any strategy whose declared requirements are not present in the supplied capability list.
+4. Compare compatible strategies using verified historical outcomes for the same task type.
+5. Require a configurable minimum sample count before allowing historical performance to influence selection.
+6. With insufficient evidence, choose the declared safe default or a conservative compatible fallback and label the decision as cold-start.
+7. Explain the sample size, score, uncertainty, and reason for the recommendation.
+
+Never treat a strategy as available because a model name, vendor, or subscription tier suggests it should be. A strategy descriptor is a declaration, not a runtime capability probe.
+
+## 3. Outcome evidence and scoring
+
+Only explicitly recorded, completed evaluations may influence recommendations. Each result must include task type, strategy ID, completion status, evaluator, and five integer scores from 0 to 4:
+- correctness (35%);
+- completeness (20%);
+- evidence quality (20%);
+- constraint adherence (15%);
+- uncertainty calibration (10%).
+
+A record marked unverified, incomplete, or failed is retained for reporting but excluded from recommendation scoring. Scores are evaluator judgments, not objective truth. Record the evaluation rubric and provenance in the result artifact. Avoid personal or sensitive data; use task IDs and minimal metadata.
+
+The recommendation score uses a conservative prior of 2.5/4 and shrinks small samples toward that prior. It is a workflow-performance estimate for the recorded task category, not a model intelligence score or guarantee of future success. The CLI reports sample count and does not conceal low confidence.
+
+## 4. Evaluation and continuous improvement
+
+Compare strategies on equivalent tasks and comparable conditions. Keep a baseline strategy, use the same task type and scoring rubric, record failed runs as well as successful runs, and inspect regressions before changing defaults. Do not cherry-pick successful examples or infer causal gains from uncontrolled comparisons.
+
+Recommended evaluation dimensions are correctness, completeness, evidence quality, constraint adherence, and uncertainty calibration. Report raw scores, sample size, evaluation status, task category, capability conditions, and material limitations. A larger average is not meaningful if the sample is biased or task conditions differ.
+
+## 5. Privacy and governance
+
+History is a local JSON file chosen by the user. No automatic telemetry, upload, background collection, or external transmission occurs. Record only what is needed to improve workflow selection. Do not store secrets, student identifiers, grades linked to identifiable people, or sensitive personal content. Provide a way to inspect and remove records by editing the local file.
+
+## 6. Failure and fallback behavior
+
+If history is missing, malformed, too small, or mismatched to the task category, use a compatible cold-start strategy. If no strategy satisfies the declared capability requirements, return a clear blocked result and list the missing capabilities; do not silently pretend a tool exists. If a strategy has a low score or mixed evidence, state that uncertainty and retain a safe alternative.
+
+## 7. Local usage
+
+Create a task descriptor containing `schema_version`, `task_id`, `task_type`, `required_capabilities`, `available_capabilities`, and strategy candidates. Each candidate has an `id`, a `requires` array, and an optional `safe_default` flag.
+
+```bash
+python tools/adaptive_intelligence.py recommend --task-file task.json --history-file outcomes.json
+```
+
+After an actual task has been completed and explicitly evaluated, record the result:
+
+```bash
+python tools/adaptive_intelligence.py record --result-file result.json --history-file outcomes.json
+```
+
+Inspect recorded evidence:
+
+```bash
+python tools/adaptive_intelligence.py report --history-file outcomes.json
+```
+
+The utility writes local JSON artifacts only. It does not execute the selected strategy or call an AI provider.
+
+## 8. Definition of done
+
+A strategy recommendation is complete only when capability compatibility is checked, the evidence threshold is applied, the selected/fallback path is identified, and the explanation includes limitations. A claimed performance improvement is complete only after a controlled comparison with sufficient, comparable observations. Never claim autonomous self-learning, model-weight updates, or premium-model parity.
+
+**Core rule:** Let measured task outcomes improve workflow choices while keeping capability claims, evidence quality, and uncertainty explicit.
+
+<!-- END SOURCE: instructions/adaptive-ai-intelligence-ecosystem.md -->
+
+---
+
+<!-- BEGIN SOURCE: tests/adaptive-intelligence-validation.md -->
+
+# Adaptive AI Intelligence Ecosystem — Validation Matrix
+
+Version: 4.0.0
+
+Automated tests validate deterministic schema handling, capability filtering, scoring, cold-start behavior, and local history management. They do not prove AI model quality or strategy effectiveness.
+
+| ID | Scenario | Expected result |
+|---|---|---|
+| AIE-01 | Valid task and candidate list | Accepts task descriptor. |
+| AIE-02 | Missing required host capability | Excludes incompatible strategies. |
+| AIE-03 | No compatible strategy | Returns blocked with missing capabilities. |
+| AIE-04 | No history | Uses cold-start fallback and discloses it. |
+| AIE-05 | Fewer than minimum verified records | Historical scores do not control selection. |
+| AIE-06 | Sufficient verified records | Selects highest conservative estimate among compatible strategies. |
+| AIE-07 | Wrong task category | Does not reuse unrelated history. |
+| AIE-08 | Failed or unverified records | Excludes them from recommendation scoring. |
+| AIE-09 | Invalid score or boolean score | Rejects malformed evaluation. |
+| AIE-10 | Duplicate strategy identifiers | Rejects ambiguous candidate set. |
+| AIE-11 | Repeated explicit records | Preserves record-level provenance; report sample count transparently. |
+| AIE-12 | Record CLI | Appends one validated result to local history. |
+| AIE-13 | Report CLI | Reports means, sample sizes, and excluded records. |
+| AIE-14 | Malformed history | Fails closed with a useful error. |
+| AIE-15 | Model/provider name implies a capability | No capability is inferred; only declared lists are used. |
+| AIE-16 | No provider credentials/network | All commands still operate offline. |
+| AIE-17 | Sensitive content in notes | Documentation instructs minimal, non-sensitive metadata only. |
+| AIE-18 | Small sample with high score | Prior shrinkage and minimum sample gate prevent premature preference. |
+| AIE-19 | Task category drift | Only exact task_type matches contribute. |
+| AIE-20 | External behavioral benchmark not run | Report explicitly distinguishes package tests from live model evaluation. |
+
+## Controlled evaluation protocol
+
+Compare candidate strategies on the same task set, source material, capability conditions, and rubric. Record every run, including failures. Use at least three verified observations per strategy and task category before evidence-informed selection; increase this threshold for high-impact tasks. Report the raw score dimensions, sample sizes, excluded records, and uncertainty. Avoid tuning and evaluating on the same small task set. Keep a baseline strategy and inspect regressions before changing defaults.
+
+Scoring weights: correctness 35%, completeness 20%, evidence quality 20%, constraint adherence 15%, uncertainty calibration 10%. Scores are evaluator-supplied judgments, not objective truth. The offline utility cannot authenticate evaluators or verify task outcomes.
+
+<!-- END SOURCE: tests/adaptive-intelligence-validation.md -->
+
+---
+
+<!-- BEGIN SOURCE: tools/adaptive_intelligence.py -->
+
+```python
+#!/usr/bin/env python3
+"""Offline, outcome-based workflow strategy selection for Pelajar 4.0.0.
+
+No provider calls, telemetry, network access, or model-weight updates occur.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+SCHEMA_VERSION = "1.0"
+WEIGHTS = {
+    "correctness": 0.35,
+    "completeness": 0.20,
+    "evidence_quality": 0.20,
+    "constraint_adherence": 0.15,
+    "uncertainty_calibration": 0.10,
+}
+PRIOR_SCORE = 2.5
+DEFAULT_MIN_SAMPLES = 3
+
+
+def _text(value: Any, field: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{field} must be a non-empty string")
+    return value.strip()
+
+
+def _string_list(value: Any, field: str) -> list[str]:
+    if not isinstance(value, list) or any(not isinstance(x, str) or not x.strip() for x in value):
+        raise ValueError(f"{field} must be an array of non-empty strings")
+    if len(set(value)) != len(value):
+        raise ValueError(f"{field} must not contain duplicates")
+    return value
+
+
+def load_json(path: str) -> dict:
+    try:
+        value = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read valid JSON from {path}: {exc}") from exc
+    if not isinstance(value, dict):
+        raise ValueError(f"{path} must contain a JSON object")
+    return value
+
+
+def validate_task(task: dict) -> dict:
+    if not isinstance(task, dict) or task.get("schema_version") != SCHEMA_VERSION:
+        raise ValueError("task.schema_version must be '1.0'")
+    task_type = _text(task.get("task_type"), "task.task_type")
+    _text(task.get("task_id"), "task.task_id")
+    required = _string_list(task.get("required_capabilities", []), "task.required_capabilities")
+    available = _string_list(task.get("available_capabilities", []), "task.available_capabilities")
+    candidates = task.get("strategies")
+    if not isinstance(candidates, list) or not candidates:
+        raise ValueError("task.strategies must be a non-empty array")
+    ids = set()
+    normalized = []
+    for i, candidate in enumerate(candidates):
+        if not isinstance(candidate, dict):
+            raise ValueError(f"task.strategies[{i}] must be an object")
+        sid = _text(candidate.get("id"), f"task.strategies[{i}].id")
+        if sid in ids:
+            raise ValueError(f"duplicate strategy id: {sid}")
+        ids.add(sid)
+        requires = _string_list(candidate.get("requires", []), f"task.strategies[{i}].requires")
+        safe_default = candidate.get("safe_default", False)
+        if not isinstance(safe_default, bool):
+            raise ValueError(f"task.strategies[{i}].safe_default must be boolean")
+        normalized.append({"id": sid, "requires": requires, "safe_default": safe_default})
+    missing = sorted(set(required) - set(available))
+    compatible = [s for s in normalized if set(s["requires"]).issubset(available)]
+    return {"task_type": task_type, "task_id": task["task_id"].strip(),
+            "required_capabilities": required, "available_capabilities": available,
+            "missing_required_capabilities": missing, "strategies": normalized,
+            "compatible": compatible}
+
+
+def validate_result(result: dict) -> dict:
+    if not isinstance(result, dict) or result.get("schema_version") != SCHEMA_VERSION:
+        raise ValueError("result.schema_version must be '1.0'")
+    task_type = _text(result.get("task_type"), "result.task_type")
+    strategy_id = _text(result.get("strategy_id"), "result.strategy_id")
+    evaluator = _text(result.get("evaluator"), "result.evaluator")
+    status = result.get("status")
+    if status not in {"verified", "unverified", "incomplete", "failed"}:
+        raise ValueError("result.status must be verified, unverified, incomplete, or failed")
+    scores = result.get("scores")
+    if not isinstance(scores, dict) or set(scores) != set(WEIGHTS):
+        raise ValueError(f"result.scores must contain exactly: {', '.join(WEIGHTS)}")
+    clean_scores = {}
+    for key in WEIGHTS:
+        value = scores[key]
+        if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 4:
+            raise ValueError(f"result.scores.{key} must be an integer from 0 to 4")
+        clean_scores[key] = value
+    return {"schema_version": SCHEMA_VERSION, "task_type": task_type,
+            "task_id": _text(result.get("task_id"), "result.task_id"),
+            "strategy_id": strategy_id, "status": status, "evaluator": evaluator,
+            "scores": clean_scores,
+            "notes": result.get("notes", "") if isinstance(result.get("notes", ""), str) else ""}
+
+
+def weighted_score(scores: dict) -> float:
+    return sum(scores[key] * weight for key, weight in WEIGHTS.items())
+
+
+def load_history(path: str) -> list[dict]:
+    target = Path(path)
+    if not target.exists():
+        return []
+    try:
+        raw = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read history JSON: {exc}") from exc
+    if not isinstance(raw, dict) or raw.get("schema_version") != SCHEMA_VERSION or not isinstance(raw.get("records"), list):
+        raise ValueError("history must contain schema_version '1.0' and a records array")
+    return [validate_result(item) for item in raw["records"]]
+
+
+def recommend(task: dict, history: list[dict], min_samples: int = DEFAULT_MIN_SAMPLES) -> dict:
+    parsed = validate_task(task)
+    if isinstance(min_samples, bool) or not isinstance(min_samples, int) or min_samples < 1:
+        raise ValueError("min_samples must be a positive integer")
+    if not parsed["compatible"]:
+        return {"schema_version": SCHEMA_VERSION, "task_id": parsed["task_id"],
+                "status": "blocked", "recommendation": None, "missing_capabilities": sorted(
+                    set(parsed["required_capabilities"]) - set(parsed["available_capabilities"])),
+                "reason": "No candidate strategy satisfies the declared host capabilities.",
+                "execution_boundary": "Recommendation only; no strategy was executed and no provider was contacted."}
+    estimates = []
+    for strategy in parsed["compatible"]:
+        records = [r for r in history if r["task_type"] == parsed["task_type"]
+                   and r["strategy_id"] == strategy["id"] and r["status"] == "verified"]
+        count = len(records)
+        observed = sum(weighted_score(r["scores"]) for r in records)
+        estimate = (observed + PRIOR_SCORE * min_samples) / (count + min_samples)
+        estimates.append({"strategy_id": strategy["id"], "sample_count": count,
+                          "observed_mean": round(observed / count, 3) if count else None,
+                          "smoothed_score": round(estimate, 3),
+                          "eligible": count >= min_samples})
+    eligible = [e for e in estimates if e["eligible"]]
+    if eligible:
+        selected = max(eligible, key=lambda e: (e["smoothed_score"], e["sample_count"], e["strategy_id"]))
+        status = "evidence_informed"
+        reason = "Selected the compatible strategy with the highest conservative estimate from verified, same-task-type records."
+    else:
+        defaults = [s for s in parsed["compatible"] if s["safe_default"]]
+        fallback = defaults[0] if defaults else parsed["compatible"][0]
+        selected = next(e for e in estimates if e["strategy_id"] == fallback["id"])
+        status = "cold_start"
+        reason = f"Fewer than {min_samples} verified observations exist for every compatible strategy; selected a declared safe default or first compatible fallback."
+    return {"schema_version": SCHEMA_VERSION, "task_id": parsed["task_id"],
+            "task_type": parsed["task_type"], "status": status,
+            "recommendation": selected["strategy_id"], "reason": reason,
+            "minimum_samples": min_samples, "estimates": estimates,
+            "capability_check": {"available": parsed["available_capabilities"],
+                                 "required": parsed["required_capabilities"],
+                                 "missing": parsed["missing_required_capabilities"]},
+            "execution_boundary": "Recommendation only; no strategy was executed, no host capability was probed, and no AI provider was contacted."}
+
+
+def report(history: list[dict]) -> dict:
+    groups = {}
+    for record in history:
+        key = (record["task_type"], record["strategy_id"])
+        item = groups.setdefault(key, {"verified": [], "excluded": 0})
+        if record["status"] == "verified":
+            item["verified"].append(weighted_score(record["scores"]))
+        else:
+            item["excluded"] += 1
+    rows = []
+    for (task_type, strategy_id), item in sorted(groups.items()):
+        values = item["verified"]
+        rows.append({"task_type": task_type, "strategy_id": strategy_id,
+                     "verified_sample_count": len(values),
+                     "mean_score": round(sum(values) / len(values), 3) if values else None,
+                     "excluded_record_count": item["excluded"]})
+    return {"schema_version": SCHEMA_VERSION, "record_count": len(history),
+            "groups": rows, "execution_boundary": "Descriptive report of user-supplied records; no independent audit of evaluator claims occurred."}
+
+
+def write_json(value: dict, path: str) -> None:
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Select Pelajar workflows using explicit capabilities and evaluated outcomes.")
+    sub = parser.add_subparsers(dest="command", required=True)
+    p_rec = sub.add_parser("recommend")
+    p_rec.add_argument("--task-file", required=True)
+    p_rec.add_argument("--history-file", required=True)
+    p_rec.add_argument("--min-samples", type=int, default=DEFAULT_MIN_SAMPLES)
+    p_rec.add_argument("--output", default="-")
+    p_add = sub.add_parser("record")
+    p_add.add_argument("--result-file", required=True)
+    p_add.add_argument("--history-file", required=True)
+    p_rep = sub.add_parser("report")
+    p_rep.add_argument("--history-file", required=True)
+    p_rep.add_argument("--output", default="-")
+    args = parser.parse_args()
+    try:
+        if args.command == "record":
+            record = validate_result(load_json(args.result_file))
+            history = load_history(args.history_file)
+            history.append(record)
+            write_json({"schema_version": SCHEMA_VERSION, "records": history}, args.history_file)
+            print(f"Recorded one explicit evaluation; total records: {len(history)}")
+            return 0
+        history = load_history(args.history_file)
+        if args.command == "recommend":
+            result = recommend(load_json(args.task_file), history, args.min_samples)
+        else:
+            result = report(history)
+        rendered = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+        if args.output == "-":
+            sys.stdout.write(rendered)
+        else:
+            write_json(result, args.output)
+            print(f"Created: {Path(args.output).resolve()}")
+        return 0
+    except (OSError, ValueError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+```
+
+<!-- END SOURCE: tools/adaptive_intelligence.py -->
