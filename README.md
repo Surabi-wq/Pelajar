@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 3.9.0  
+**Version:** 4.0.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -28,6 +28,12 @@ For constrained models, the standard adds practical safeguards for task decompos
 
 Canonical standard: [instructions/cross-model-answer-quality.md](instructions/cross-model-answer-quality.md).  
 Evaluation matrix: [tests/cross-model-capability-validation.md](tests/cross-model-capability-validation.md). Automated CI checks repository packaging; real behavioral gains require controlled tests on the target AI providers.
+
+## Adaptive AI Intelligence Ecosystem (4.0.0)
+
+Pelajar 4.0.0 adds outcome-based workflow strategy selection. It filters strategies against explicitly declared host capabilities, learns only from user-recorded verified evaluations, applies a minimum sample threshold and conservative prior, and reports why a strategy was recommended. The offline utility `tools/adaptive_intelligence.py` supports `recommend`, `record`, and `report`; it does not call providers, collect telemetry, or modify model weights.
+
+Canonical standard: [instructions/adaptive-ai-intelligence-ecosystem.md](instructions/adaptive-ai-intelligence-ecosystem.md). Validation matrix: [tests/adaptive-intelligence-validation.md](tests/adaptive-intelligence-validation.md).
 
 ## Cross-Model Cooperative Intelligence (3.9.0)
 
