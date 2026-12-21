@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 3.8.0  
+**Version:** 3.9.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -28,6 +28,12 @@ For constrained models, the standard adds practical safeguards for task decompos
 
 Canonical standard: [instructions/cross-model-answer-quality.md](instructions/cross-model-answer-quality.md).  
 Evaluation matrix: [tests/cross-model-capability-validation.md](tests/cross-model-capability-validation.md). Automated CI checks repository packaging; real behavioral gains require controlled tests on the target AI providers.
+
+## Cross-Model Cooperative Intelligence (3.9.0)
+
+Pelajar 3.9.0 adds a provider-neutral collaboration protocol for hosts that can genuinely invoke multiple AI participants. It defines blind independent solvers, specialist verification and criticism, structured handoffs, claim-level conflict detection, and evidence-aware synthesis. The standard-library utility `tools/cooperative_intelligence.py` prepares portable role packets and reconciles declared response metadata offline; it does not invoke models, authenticate sources, or prove claims.
+
+Canonical module: [instructions/cross-model-cooperative-intelligence.md](instructions/cross-model-cooperative-intelligence.md). Validation matrix: [tests/cooperative-intelligence-validation.md](tests/cooperative-intelligence-validation.md).
 
 ## AI Compatibility Runtime (3.8.0)
 
