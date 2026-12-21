@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.6.0] — 2026-12-21
+
+### Major upgrade — Cross-Model Capability-Adaptive Intelligence
+- Upgraded the canonical cross-model answer-quality standard with task-specific capability assessment, adaptive effort, reasoning-method selection, context-safe decomposition, evidence/tool fallbacks, and a bounded independent review gate.
+- Defined one observable quality contract across model generations and tiers without implying that prompts add compute, model weights, context capacity, tools, or premium-model equivalence.
+- Added safeguards for long-context processing, traceable section synthesis, partial completion when one subtask is blocked, and task-appropriate verification.
+- Integrated the updated standard into the master instruction, universal prompt, quick start, module manifest, complete bundle, agent guidance, README, and tests.
+- Added an 18-scenario manual evaluation matrix and an eight-dimension rubric for within-model and across-provider comparisons.
+
+### Validation boundary
+- Automated CI validates package integrity and regression tests; it cannot prove external model behavioral improvements or equivalence to premium models.
+- Cross-provider performance claims require controlled, reproducible runs of the manual evaluation matrix.
+
 ## [3.5.0] — 2026-12-21
 
 ### Major upgrade — Accuracy-First Homework Engine
