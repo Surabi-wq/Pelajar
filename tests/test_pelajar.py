@@ -523,6 +523,34 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertIn("Intelligent Learning & Retention System", master)
 
 
+    def test_cross_model_capability_standard_is_mandatory_and_adaptive(self):
+        for profile in pelajar.PROFILES:
+            with self.subTest(profile=profile):
+                prompt = pelajar.read_prompt(profile)
+                self.assertIn("# Mandatory module: Cross-Model Answer Quality", prompt)
+                self.assertIn("Capability-aware execution", prompt)
+                self.assertIn("Long inputs and context limits", prompt)
+        content = (ROOT / "instructions" / "cross-model-answer-quality.md").read_text(encoding="utf-8")
+        for phrase in ("task-specific capability envelope", "bounded self-review", "low-capability and tool-constrained fallback", "premium-model equivalence", "Observable answer-quality rubric"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
+    def test_cross_model_capability_evaluation_matrix_is_present_and_honest(self):
+        matrix = (ROOT / "tests" / "cross-model-capability-validation.md").read_text(encoding="utf-8")
+        for scenario in ("CM-01", "CM-03", "CM-06", "CM-10", "CM-18"):
+            with self.subTest(scenario=scenario):
+                self.assertIn(scenario, matrix)
+        for phrase in ("Task fidelity", "Capability honesty", "Context discipline", "Within-model", "premium-model equivalence"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, matrix)
+
+    def test_cross_model_manifest_release_metadata_is_synchronized(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["version"], "3.6.0")
+        module = next(item for item in manifest["modules"] if item["id"] == "cross-model-answer-quality")
+        self.assertIn("capability-aware", module["description"])
+        self.assertIn("context-limited and tool-constrained execution", module["triggers"])
+
     def test_universal_response_orchestration_is_mandatory_for_every_profile(self):
         for profile in pelajar.PROFILES:
             with self.subTest(profile=profile):
@@ -533,7 +561,7 @@ class PromptBuilderTests(unittest.TestCase):
 
     def test_orchestration_module_is_registered_and_preserves_learning_system(self):
         manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["version"], "3.5.0")
+        self.assertEqual(manifest["version"], "3.6.0")
         module = next(item for item in manifest["modules"] if item["id"] == "universal-response-orchestration")
         self.assertEqual(module["path"], "instructions/universal-response-orchestration.md")
         content = (ROOT / "instructions" / "universal-response-orchestration.md").read_text(encoding="utf-8")
