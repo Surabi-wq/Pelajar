@@ -551,7 +551,7 @@ class PromptBuilderTests(unittest.TestCase):
 
     def test_cross_model_manifest_release_metadata_is_synchronized(self):
         manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["version"], "3.7.0")
+        self.assertEqual(manifest["version"], "3.8.0")
         module = next(item for item in manifest["modules"] if item["id"] == "cross-model-answer-quality")
         self.assertIn("capability-aware", module["description"])
         self.assertIn("context-limited and tool-constrained execution", module["triggers"])
@@ -697,9 +697,6 @@ class PromptBuilderTests(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, content)
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class CompatibilityRuntimeTests(unittest.TestCase):
     def setUp(self):
@@ -742,3 +739,7 @@ class CompatibilityRuntimeTests(unittest.TestCase):
         for profile in pelajar.PROFILES:
             with self.subTest(profile=profile):
                 self.assertIn("# Mandatory module: AI Compatibility Runtime", pelajar.read_prompt(profile))
+
+
+if __name__ == "__main__":
+    unittest.main()
