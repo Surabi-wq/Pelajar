@@ -31,7 +31,7 @@ Evaluation matrix: [tests/cross-model-capability-validation.md](tests/cross-mode
 
 ## Adaptive AI Intelligence Ecosystem (4.0.0)
 
-Pelajar 4.0.0 adds outcome-based workflow strategy selection. It filters strategies against explicitly declared host capabilities, learns only from user-recorded verified evaluations, applies a minimum sample threshold and conservative prior, and reports why a strategy was recommended. The offline utility `tools/adaptive_intelligence.py` supports `recommend`, `record`, and `report`; it does not call providers, collect telemetry, or modify model weights.
+Pelajar 4.0.0 adds outcome-based workflow strategy selection. It filters strategies against explicitly declared host capabilities, learns only from user-recorded verified evaluations, applies risk-adjusted sample thresholds and a conservative prior, and reports why a strategy was recommended. The offline utility `tools/adaptive_intelligence.py` supports `recommend`, `record`, and `report`; it does not call providers, collect telemetry, or modify model weights.
 
 Canonical standard: [instructions/adaptive-ai-intelligence-ecosystem.md](instructions/adaptive-ai-intelligence-ecosystem.md). Validation matrix: [tests/adaptive-intelligence-validation.md](tests/adaptive-intelligence-validation.md).
 
