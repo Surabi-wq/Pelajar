@@ -1,6 +1,6 @@
 # Pelajar
 
-> Current version: 3.7.0
+> Current version: 3.9.0
 
 > Provider-neutral, modular AI learning instruction framework. Start with the lightweight AI entry point and load canonical modules only when needed.
 
@@ -34,6 +34,14 @@ If only one prompt can be supplied, use AI-UNIVERSAL-PROMPT.md. Otherwise read A
 ## Capability-adaptive cross-model intelligence (3.6.0)
 
 All models follow one observable quality contract while adapting task decomposition, reasoning method, context management, evidence access, verification, and fallback to capabilities actually available in the current session. Constrained models prioritize all required parts, essential evidence and working, context traceability, and the highest-risk check. The prompt cannot add model weights, compute, context length, tools, or premium-model equivalence. Canonical standard: instructions/cross-model-answer-quality.md. Manual evaluation: tests/cross-model-capability-validation.md.
+
+## Cross-Model Cooperative Intelligence (3.9.0)
+
+Canonical module: instructions/cross-model-cooperative-intelligence.md. Offline utility: tools/cooperative_intelligence.py. Validation matrix: tests/cooperative-intelligence-validation.md. This protocol uses actual model participants when available and never equates majority vote with truth.
+
+## AI Compatibility Runtime (3.8.0)
+
+Canonical module: instructions/ai-compatibility-runtime.md. Offline resolver: tools/compatibility_runtime.py. Validation matrix: tests/compatibility-runtime-validation.md. The resolver recommends workflows from explicitly declared host capabilities; it does not contact providers or execute tasks.
 
 ## Legacy-model Capability Bridge (3.7.0)
 

@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 3.7.0  
+**Version:** 3.9.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -28,6 +28,18 @@ For constrained models, the standard adds practical safeguards for task decompos
 
 Canonical standard: [instructions/cross-model-answer-quality.md](instructions/cross-model-answer-quality.md).  
 Evaluation matrix: [tests/cross-model-capability-validation.md](tests/cross-model-capability-validation.md). Automated CI checks repository packaging; real behavioral gains require controlled tests on the target AI providers.
+
+## Cross-Model Cooperative Intelligence (3.9.0)
+
+Pelajar 3.9.0 adds a provider-neutral collaboration protocol for hosts that can genuinely invoke multiple AI participants. It defines blind independent solvers, specialist verification and criticism, structured handoffs, claim-level conflict detection, and evidence-aware synthesis. The standard-library utility `tools/cooperative_intelligence.py` prepares portable role packets and reconciles declared response metadata offline; it does not invoke models, authenticate sources, or prove claims.
+
+Canonical module: [instructions/cross-model-cooperative-intelligence.md](instructions/cross-model-cooperative-intelligence.md). Validation matrix: [tests/cooperative-intelligence-validation.md](tests/cooperative-intelligence-validation.md).
+
+## AI Compatibility Runtime (3.8.0)
+
+Pelajar 3.8.0 adds explicit capability negotiation. It distinguishes model capability from host capability, refuses to infer browsing, files, code execution, modalities, context limits, or multi-turn support from model/provider labels, and selects realistic workflows with honest fallbacks. The offline standard-library resolver at `tools/compatibility_runtime.py` validates runtime/task JSON and emits a machine-readable strategy recommendation. It does not probe providers, execute tasks, or upgrade model capabilities.
+
+Canonical module: [instructions/ai-compatibility-runtime.md](instructions/ai-compatibility-runtime.md). Validation matrix: [tests/compatibility-runtime-validation.md](tests/compatibility-runtime-validation.md).
 
 ## Legacy-Model Capability Bridge (3.7.0)
 

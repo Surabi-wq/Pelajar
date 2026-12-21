@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 3.7.0
+**Current version:** 3.9.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
@@ -14,6 +14,14 @@ For every assignment, load [homework-mode.md](instructions/homework-mode.md). Co
 ## Capability-adaptive quality across AI models (3.6.0)
 
 Apply [Cross-Model Capability-Adaptive Intelligence Standard](instructions/cross-model-answer-quality.md) to every request. All models follow the same observable quality contract, while execution adapts to their actual session capabilities: context, task complexity, evidence access, file/modality support, execution tools, and output format. For constrained models, decompose long tasks, preserve a compact ledger of required parts and verified facts, complete all answerable items, and verify the highest-risk result before optional elaboration. This improves process consistency, not raw model intelligence or premium-tier equivalence. Evaluate behavior with [the 18-scenario cross-model matrix](tests/cross-model-capability-validation.md); repository CI does not substitute for real provider testing.
+
+## Cross-Model Cooperative Intelligence (3.9.0)
+
+For complex or consequential work when multiple AI participants are actually available, apply [Cross-Model Cooperative Intelligence](instructions/cross-model-cooperative-intelligence.md). Keep independent solvers blind to each other's drafts, use specialist verification and criticism, and reconcile claims using evidence rather than majority vote. The offline utility `tools/cooperative_intelligence.py` prepares role packets and reconciles supplied responses; it does not call models or verify sources. See [the 20-scenario validation matrix](tests/cooperative-intelligence-validation.md).
+
+## AI Compatibility Runtime (3.8.0)
+
+Apply [AI Compatibility Runtime](instructions/ai-compatibility-runtime.md) to negotiate actual host capabilities before choosing a workflow. Do not infer tools, modalities, context limits, or multi-turn support from provider/model labels. The optional offline resolver is `tools/compatibility_runtime.py`; it validates JSON descriptors and recommends a strategy with fallbacks but does not contact providers or execute tasks. See [the 18-scenario validation matrix](tests/compatibility-runtime-validation.md).
 
 ## Legacy-model Capability Bridge (3.7.0)
 

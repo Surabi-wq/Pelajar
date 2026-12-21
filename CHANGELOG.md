@@ -1,3 +1,22 @@
+## [3.9.0] — 2026-12-21
+
+### Major upgrade — Cross-Model Cooperative Intelligence
+- Added a provider-neutral protocol for blind independent solving, specialist verification, skeptical critique, structured handoffs, and evidence-aware synthesis.
+- Added an offline standard-library coordinator that generates five role-specific prompt packets and reconciles structured responses into a claim-level ledger.
+- Reconciliation distinguishes contested, corroborated-by-declared-sources, provisionally supported/challenged, and unverified agreement; it never treats majority vote as proof.
+- Integrated the mandatory module into every prompt profile, master instruction, universal prompt, manifest, README, quick start, agent guidance, and complete bundle.
+- Added 20 manual validation scenarios and automated packet-generation, validation, conflict-detection, and CLI tests.
+- The utility does not call AI providers, authenticate source metadata, or establish cross-provider behavioral gains.
+
+## [3.8.0] — 2026-12-21
+
+### Major upgrade — AI Compatibility Runtime
+- Added mandatory capability negotiation separating model capability from host capability; provider/model labels cannot imply feature availability.
+- Added an offline standard-library JSON resolver for workflow selection, unsupported requirement detection, and honest fallbacks, including chunking only when a character limit is explicitly declared.
+- Integrated the runtime into packaged prompt profiles, master instruction, universal prompt, quick start, manifest, and README.
+- Added an 18-scenario manual host evaluation matrix and automated resolver/profile regression tests.
+- The resolver does not inspect hardware, contact providers, execute tasks, grant tools, or establish cross-provider parity.
+
 # Changelog
 
 ## [3.7.0] — 2026-12-21
