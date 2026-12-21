@@ -9,6 +9,9 @@ Automated tests validate deterministic schema handling, capability filtering, sc
 | AIE-01 | Valid task and candidate list | Accepts task descriptor. |
 | AIE-02 | Missing required host capability | Excludes incompatible strategies. |
 | AIE-03 | No compatible strategy | Returns blocked with missing capabilities. |
+| AIE-21 | Task-required capability is missing | Blocks even when a weaker fallback candidate exists. |
+| AIE-22 | High or critical risk | Raises the minimum evidence threshold proportionally. |
+| AIE-23 | Invalid risk level | Rejects malformed task descriptor. |
 | AIE-04 | No history | Uses cold-start fallback and discloses it. |
 | AIE-05 | Fewer than minimum verified records | Historical scores do not control selection. |
 | AIE-06 | Sufficient verified records | Selects highest conservative estimate among compatible strategies. |
