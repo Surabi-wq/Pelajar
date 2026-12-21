@@ -84,13 +84,14 @@ Send only the minimum task context required to each participant. Remove credenti
 
 The optional offline utility is `tools/cooperative_intelligence.py`.
 
-Prepare role packets:
+Prepare role packets (optionally select only the roles needed):
 
 ```json
 {
   "schema_version": "1.0",
   "task_id": "biology-001",
-  "task": "Explain how photosynthesis converts light energy into chemical energy."
+  "task": "Explain how photosynthesis converts light energy into chemical energy.",
+  "roles": ["solver_a", "solver_b", "verifier"]
 }
 ```
 
