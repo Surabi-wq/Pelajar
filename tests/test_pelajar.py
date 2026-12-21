@@ -577,7 +577,7 @@ class PromptBuilderTests(unittest.TestCase):
 
     def test_homework_mode_preserves_command_words_and_academic_integrity(self):
         content = (ROOT / "instructions" / "homework-mode.md").read_text(encoding="utf-8")
-        for phrase in ("State / name / list", "Calculate / solve", "Evaluate / justify / discuss", "Academic integrity", "Never fill an evidence gap", "complete every answerable part"):
+        for phrase in ("State / name / list", "Calculate / solve", "Evaluate / justify / discuss", "Academic integrity", "Never fill an evidence gap", "Complete every answerable part"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, content)
 
