@@ -1,6 +1,6 @@
 # Pelajar
 
-> Current version: 3.9.0
+> Current version: 4.0.0
 
 > Provider-neutral, modular AI learning instruction framework. Start with the lightweight AI entry point and load canonical modules only when needed.
 
