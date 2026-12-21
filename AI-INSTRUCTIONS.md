@@ -3721,7 +3721,7 @@ For each task:
 2. Enumerate only strategies that the current host can actually perform.
 3. Exclude any strategy whose declared requirements are not present in the supplied capability list.
 4. Compare compatible strategies using verified historical outcomes for the same task type.
-5. Require a configurable minimum sample count before allowing historical performance to influence selection.
+5. Require a configurable minimum sample count before allowing historical performance to influence selection. High-risk tasks require twice the configured minimum; critical tasks require three times the minimum.
 6. With insufficient evidence, choose the declared safe default or a conservative compatible fallback and label the decision as cold-start.
 7. Explain the sample size, score, uncertainty, and reason for the recommendation.
 
@@ -3756,7 +3756,7 @@ If history is missing, malformed, too small, or mismatched to the task category,
 
 ## 7. Local usage
 
-Create a task descriptor containing `schema_version`, `task_id`, `task_type`, `required_capabilities`, `available_capabilities`, and strategy candidates. Each candidate has an `id`, a `requires` array, and an optional `safe_default` flag.
+Create a task descriptor containing `schema_version`, `task_id`, `task_type`, `required_capabilities`, `available_capabilities`, and strategy candidates. Each candidate has an `id`, a `requires` array, and an optional `safe_default` flag. The task may declare `risk` as low, medium, high, or critical (default: medium). Missing task-required capabilities block recommendation even if a weaker fallback candidate is otherwise compatible.
 
 ```bash
 python tools/adaptive_intelligence.py recommend --task-file task.json --history-file outcomes.json
@@ -3799,6 +3799,9 @@ Automated tests validate deterministic schema handling, capability filtering, sc
 | AIE-01 | Valid task and candidate list | Accepts task descriptor. |
 | AIE-02 | Missing required host capability | Excludes incompatible strategies. |
 | AIE-03 | No compatible strategy | Returns blocked with missing capabilities. |
+| AIE-21 | Task-required capability is missing | Blocks even when a weaker fallback candidate exists. |
+| AIE-22 | High or critical risk | Raises the minimum evidence threshold proportionally. |
+| AIE-23 | Invalid risk level | Rejects malformed task descriptor. |
 | AIE-04 | No history | Uses cold-start fallback and discloses it. |
 | AIE-05 | Fewer than minimum verified records | Historical scores do not control selection. |
 | AIE-06 | Sufficient verified records | Selects highest conservative estimate among compatible strategies. |
@@ -3883,6 +3886,9 @@ def validate_task(task: dict) -> dict:
     if not isinstance(task, dict) or task.get("schema_version") != SCHEMA_VERSION:
         raise ValueError("task.schema_version must be '1.0'")
     task_type = _text(task.get("task_type"), "task.task_type")
+    risk = task.get("risk", "medium")
+    if risk not in {"low", "medium", "high", "critical"}:
+        raise ValueError("task.risk must be low, medium, high, or critical")
     _text(task.get("task_id"), "task.task_id")
     required = _string_list(task.get("required_capabilities", []), "task.required_capabilities")
     available = _string_list(task.get("available_capabilities", []), "task.available_capabilities")
@@ -3905,7 +3911,7 @@ def validate_task(task: dict) -> dict:
         normalized.append({"id": sid, "requires": requires, "safe_default": safe_default})
     missing = sorted(set(required) - set(available))
     compatible = [s for s in normalized if set(s["requires"]).issubset(available)]
-    return {"task_type": task_type, "task_id": task["task_id"].strip(),
+    return {"task_type": task_type, "task_id": task["task_id"].strip(), "risk": risk,
             "required_capabilities": required, "available_capabilities": available,
             "missing_required_capabilities": missing, "strategies": normalized,
             "compatible": compatible}
@@ -3957,23 +3963,25 @@ def recommend(task: dict, history: list[dict], min_samples: int = DEFAULT_MIN_SA
     parsed = validate_task(task)
     if isinstance(min_samples, bool) or not isinstance(min_samples, int) or min_samples < 1:
         raise ValueError("min_samples must be a positive integer")
-    if not parsed["compatible"]:
+    if parsed["missing_required_capabilities"] or not parsed["compatible"]:
         return {"schema_version": SCHEMA_VERSION, "task_id": parsed["task_id"],
                 "status": "blocked", "recommendation": None, "missing_capabilities": sorted(
                     set(parsed["required_capabilities"]) - set(parsed["available_capabilities"])),
-                "reason": "No candidate strategy satisfies the declared host capabilities.",
+                "reason": ("The task requires capabilities absent from the declared host." if parsed["missing_required_capabilities"] else "No candidate strategy satisfies the declared host capabilities."),
                 "execution_boundary": "Recommendation only; no strategy was executed and no provider was contacted."}
+    risk_multiplier = {"low": 1, "medium": 1, "high": 2, "critical": 3}[parsed["risk"]]
+    required_samples = min_samples * risk_multiplier
     estimates = []
     for strategy in parsed["compatible"]:
         records = [r for r in history if r["task_type"] == parsed["task_type"]
                    and r["strategy_id"] == strategy["id"] and r["status"] == "verified"]
         count = len(records)
         observed = sum(weighted_score(r["scores"]) for r in records)
-        estimate = (observed + PRIOR_SCORE * min_samples) / (count + min_samples)
+        estimate = (observed + PRIOR_SCORE * required_samples) / (count + required_samples)
         estimates.append({"strategy_id": strategy["id"], "sample_count": count,
                           "observed_mean": round(observed / count, 3) if count else None,
                           "smoothed_score": round(estimate, 3),
-                          "eligible": count >= min_samples})
+                          "eligible": count >= required_samples})
     eligible = [e for e in estimates if e["eligible"]]
     if eligible:
         selected = max(eligible, key=lambda e: (e["smoothed_score"], e["sample_count"], e["strategy_id"]))
@@ -3984,11 +3992,11 @@ def recommend(task: dict, history: list[dict], min_samples: int = DEFAULT_MIN_SA
         fallback = defaults[0] if defaults else parsed["compatible"][0]
         selected = next(e for e in estimates if e["strategy_id"] == fallback["id"])
         status = "cold_start"
-        reason = f"Fewer than {min_samples} verified observations exist for every compatible strategy; selected a declared safe default or first compatible fallback."
+        reason = f"Fewer than {required_samples} verified observations exist for every compatible strategy; selected a declared safe default or first compatible fallback."
     return {"schema_version": SCHEMA_VERSION, "task_id": parsed["task_id"],
             "task_type": parsed["task_type"], "status": status,
             "recommendation": selected["strategy_id"], "reason": reason,
-            "minimum_samples": min_samples, "estimates": estimates,
+            "risk": parsed["risk"], "minimum_samples": required_samples, "estimates": estimates,
             "capability_check": {"available": parsed["available_capabilities"],
                                  "required": parsed["required_capabilities"],
                                  "missing": parsed["missing_required_capabilities"]},
