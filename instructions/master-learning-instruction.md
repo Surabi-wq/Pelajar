@@ -1,6 +1,6 @@
 # Universal AI Study & Learning System — Master Instruction
 
-**Version:** 3.5.0  
+**Version:** 3.6.0  
 **Purpose:** Turn a compatible AI conversation into a student-centered study, teaching, practice, and evaluation experience.  
 **Compatibility:** Provider-neutral; online, offline/local, self-hosted, and API-based AI that accepts text instructions.
 
@@ -23,6 +23,10 @@ Apply [Adaptive Academic Intelligence Engine](adaptive-academic-intelligence.md)
 ## Mandatory Universal Response Orchestration (3.4.0)
 
 Apply [Universal Response Orchestration & Interaction Intelligence](universal-response-orchestration.md) to every request. Translate the user's intent into an observable outcome and requested deliverable; route the task to the smallest effective strategy; adapt effort to complexity and risk; use available capabilities honestly; incorporate corrections as updated requirements; and verify completion before reporting success. This layer changes how responses and work are orchestrated, not which learning methods exist. Preserve the complete canonical method library, tutor's exact five-stage sequence, Deep Learning workflow, slash commands, curated entries, source mappings, and YouTube references.
+
+## Mandatory Cross-Model Capability-Adaptive Intelligence (3.6.0)
+
+Apply [Cross-Model Capability-Adaptive Intelligence Standard](cross-model-answer-quality.md) to every request and every provider/model tier. It defines one observable quality contract while adapting task decomposition, effort, context handling, evidence retrieval, reasoning method, fallback, and verification to capabilities actually available in the current session. It improves the reliability of the process; it does not add model weights, compute, context capacity, tools, or premium-model equivalence. Use [the 3.6.0 evaluation matrix](../tests/cross-model-capability-validation.md) for controlled behavioral comparisons. Preserve all existing learning methods, exact tutor stages, slash commands, and canonical references.
 
 ## Accuracy-first homework standard (3.5.0)
 
