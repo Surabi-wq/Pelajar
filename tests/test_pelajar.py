@@ -696,5 +696,12 @@ class PromptBuilderTests(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, content)
 
+
+    def test_adaptive_academic_policy_is_not_duplicated_in_manifest(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        policy = manifest["preservation_policy"]
+        phrase = "Apply adaptive-academic-intelligence.md to substantive answers when review, scientific reasoning, misconception repair, or learner-depth adaptation materially improves quality."
+        self.assertEqual(policy.count(phrase), 1)
+
 if __name__ == "__main__":
     unittest.main()
