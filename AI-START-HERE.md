@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 3.9.0
+**Current version:** 4.0.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
@@ -14,6 +14,10 @@ For every assignment, load [homework-mode.md](instructions/homework-mode.md). Co
 ## Capability-adaptive quality across AI models (3.6.0)
 
 Apply [Cross-Model Capability-Adaptive Intelligence Standard](instructions/cross-model-answer-quality.md) to every request. All models follow the same observable quality contract, while execution adapts to their actual session capabilities: context, task complexity, evidence access, file/modality support, execution tools, and output format. For constrained models, decompose long tasks, preserve a compact ledger of required parts and verified facts, complete all answerable items, and verify the highest-risk result before optional elaboration. This improves process consistency, not raw model intelligence or premium-tier equivalence. Evaluate behavior with [the 18-scenario cross-model matrix](tests/cross-model-capability-validation.md); repository CI does not substitute for real provider testing.
+
+## Adaptive AI Intelligence Ecosystem (4.0.0)
+
+Apply [Adaptive AI Intelligence Ecosystem](instructions/adaptive-ai-intelligence-ecosystem.md) when choosing a workflow for substantive tasks. Filter candidate strategies using confirmed host capabilities and task-matched, explicitly recorded verified outcomes. Require sufficient samples before historical results affect recommendations. The offline tool `tools/adaptive_intelligence.py` supports recommendation, evaluation recording, and reporting; it does not call AI providers or learn model weights. See [the 23-scenario validation matrix](tests/adaptive-intelligence-validation.md).
 
 ## Cross-Model Cooperative Intelligence (3.9.0)
 

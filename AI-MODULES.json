@@ -1,12 +1,23 @@
 {
   "schema_version": "1.0",
   "project": "Pelajar",
-  "version": "3.9.0",
+  "version": "4.0.0",
   "loading_strategy": "universal_prompt_or_master_then_relevant_modules",
   "entrypoint": "AI-START-HERE.md",
   "canonical_master": "instructions/master-learning-instruction.md",
   "complete_bundle": "AI-INSTRUCTIONS.md",
   "modules": [
+    {
+      "id": "adaptive-ai-intelligence-ecosystem",
+      "path": "instructions/adaptive-ai-intelligence-ecosystem.md",
+      "triggers": [
+        "outcome-based workflow strategy selection",
+        "evaluation-driven adaptation",
+        "strategy performance tracking and comparison",
+        "capability-aware strategy recommendations"
+      ],
+      "description": "Mandatory outcome-based strategy-selection layer using declared host capabilities and user-recorded verified outcomes, with sample thresholds and conservative estimates. No provider calls, telemetry, or model-weight updates."
+    },
     {
       "id": "cross-model-cooperative-intelligence",
       "path": "instructions/cross-model-cooperative-intelligence.md",

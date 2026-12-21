@@ -17,8 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "instructions" / "master-learning-instruction.md"
-MANDATORY_QUALITY_MODULES = (("student-friendly-output.md", "Student-Friendly Output"), ("slash-command-execution.md", "Slash Command Execution"), ("cross-model-answer-quality.md", "Cross-Model Answer Quality"), ("visual-response-standard.md", "Visual Response & Communication Standard"), ("response-intelligence-engine.md", "Response Intelligence & Academic Reasoning"), ("adaptive-academic-intelligence.md", "Adaptive Academic Intelligence"), ("universal-response-orchestration.md", "Universal Response Orchestration"), ("legacy-model-capability-bridge.md", "Legacy-Model Capability Bridge"), ("ai-compatibility-runtime.md", "AI Compatibility Runtime"), ("cross-model-cooperative-intelligence.md", "Cross-Model Cooperative Intelligence"))
-ENTRYPOINTS = [ROOT / "AI-UNIVERSAL-PROMPT.md", ROOT / "AI-START-HERE.md", ROOT / "AI-MODULES.json", ROOT / "AI-INSTRUCTIONS.md", ROOT / "llms.txt", ROOT / "tools" / "capability_bridge.py", ROOT / "tools" / "compatibility_runtime.py", ROOT / "tools" / "cooperative_intelligence.py"]
+MANDATORY_QUALITY_MODULES = (("student-friendly-output.md", "Student-Friendly Output"), ("slash-command-execution.md", "Slash Command Execution"), ("cross-model-answer-quality.md", "Cross-Model Answer Quality"), ("visual-response-standard.md", "Visual Response & Communication Standard"), ("response-intelligence-engine.md", "Response Intelligence & Academic Reasoning"), ("adaptive-academic-intelligence.md", "Adaptive Academic Intelligence"), ("universal-response-orchestration.md", "Universal Response Orchestration"), ("legacy-model-capability-bridge.md", "Legacy-Model Capability Bridge"), ("ai-compatibility-runtime.md", "AI Compatibility Runtime"), ("cross-model-cooperative-intelligence.md", "Cross-Model Cooperative Intelligence"), ("adaptive-ai-intelligence-ecosystem.md", "Adaptive AI Intelligence Ecosystem"))
+ENTRYPOINTS = [ROOT / "AI-UNIVERSAL-PROMPT.md", ROOT / "AI-START-HERE.md", ROOT / "AI-MODULES.json", ROOT / "AI-INSTRUCTIONS.md", ROOT / "llms.txt", ROOT / "tools" / "capability_bridge.py", ROOT / "tools" / "compatibility_runtime.py", ROOT / "tools" / "cooperative_intelligence.py", ROOT / "tools" / "adaptive_intelligence.py"]
 MODULES = {
     "notes": "study-notes.md",
     "tutor": "ai-tutor.md",
@@ -47,6 +47,7 @@ MODULES = {
     "capability-bridge": "legacy-model-capability-bridge.md",
     "compatibility-runtime": "ai-compatibility-runtime.md",
     "cooperative-intelligence": "cross-model-cooperative-intelligence.md",
+    "adaptive-intelligence": "adaptive-ai-intelligence-ecosystem.md",
 }
 PROFILES = {
     "core": ["response-calibration", "universal-compatibility"],
@@ -80,7 +81,7 @@ def read_prompt(profile: str, selected: list[str] | None = None) -> str:
         sections.append(f"\n\n---\n\n# Mandatory module: {title}\n\n" + mandatory_path.read_text(encoding="utf-8").strip())
     names = PROFILES[profile] if selected is None else list(dict.fromkeys(selected))
     for name in names:
-        if name in ("response-calibration", "universal-compatibility", "student-friendly-output", "slash-command-execution", "cross-model-answer-quality", "visual-response", "response-intelligence", "adaptive-academic-intelligence", "universal-response-orchestration", "capability-bridge", "compatibility-runtime", "cooperative-intelligence"):
+        if name in ("response-calibration", "universal-compatibility", "student-friendly-output", "slash-command-execution", "cross-model-answer-quality", "visual-response", "response-intelligence", "adaptive-academic-intelligence", "universal-response-orchestration", "capability-bridge", "compatibility-runtime", "cooperative-intelligence", "adaptive-intelligence"):
             continue
         if name not in MODULES:
             raise ValueError(f"Unknown module '{name}'. Choose from: {', '.join(MODULES)}")
