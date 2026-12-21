@@ -918,6 +918,24 @@ class AdaptiveIntelligenceTests(unittest.TestCase):
         self.assertEqual(result["status"], "blocked")
         self.assertEqual(result["missing_capabilities"], ["web"])
 
+    def test_missing_task_capability_blocks_even_if_a_fallback_candidate_exists(self):
+        task = dict(self.task, required_capabilities=["web", "python"], available_capabilities=["web"])
+        result = adaptive_intelligence.recommend(task, [])
+        self.assertEqual(result["status"], "blocked")
+        self.assertEqual(result["missing_capabilities"], ["python"])
+
+    def test_high_risk_requires_more_verified_samples(self):
+        task = dict(self.task, risk="high")
+        history = [self.record("deep", suffix=str(i)) for i in range(3)]
+        result = adaptive_intelligence.recommend(task, history, min_samples=3)
+        self.assertEqual(result["status"], "cold_start")
+        self.assertEqual(result["minimum_samples"], 6)
+
+    def test_invalid_risk_is_rejected(self):
+        task = dict(self.task, risk="extreme")
+        with self.assertRaises(ValueError):
+            adaptive_intelligence.validate_task(task)
+
     def test_cold_start_uses_safe_default(self):
         result = adaptive_intelligence.recommend(self.task, [])
         self.assertEqual(result["status"], "cold_start")
