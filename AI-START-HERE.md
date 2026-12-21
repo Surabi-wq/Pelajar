@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 3.4.0
+**Current version:** 3.5.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
@@ -8,8 +8,8 @@
 1. If the AI can only accept one instruction or cannot reliably open multiple repository files, use the copy-ready [Universal AI Prompt](AI-UNIVERSAL-PROMPT.md). It is written in plain, direct language and does not require special tools.
 2. If the AI can retrieve repository files, continue with the modular setup below.
 
-## Homework behavior (2.5.0)
-For assignments, load only the Homework module. Answer all questions and subparts directly, justify each answer briefly, adapt depth to difficulty, use accurate academic terminology, follow the rubric, and avoid filler.
+## Accuracy-first Homework Engine (3.5.0)
+For every assignment, load [homework-mode.md](instructions/homework-mode.md). Correctness and defensible evidence take priority over fluency or speed. Decompose every question and subpart; ground claims in supplied materials or suitable verified sources; distinguish facts, derivations, assumptions, inferences, and uncertainty; use traceable subject-specific methods; independently check calculations, units, chronology, logic, and source fidelity; and identify missing information rather than guessing. Complete all answerable parts and follow the rubric. The manual cross-provider evaluation matrix is [homework-accuracy-validation.md](tests/homework-accuracy-validation.md).
 
 ## Consistent quality across AI models (2.9.0)
 

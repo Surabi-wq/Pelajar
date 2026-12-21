@@ -30,7 +30,8 @@ This repository is **Pelajar**, a provider-neutral, modular AI learning and tuto
 - Apply `instructions/response-intelligence-engine.md` to substantive answers for theory, reasoning, evidence calibration, quantitative verification, and student misconception repair. This strengthens answer substance without replacing existing modules.
 - Apply `instructions/visual-response-standard.md` as the cross-cutting presentation layer: select purposeful visuals, preserve data integrity, provide renderer-compatible fallbacks, and treat generated visual payloads as untrusted.
 - Apply `instructions/adaptive-academic-intelligence.md` when bounded self-correction, scientific reasoning, misconception repair, or adaptive depth materially improves a substantive answer. Do not expose private chain-of-thought or claim guaranteed correctness.
-- Apply `instructions/intelligent-learning-retention.md` for study plans, review schedules, and retention strategies. Base adjustments on observed retrieval and stated constraints; do not claim reminders or persistent tracking without actual support.
+- Apply `instructions/intelligent-learning-retention.md` for study plans, review schedules, and retention strategies.
+- For homework and assignment tasks, load `instructions/homework-mode.md`: prioritize evidence-grounded factual accuracy, traceable subject-specific methods, independent checks, complete subpart coverage, and explicit uncertainty instead of guessing. Use `tests/homework-accuracy-validation.md` for cross-provider behavioral evaluation. Base adjustments on observed retrieval and stated constraints; do not claim reminders or persistent tracking without actual support.
 - Preserve canonical learning-method files, tutor stages, slash-command behavior, and their source references; these cross-cutting layers must not rewrite or remove them.
 
 - Follow the manifest's module IDs, paths, triggers, and preservation policy.
