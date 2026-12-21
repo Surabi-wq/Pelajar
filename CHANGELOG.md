@@ -1,3 +1,12 @@
+## [3.8.0] — 2026-12-21
+
+### Major upgrade — AI Compatibility Runtime
+- Added mandatory capability negotiation separating model capability from host capability; provider/model labels cannot imply feature availability.
+- Added an offline standard-library JSON resolver for workflow selection, unsupported requirement detection, and honest fallbacks, including chunking only when a character limit is explicitly declared.
+- Integrated the runtime into packaged prompt profiles, master instruction, universal prompt, quick start, manifest, and README.
+- Added an 18-scenario manual host evaluation matrix and automated resolver/profile regression tests.
+- The resolver does not inspect hardware, contact providers, execute tasks, grant tools, or establish cross-provider parity.
+
 # Changelog
 
 ## [3.7.0] — 2026-12-21
