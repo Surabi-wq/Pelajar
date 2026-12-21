@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 3.5.0  
+**Version:** 3.6.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -19,6 +19,15 @@ Ask the AI to read `AGENTS.md`, then follow its loading protocol. If it cannot r
 `https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AGENTS.md`
 
 The raw quick-start, module manifest, and complete bundle remain available below. This improves discovery for agents that support GitHub or URL retrieval; it cannot enable browsing in a host that has no external access.
+
+## Capability-Adaptive Intelligence Across AI Models (3.6.0)
+
+Pelajar 3.6.0 strengthens the existing cross-model quality standard. Every compatible model follows the same observable contract for request understanding, completeness, evidence, verification, and honest uncertainty, while adapting execution to the context, reasoning demands, source access, modalities, tools, and output capabilities actually available in its current host.
+
+For constrained models, the standard adds practical safeguards for task decomposition, long-context section processing, preservation of exact figures and constraints, partial completion without silent omissions, task-specific verification, and bounded self-review. It does **not** claim that prompts can add compute, training data, context capacity, tools, or make older models technically equivalent to premium models.
+
+Canonical standard: [instructions/cross-model-answer-quality.md](instructions/cross-model-answer-quality.md).  
+Evaluation matrix: [tests/cross-model-capability-validation.md](tests/cross-model-capability-validation.md). Automated CI checks repository packaging; real behavioral gains require controlled tests on the target AI providers.
 
 ## Response Intelligence & Academic Reasoning (3.1.0)
 
