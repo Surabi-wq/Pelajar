@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Maintenance
+- Remove a duplicated adaptive-academic-intelligence instruction from the module manifest and add a regression test to keep the preservation policy unambiguous.
+
 ## [3.7.0] — 2026-12-21
 
 ### Major upgrade — Legacy-Model Capability Bridge
