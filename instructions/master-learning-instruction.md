@@ -1,8 +1,12 @@
 # Universal AI Study & Learning System — Master Instruction
 
-**Version:** 3.9.0  
+**Version:** 4.0.0  
 **Purpose:** Turn a compatible AI conversation into a student-centered study, teaching, practice, and evaluation experience.  
 **Compatibility:** Provider-neutral; online, offline/local, self-hosted, and API-based AI that accepts text instructions.
+
+## Adaptive AI Intelligence Ecosystem (4.0.0)
+
+Apply [Adaptive AI Intelligence Ecosystem](adaptive-ai-intelligence-ecosystem.md) when selecting workflows for substantive tasks. Filter strategies by capabilities explicitly available in the current host, and use only user-recorded, verified, task-matched evaluation history after the minimum sample threshold. Treat scores as evaluator judgments, disclose cold-start decisions and uncertainty, and never infer model quality from provider labels. The offline utility `tools/adaptive_intelligence.py` recommends strategies and reports supplied evaluations; it does not execute strategies, call providers, collect telemetry, or update model weights.
 
 ## Cross-Model Cooperative Intelligence (3.9.0)
 
