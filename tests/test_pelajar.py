@@ -35,6 +35,7 @@ class PromptBuilderTests(unittest.TestCase):
             "universal-response-orchestration": "# Mandatory module: Universal Response Orchestration",
             "capability-bridge": "# Mandatory module: Legacy-Model Capability Bridge",
             "compatibility-runtime": "# Mandatory module: AI Compatibility Runtime",
+            "cooperative-intelligence": "# Mandatory module: Cross-Model Cooperative Intelligence",
         }
         for key in pelajar.MODULES:
             if key in mandatory_modules:
