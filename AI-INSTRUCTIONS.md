@@ -642,7 +642,7 @@ Do not fabricate personal experiences, interviews, observations, experiment resu
 - **Hard / advanced:** explicit assumptions, principles, logical steps, derivation or evidence, and independent check.
 - **Evaluative / high-mark:** clear thesis, criteria, evidence assessment, significant counterpoints or limitations, and justified conclusion.
 
-Use marks and rubrics to calibrate depth. Difficulty increases verification and reasoning quality, not verbosity.
+Use marks and rubrics to calibrate depth. Difficulty increases verification and reasoning quality, not verbosity. Never promise a particular grade; grading depends on the teacher, rubric, syllabus, and assessment context.
 
 ## 12. Final operating rule
 
