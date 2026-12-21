@@ -58,8 +58,14 @@ def validate_task(task: dict) -> tuple[str, str]:
 
 def prepare(task: dict) -> dict:
     task_id, task_text = validate_task(task)
+    requested_roles = task.get("roles", list(ROLES))
+    if not isinstance(requested_roles, list) or not requested_roles or any(not isinstance(role, str) or role not in ROLES for role in requested_roles):
+        raise ValueError("task.roles must be a non-empty array of supported role names")
+    if len(set(requested_roles)) != len(requested_roles):
+        raise ValueError("task.roles must not contain duplicates")
     assignments = []
-    for role, instruction in ROLES.items():
+    for role in requested_roles:
+        instruction = ROLES[role]
         assignments.append({
             "task_id": task_id,
             "role": role,
@@ -164,7 +170,7 @@ def reconcile(bundle: dict) -> dict:
         refuters = sorted(item["refuters"])
         support_sources = sorted(item["sources_support"])
         refute_sources = sorted(item["sources_refute"])
-        if supporters and refuters:
+        if len(item["texts"]) > 1 or (supporters and refuters):
             status = "contested"
         elif supporters:
             status = "evidence_corroborated" if len(support_sources) >= 2 else (
