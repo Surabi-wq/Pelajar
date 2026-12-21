@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 3.7.0  
+**Version:** 3.8.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -28,6 +28,12 @@ For constrained models, the standard adds practical safeguards for task decompos
 
 Canonical standard: [instructions/cross-model-answer-quality.md](instructions/cross-model-answer-quality.md).  
 Evaluation matrix: [tests/cross-model-capability-validation.md](tests/cross-model-capability-validation.md). Automated CI checks repository packaging; real behavioral gains require controlled tests on the target AI providers.
+
+## AI Compatibility Runtime (3.8.0)
+
+Pelajar 3.8.0 adds explicit capability negotiation. It distinguishes model capability from host capability, refuses to infer browsing, files, code execution, modalities, context limits, or multi-turn support from model/provider labels, and selects realistic workflows with honest fallbacks. The offline standard-library resolver at `tools/compatibility_runtime.py` validates runtime/task JSON and emits a machine-readable strategy recommendation. It does not probe providers, execute tasks, or upgrade model capabilities.
+
+Canonical module: [instructions/ai-compatibility-runtime.md](instructions/ai-compatibility-runtime.md). Validation matrix: [tests/compatibility-runtime-validation.md](tests/compatibility-runtime-validation.md).
 
 ## Legacy-Model Capability Bridge (3.7.0)
 
