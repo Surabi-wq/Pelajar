@@ -17,7 +17,7 @@ Apply [Cross-Model Capability-Adaptive Intelligence Standard](instructions/cross
 
 ## Adaptive AI Intelligence Ecosystem (4.0.0)
 
-Apply [Adaptive AI Intelligence Ecosystem](instructions/adaptive-ai-intelligence-ecosystem.md) when choosing a workflow for substantive tasks. Filter candidate strategies using confirmed host capabilities and task-matched, explicitly recorded verified outcomes. Require sufficient samples before historical results affect recommendations. The offline tool `tools/adaptive_intelligence.py` supports recommendation, evaluation recording, and reporting; it does not call AI providers or learn model weights. See [the 20-scenario validation matrix](tests/adaptive-intelligence-validation.md).
+Apply [Adaptive AI Intelligence Ecosystem](instructions/adaptive-ai-intelligence-ecosystem.md) when choosing a workflow for substantive tasks. Filter candidate strategies using confirmed host capabilities and task-matched, explicitly recorded verified outcomes. Require sufficient samples before historical results affect recommendations. The offline tool `tools/adaptive_intelligence.py` supports recommendation, evaluation recording, and reporting; it does not call AI providers or learn model weights. See [the 23-scenario validation matrix](tests/adaptive-intelligence-validation.md).
 
 ## Cross-Model Cooperative Intelligence (3.9.0)
 
