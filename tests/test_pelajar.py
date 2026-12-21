@@ -103,12 +103,11 @@ class PromptBuilderTests(unittest.TestCase):
     def test_homework_mode_is_available_and_concise(self):
         prompt = pelajar.read_prompt("core", ["homework"])
         self.assertIn("# Optional module: Homework", prompt)
-        self.assertIn("Adaptive complexity", prompt)
-        self.assertIn("assignment-ready", prompt)
-        self.assertIn("Never invent facts", prompt)
-        self.assertIn("not a separate AI engine", prompt)
-        self.assertIn("answer everything", prompt.lower())
-        self.assertIn("explain why", prompt.lower())
+        self.assertIn("Accuracy-First, Evidence-Grounded Assignment Engine", prompt)
+        self.assertIn("Evidence and factual-grounding protocol", prompt)
+        self.assertIn("Never invent a source", prompt)
+        self.assertIn("Independent verification and contradiction check", prompt)
+        self.assertIn("complete every answerable part", prompt)
         self.assertIn("precise academic language", prompt.lower())
 
     def test_homework_profile_includes_full_quality_support(self):
@@ -534,7 +533,7 @@ class PromptBuilderTests(unittest.TestCase):
 
     def test_orchestration_module_is_registered_and_preserves_learning_system(self):
         manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["version"], "3.4.0")
+        self.assertEqual(manifest["version"], "3.5.0")
         module = next(item for item in manifest["modules"] if item["id"] == "universal-response-orchestration")
         self.assertEqual(module["path"], "instructions/universal-response-orchestration.md")
         content = (ROOT / "instructions" / "universal-response-orchestration.md").read_text(encoding="utf-8")
