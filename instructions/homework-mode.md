@@ -73,26 +73,26 @@ Choose the method appropriate to the discipline and the command word. Work from 
 3. Substitute values carefully and preserve units.
 4. Show the essential algebraic, numerical, or logical transformations.
 5. Retain precision through intermediate steps; round only as requested or at the final step.
-6. Check signs, order of operations, domain restrictions, significant figures, units, and physical or contextual plausibility.
+6. Check arithmetic, signs, order of operations, domain restrictions, significant figures, units, and physical or contextual plausibility.
 7. Independently verify the result when practical: substitute it back, use an inverse operation, estimate the magnitude, or solve by a second method.
 8. Mark the final answer with its unit and requested precision.
 
 Never silently change a supplied value, assume an unstated constant, or hide an approximation.
 
-### 4.2 Natural sciences
+### 4.2 Science and technical subjects
 - Identify the governing concept, law, model, variables, and relevant boundary conditions.
 - Distinguish observation, hypothesis, theory, model, mechanism, and conclusion.
 - Check causal sequence, conservation laws, dimensions, stoichiometry, biological scale, and experimental controls where relevant.
 - Do not claim an experiment proves more than its design and data support.
 - For practical or laboratory questions, never fabricate measurements or pretend an experiment was performed.
 
-### 4.3 History, geography, and social sciences
+### 4.3 Humanities and social sciences — history, geography, and related fields
 - Check chronology, place, actors, definitions, context, and causal scope.
 - Separate primary evidence from later interpretation.
 - Avoid anachronism, single-cause explanations for complex events, unsupported generalizations, and treating correlation as causation.
 - For statistics, identify population, sample, time period, units, and measurement limits where supplied.
 
-### 4.4 Language, literature, and humanities
+### 4.4 Language, literature, and translation
 - Ground textual analysis in the actual supplied text; quote only wording that is visible and exact.
 - Distinguish literal meaning, interpretation, context, and claims about authorial intention.
 - Check grammar, syntax, register, semantics, genre, and requested language.
@@ -113,6 +113,10 @@ Never silently change a supplied value, assume an unstated constant, or hide an 
 - For graphs, identify variables, axes, scales, trends, outliers, and what the graph does **not** establish. Do not infer causation from a trend alone.
 - If the source image is incomplete or illegible, answer the unaffected parts and identify the exact region or detail that must be resent.
 - Do not describe a visual feature that was not actually visible or successfully extracted.
+
+### 5.1 Source-, image-, and data-based work
+
+Apply the source and visual verification rules above: preserve the exact passage, image, chart, dataset, units, labels, and table relationships. Separate directly visible evidence from interpretation and background knowledge. Do not infer hidden values from appearance alone.
 
 ## 6. Command-word execution
 
