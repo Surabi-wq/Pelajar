@@ -744,10 +744,6 @@ class CompatibilityRuntimeTests(unittest.TestCase):
                 self.assertIn("# Mandatory module: AI Compatibility Runtime", pelajar.read_prompt(profile))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class CooperativeIntelligenceTests(unittest.TestCase):
     def setUp(self):
         self.task = {"schema_version": "1.0", "task_id": "test-001", "task": "Explain a testable claim."}
@@ -759,6 +755,11 @@ class CooperativeIntelligenceTests(unittest.TestCase):
         roles = [item["role"] for item in result["assignments"]]
         self.assertEqual(roles, ["solver_a", "solver_b", "verifier", "critic", "synthesizer"])
         self.assertIn("only the original task", result["assignments"][0]["independence_boundary"])
+
+    def test_prepare_supports_minimum_role_selection(self):
+        import cooperative_intelligence as ci
+        result = ci.prepare({**self.task, "roles": ["solver_a", "verifier"]})
+        self.assertEqual([item["role"] for item in result["assignments"]], ["solver_a", "verifier"])
 
     def test_prepare_rejects_missing_task_id(self):
         import cooperative_intelligence as ci
@@ -822,6 +823,7 @@ class CooperativeIntelligenceTests(unittest.TestCase):
         result = ci.reconcile(bundle)["claims"][0]
         self.assertTrue(result["text_collision"])
         self.assertEqual(len(result["claim_text_variants"]), 2)
+        self.assertEqual(result["status"], "contested")
 
     def test_rejects_duplicate_response_and_evidence_ids(self):
         import cooperative_intelligence as ci
@@ -879,3 +881,7 @@ class CooperativeIntelligenceTests(unittest.TestCase):
         matrix = (ROOT / "tests" / "cooperative-intelligence-validation.md").read_text(encoding="utf-8")
         for case in ("CCI-01", "CCI-09", "CCI-18", "CCI-20"):
             self.assertIn(case, matrix)
+
+
+if __name__ == "__main__":
+    unittest.main()
