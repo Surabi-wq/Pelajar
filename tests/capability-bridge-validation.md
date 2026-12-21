@@ -2,7 +2,7 @@
 
 ## Objective
 
-Determine whether PLAN → SOLVE → AUDIT → FINALIZE improves observable answer quality for constrained models compared with a single-pass baseline. This is a manual behavioral benchmark, not an automated proof of reasoning ability or premium-tier equivalence.
+Determine whether PLAN → SOLVE → AUDIT → FINALIZE improves observable answer quality for constrained models compared with a single-pass baseline. This is a manual behavioral benchmark, not an automated proof of reasoning ability or premium-tier equivalence. The staged workflow does not add model weights, training data, compute, context capacity, or tool access.
 
 ## Controlled comparison
 
