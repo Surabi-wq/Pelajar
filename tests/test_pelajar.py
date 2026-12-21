@@ -108,7 +108,7 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertIn("Never invent a source", prompt)
         self.assertIn("Independent verification and contradiction check", prompt)
         self.assertIn("Complete all answerable parts", prompt)
-        self.assertIn("precise academic language", prompt.lower())
+        self.assertIn("precise academic terminology", prompt.lower())
 
     def test_homework_profile_includes_full_quality_support(self):
         prompt = pelajar.read_prompt("homework")
