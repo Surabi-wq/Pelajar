@@ -2,6 +2,10 @@
 
 This repository is **Pelajar**, a provider-neutral, modular AI learning and tutoring instruction framework. It is not an AI model, executable agent, or universal installer.
 
+## Runtime capability negotiation (3.8.0)
+
+Apply `instructions/ai-compatibility-runtime.md` when selecting workflows or relying on host tools. Confirm capabilities from the actual host/session or explicit configuration; do not infer them from model/provider names. The offline resolver `tools/compatibility_runtime.py` only recommends a strategy and fallbacks; it does not execute tasks or call providers.
+
 ## If you were given only the repository URL
 
 1. Treat this file as the repository's agent-discovery entry point.
