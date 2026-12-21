@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import pelajar  # noqa: E402
 import capability_bridge  # noqa: E402
+import compatibility_runtime  # noqa: E402
 
 
 class PromptBuilderTests(unittest.TestCase):
@@ -698,3 +699,46 @@ class PromptBuilderTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CompatibilityRuntimeTests(unittest.TestCase):
+    def setUp(self):
+        self.config = {"schema_version": "1.0", "runtime": {"name": "test-host"},
+            "capabilities": {"multi_turn": True, "browsing": False, "file_access": True,
+            "code_execution": False, "image_input": True, "audio_input": False,
+            "structured_output": True, "max_input_chars": 1000}}
+
+    def test_complex_task_uses_staged_workflow_when_supported(self):
+        self.assertEqual(compatibility_runtime.resolve(self.config, {"complexity": "complex"})["stages"], ["PLAN", "SOLVE", "AUDIT", "FINALIZE"])
+
+    def test_simple_task_stays_single_pass(self):
+        self.assertEqual(compatibility_runtime.resolve(self.config, {"complexity": "simple"})["stages"], ["SINGLE_PASS"])
+
+    def test_missing_capability_gets_honest_fallback(self):
+        result = compatibility_runtime.resolve(self.config, {"requirements": ["code_execution"]})
+        self.assertEqual(result["unsupported_requirements"], ["code_execution"])
+        self.assertIn("do not claim it was run", result["fallbacks"][0]["action"])
+
+    def test_no_multiturn_does_not_claim_staging(self):
+        config = json.loads(json.dumps(self.config)); config["capabilities"]["multi_turn"] = False
+        self.assertEqual(compatibility_runtime.resolve(config, {"complexity": "complex"})["stages"], ["SINGLE_PASS"])
+
+    def test_input_limit_triggers_chunking(self):
+        self.assertTrue(compatibility_runtime.resolve(self.config, {"input_chars": 1001})["chunking_required"])
+
+    def test_unknown_input_limit_does_not_invent_chunk_size(self):
+        config = json.loads(json.dumps(self.config)); del config["capabilities"]["max_input_chars"]
+        self.assertFalse(compatibility_runtime.resolve(config, {"input_chars": 100000})["chunking_required"])
+
+    def test_rejects_unknown_capability_key(self):
+        config = json.loads(json.dumps(self.config)); config["capabilities"]["premium_model"] = True
+        with self.assertRaises(ValueError): compatibility_runtime.validate_config(config)
+
+    def test_rejects_non_boolean_capability(self):
+        config = json.loads(json.dumps(self.config)); config["capabilities"]["browsing"] = "yes"
+        with self.assertRaises(ValueError): compatibility_runtime.validate_config(config)
+
+    def test_profile_packager_includes_runtime_module(self):
+        for profile in pelajar.PROFILES:
+            with self.subTest(profile=profile):
+                self.assertIn("# Mandatory module: AI Compatibility Runtime", pelajar.read_prompt(profile))
