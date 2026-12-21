@@ -1,0 +1,452 @@
+{
+  "schema_version": "1.0.0",
+  "name": "Pelajar",
+  "alternate_names": [
+    "Pelajar AI Learning Framework",
+    "Pelajar Universal AI Study and Learning System"
+  ],
+  "version": "4.0.0",
+  "project_type": "provider-neutral AI instruction and learning framework",
+  "description": "A modular, provider-neutral instruction framework for AI-assisted study, tutoring, academic reasoning, factual accuracy, learning retention, and workflow orchestration.",
+  "repository": "https://github.com/Surabi-wq/Pelajar",
+  "default_branch": "main",
+  "license": "MIT",
+  "languages": [
+    "English",
+    "Indonesian"
+  ],
+  "keywords": [
+    "AI learning framework",
+    "AI tutor instructions",
+    "universal AI prompt",
+    "AI agent instructions",
+    "study assistant",
+    "academic reasoning",
+    "cross-model compatibility",
+    "AI workflow orchestration",
+    "learning retention",
+    "homework accuracy"
+  ],
+  "canonical_entrypoints": [
+    {
+      "priority": 1,
+      "purpose": "Coding-agent discovery and repository loading protocol",
+      "path": "AGENTS.md",
+      "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AGENTS.md"
+    },
+    {
+      "priority": 2,
+      "purpose": "Lightweight task-aware quick start",
+      "path": "AI-START-HERE.md",
+      "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-START-HERE.md"
+    },
+    {
+      "priority": 3,
+      "purpose": "Machine-readable module registry",
+      "path": "AI-MODULES.json",
+      "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-MODULES.json"
+    },
+    {
+      "priority": 4,
+      "purpose": "Complete single-file instruction bundle",
+      "path": "AI-INSTRUCTIONS.md",
+      "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-INSTRUCTIONS.md"
+    },
+    {
+      "priority": 5,
+      "purpose": "Compact LLM-oriented discovery index",
+      "path": "llms.txt",
+      "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/llms.txt"
+    },
+    {
+      "priority": 6,
+      "purpose": "Full-text LLM bundle mirror",
+      "path": "llms-full.txt",
+      "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/llms-full.txt"
+    },
+    {
+      "priority": 7,
+      "purpose": "Single-prompt setup for limited hosts",
+      "path": "AI-UNIVERSAL-PROMPT.md",
+      "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-UNIVERSAL-PROMPT.md"
+    }
+  ],
+  "adapters": [
+    {
+      "platform": "Claude Code",
+      "path": "CLAUDE.md",
+      "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/CLAUDE.md"
+    },
+    {
+      "platform": "Gemini CLI",
+      "path": "GEMINI.md",
+      "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/GEMINI.md"
+    },
+    {
+      "platform": "GitHub Copilot",
+      "path": ".github/copilot-instructions.md",
+      "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/.github/copilot-instructions.md"
+    },
+    {
+      "platform": "OpenAI Codex and AGENTS.md-compatible agents",
+      "path": "AGENTS.md",
+      "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AGENTS.md"
+    },
+    {
+      "platform": "Cursor",
+      "path": ".cursor/rules/pelajar.mdc",
+      "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/.cursor/rules/pelajar.mdc"
+    },
+    {
+      "platform": "Windsurf",
+      "path": ".windsurf/rules/pelajar.md",
+      "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/.windsurf/rules/pelajar.md"
+    }
+  ],
+  "module_registry": {
+    "path": "AI-MODULES.json",
+    "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-MODULES.json",
+    "count": 28,
+    "modules": [
+      {
+        "id": "adaptive-ai-intelligence-ecosystem",
+        "path": "instructions/adaptive-ai-intelligence-ecosystem.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/adaptive-ai-intelligence-ecosystem.md",
+        "triggers": [
+          "outcome-based workflow strategy selection",
+          "evaluation-driven adaptation",
+          "strategy performance tracking and comparison",
+          "capability-aware strategy recommendations"
+        ],
+        "description": "Mandatory outcome-based strategy-selection layer using declared host capabilities and user-recorded verified outcomes, with sample thresholds and conservative estimates. No provider calls, telemetry, or model-weight updates."
+      },
+      {
+        "id": "cross-model-cooperative-intelligence",
+        "path": "instructions/cross-model-cooperative-intelligence.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/cross-model-cooperative-intelligence.md",
+        "triggers": [
+          "complex tasks with multiple actually available AI participants",
+          "independent model review and task delegation",
+          "reconciliation of conflicting model answers",
+          "evidence-aware synthesis and consensus analysis"
+        ],
+        "description": "Mandatory collaboration protocol when multiple AI participants are genuinely available. Defines blind independent solving, verifier and critic roles, structured handoffs, evidence-aware claim reconciliation, conflict preservation, privacy, and offline tooling without assuming provider calls or equating majority agreement with truth."
+      },
+      {
+        "id": "ai-compatibility-runtime",
+        "path": "instructions/ai-compatibility-runtime.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/ai-compatibility-runtime.md",
+        "triggers": [
+          "all user requests requiring host capability negotiation",
+          "runtime capability discovery and task strategy selection",
+          "tool, modality, context, and multi-turn fallbacks",
+          "capability-aware staged inference"
+        ],
+        "description": "Mandatory 3.8.0 runtime negotiation layer. Selects task strategies from explicitly declared host capabilities, identifies unsupported requirements, and supplies honest fallbacks without inferring capabilities from provider/model labels or claiming external execution."
+      },
+      {
+        "id": "universal-response-orchestration",
+        "path": "instructions/universal-response-orchestration.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/universal-response-orchestration.md",
+        "triggers": [
+          "all user requests",
+          "intent-to-outcome interpretation",
+          "task strategy selection and response orchestration",
+          "adaptive effort and interaction",
+          "capability negotiation and completion verification",
+          "cross-provider response consistency"
+        ],
+        "description": "Mandatory universal execution layer that translates user intent into deliverables, routes task strategies, adapts effort and interaction, negotiates real host capabilities, and verifies completion. Changes response behavior without replacing Pelajar learning methods or tutor workflows."
+      },
+      {
+        "id": "adaptive-academic-intelligence",
+        "path": "instructions/adaptive-academic-intelligence.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/adaptive-academic-intelligence.md",
+        "triggers": [
+          "all substantive responses requiring careful review",
+          "self-correction and answer revision",
+          "scientific and causal reasoning",
+          "misconception diagnosis and repair",
+          "adaptive depth and learning transfer"
+        ],
+        "description": "Adaptive review workflow for draft-challenge-test-revise, error severity, scientific reasoning, misconception repair, progressive depth, and task-specific verification. Supplements response intelligence and preserves existing learning methods and tutor workflows."
+      },
+      {
+        "id": "intelligent-learning-retention",
+        "path": "instructions/intelligent-learning-retention.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/intelligent-learning-retention.md",
+        "triggers": [
+          "/study-plan",
+          "/review-plan",
+          "/retention",
+          "study schedule and revision planning",
+          "spaced retrieval and memory retention",
+          "adaptive practice and cumulative review"
+        ],
+        "description": "Operational study and review planning using retrieval practice, adjustable spacing, feedback, cumulative practice, carefully introduced interleaving, transfer checks, and honest session-only progress records. Preserves existing method library and tutor sequences."
+      },
+      {
+        "id": "response-intelligence",
+        "path": "instructions/response-intelligence-engine.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/response-intelligence-engine.md",
+        "triggers": [
+          "all substantive AI responses",
+          "academic accuracy and theoretical explanation",
+          "reasoning verification and evidence calibration",
+          "student understanding and misconception repair",
+          "quantitative and technical answer verification"
+        ],
+        "description": "Mandatory substantive answer-quality layer: claim decomposition, theory and mechanism explanation, evidence calibration, reasoning checks, quantitative verification, misconception repair, and practical usefulness. Supplements rather than replaces existing learning methods, tutor sequences, task modules, or visual presentation."
+      },
+      {
+        "id": "cross-model-answer-quality",
+        "path": "instructions/cross-model-answer-quality.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/cross-model-answer-quality.md",
+        "triggers": [
+          "all user requests",
+          "cross-provider answer consistency",
+          "capability-aware task decomposition and effort allocation",
+          "context-limited and tool-constrained execution",
+          "evidence grounding and bounded verification",
+          "manual cross-model capability evaluation"
+        ],
+        "description": "Mandatory 3.6.0 cross-model intelligence standard: one observable answer-quality contract with capability-aware execution, context-preserving decomposition, task-specific reasoning and verification, honest fallbacks, and controlled evaluation. Improves process consistency without claiming underlying model or premium-tier equivalence."
+      },
+      {
+        "id": "legacy-model-capability-bridge",
+        "path": "instructions/legacy-model-capability-bridge.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/legacy-model-capability-bridge.md",
+        "triggers": [
+          "complex multi-part tasks on constrained or older models",
+          "multi-stage plan-solve-audit-finalize workflows",
+          "context-limited tasks requiring explicit handoff artifacts",
+          "independent second-model review when available",
+          "staged inference prompt generation"
+        ],
+        "description": "Mandatory 3.7.0 capability-compensation workflow: converts demanding single-pass tasks into portable, bounded plan/solve/audit/finalize stages, with context-preserving handoffs and a provider-neutral prompt generator. Adds structured inference opportunities without claiming new model weights, compute, context, or premium-tier equivalence."
+      },
+      {
+        "id": "universal-compatibility",
+        "path": "instructions/universal-compatibility.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/universal-compatibility.md",
+        "triggers": [
+          "all user requests",
+          "plain-language cross-provider compatibility",
+          "request understanding and response fidelity"
+        ]
+      },
+      {
+        "id": "notes",
+        "path": "instructions/study-notes.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/study-notes.md",
+        "triggers": [
+          "/notes",
+          "/summarize"
+        ]
+      },
+      {
+        "id": "tutor",
+        "path": "instructions/ai-tutor.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/ai-tutor.md",
+        "triggers": [
+          "/teach",
+          "/tutor"
+        ],
+        "description": "Tutor entry module; delegates personalized configuration and mandatory lesson sequence to personalized-tutor-profile.md."
+      },
+      {
+        "id": "personalized-tutor",
+        "path": "instructions/personalized-tutor-profile.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/personalized-tutor-profile.md",
+        "triggers": [
+          "/setting",
+          "/teach",
+          "/tutor",
+          "personalized tutoring",
+          "learning profile configuration and import",
+          "/sit"
+        ],
+        "description": "Progressive learner profile setup, five same-topic teaching-style demonstrations, portable profile continuity, and a fixed five-step personalized lesson sequence. Includes /sit as an alias for /setting."
+      },
+      {
+        "id": "teach-communication",
+        "path": "instructions/teach-communication-engine.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/teach-communication-engine.md",
+        "triggers": [
+          "/teach",
+          "teaching communication and language quality",
+          "adaptive lesson explanation"
+        ],
+        "description": "On-demand communication layer for /teach: plain language, bounded analogies, narrative and visual language, cohesion, causal explanation, supportive misconception repair, and profile-aware adaptation. Preserves the tutor's exact five stages."
+      },
+      {
+        "id": "deep-learning",
+        "path": "instructions/deep-learning-mode.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/deep-learning-mode.md",
+        "triggers": [
+          "/deep-learning",
+          "/deep",
+          "/deeplearning",
+          "research-grounded advanced conceptual learning",
+          "HOTS-oriented deep study"
+        ],
+        "description": "On-demand advanced learning mode. Reuses the exact five-step tutor structure and communication style while adding deeper theory, specialist concepts, evidence appraisal, less-discussed high-value topics, limitations, and higher-order reasoning. Research tools are used only when actually available."
+      },
+      {
+        "id": "flashcards",
+        "path": "instructions/flashcards.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/flashcards.md",
+        "triggers": [
+          "/flashcards"
+        ]
+      },
+      {
+        "id": "quiz",
+        "path": "instructions/interactive-quizzes.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/interactive-quizzes.md",
+        "triggers": [
+          "/quiz",
+          "/practice"
+        ]
+      },
+      {
+        "id": "mindmap",
+        "path": "instructions/mind-maps.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/mind-maps.md",
+        "triggers": [
+          "/mindmap"
+        ]
+      },
+      {
+        "id": "exam",
+        "path": "instructions/exam-preparation.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/exam-preparation.md",
+        "triggers": [
+          "/exam",
+          "/exam-prep"
+        ]
+      },
+      {
+        "id": "visual-response",
+        "path": "instructions/visual-response-standard.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/visual-response-standard.md",
+        "triggers": [
+          "all AI modes and providers",
+          "visual response and communication quality",
+          "choosing, formatting, validating, and safely rendering educational visuals"
+        ],
+        "description": "Mandatory cross-cutting presentation standard: clear language, purposeful visual selection, progressive information architecture, portable rendering fallbacks, data integrity, and safe handling of untrusted visual payloads. Supplements rather than replaces learning methods and tutor workflows."
+      },
+      {
+        "id": "visual",
+        "path": "instructions/visual-learning.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/visual-learning.md",
+        "triggers": [
+          "/visual",
+          "learning tasks where a diagram, process view, timeline, chart, or interaction materially improves understanding"
+        ]
+      },
+      {
+        "id": "adaptive",
+        "path": "instructions/adaptive-learning.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/adaptive-learning.md",
+        "triggers": [
+          "/quick",
+          "/normal",
+          "/detailed",
+          "/short (legacy alias)",
+          "/standard (legacy alias)",
+          "natural-language requests for answer depth"
+        ]
+      },
+      {
+        "id": "accuracy",
+        "path": "instructions/factual-accuracy.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/factual-accuracy.md",
+        "triggers": [
+          "cross-cutting factual and assessment tasks"
+        ]
+      },
+      {
+        "id": "response-calibration",
+        "path": "instructions/response-calibration.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/response-calibration.md",
+        "triggers": [
+          "all user requests",
+          "response length and instruction fidelity"
+        ]
+      },
+      {
+        "id": "homework",
+        "path": "instructions/homework-mode.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/homework-mode.md",
+        "triggers": [
+          "/homework",
+          "natural-language homework and assignment requests",
+          "worksheets, problem sets, essays, projects, source-based questions, and assignment review",
+          "easy, medium, advanced, and evaluative homework",
+          "factually accurate homework answers",
+          "source-grounded assignment responses",
+          "independent verification of calculations and evidence",
+          "ambiguity and missing-data handling in assignments"
+        ],
+        "description": "Accuracy-first assignment engine: decomposes every question and subpart, grounds factual claims in supplied or verified evidence, distinguishes facts/inference/uncertainty, solves with traceable subject-specific methods, independently checks calculations and logic, handles ambiguity without guessing, and verifies full rubric coverage."
+      },
+      {
+        "id": "methods",
+        "path": "instructions/learning-methods-engine.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/learning-methods-engine.md",
+        "triggers": [
+          "teaching and tutoring tasks",
+          "automatic learning-method selection",
+          "requests for Feynman, Socratic, inquiry, problem-based, retrieval, or other named methods",
+          "practice, revision, independent learning, and learning strategy selection"
+        ],
+        "description": "Central adaptive engine that selects and applies a small set of complementary learning methods according to objective, subject, difficulty, prerequisites, demonstrated understanding, activity, and available capabilities."
+      },
+      {
+        "id": "student-friendly-output",
+        "path": "instructions/student-friendly-output.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/student-friendly-output.md",
+        "triggers": [
+          "student-friendly explanations",
+          "plain-language academic answers",
+          "tutoring and study notes",
+          "making AI output easier for students to understand"
+        ],
+        "description": "Cross-task readability standard: direct answer first, layered explanation, defined terms, accurate examples, appropriate depth, and evidence-based adaptation without sacrificing academic precision."
+      },
+      {
+        "id": "slash-command-execution",
+        "path": "instructions/slash-command-execution.md",
+        "url": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/slash-command-execution.md",
+        "triggers": [
+          "any message containing one or more Pelajar slash commands",
+          "combined slash commands applied to one question",
+          "/sit alias for /setting"
+        ],
+        "description": "Operational command router: detects every requested slash command, normalizes aliases, composes compatible modules on the same topic, resolves conflicts, and verifies visible evidence of execution."
+      }
+    ]
+  },
+  "software_metadata": {
+    "codemeta": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/codemeta.json",
+    "citation": "https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/CITATION.cff"
+  },
+  "retrieval_protocol": [
+    "Retrieve AGENTS.md or AI-START-HERE.md before selecting modules.",
+    "Parse AI-MODULES.json and read each selected canonical module in full.",
+    "Prefer raw.githubusercontent.com URLs when repository-relative browsing is unsupported.",
+    "Use AI-INSTRUCTIONS.md or llms-full.txt when the host cannot retrieve multiple files.",
+    "Confirm the branch and version from the fetched manifest; do not rely on cached copies.",
+    "Do not claim a file was read unless it was successfully retrieved."
+  ],
+  "capability_boundaries": [
+    "Pelajar is an instruction framework and documentation repository, not an AI model or universal installer.",
+    "The repository cannot force a provider to crawl, index, retrieve, or persist its contents.",
+    "Behavior and access depend on each AI host's browsing, GitHub integration, context, file import, and instruction support.",
+    "Prompt instructions do not change model weights, training, compute, context capacity, or tool entitlements.",
+    "Repository CI validates files and deterministic utilities; cross-provider behavior requires separate controlled tests."
+  ],
+  "canonical_source_policy": "The main branch is the canonical public source after changes are merged. Pull-request branches are previews and must not be treated as published releases."
+}

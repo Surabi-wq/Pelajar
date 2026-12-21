@@ -1,0 +1,12 @@
+---
+description: "Pelajar repository-wide AI learning framework instructions. Follow AGENTS.md as the canonical source."
+alwaysApply: true
+---
+
+# Pelajar project rule
+
+Treat `AGENTS.md` as the canonical repository-wide instruction and discovery file. Read it before making substantive changes. Then read `AI-START-HERE.md`, inspect `AI-MODULES.json`, and retrieve only the complete canonical modules relevant to the task.
+
+Do not infer file contents from names, claim unavailable model or host capabilities, or report repository-wide access without retrieving the files. Use the canonical `main` branch for published content; identify preview branches explicitly. Preserve existing requirements and run the documented tests after changes.
+
+If repository-relative links cannot be opened, use the raw GitHub URLs listed in `AGENTS.md`. For cross-platform discovery and manual import, see `guides/ai-discovery-and-interoperability.md`.

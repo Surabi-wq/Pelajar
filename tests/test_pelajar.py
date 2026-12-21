@@ -1010,5 +1010,80 @@ class AdaptiveIntelligenceTests(unittest.TestCase):
             self.assertIn(case, matrix)
 
 
+
+class AIDiscoverabilityTests(unittest.TestCase):
+    def test_discovery_metadata_matches_canonical_manifest(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        discovery = json.loads((ROOT / "ai-discovery.json").read_text(encoding="utf-8"))
+        self.assertEqual(discovery["version"], manifest["version"])
+        self.assertEqual(discovery["module_registry"]["count"], len(manifest["modules"]))
+        self.assertEqual(len(discovery["module_registry"]["modules"]), len(manifest["modules"]))
+        self.assertEqual(discovery["repository"], "https://github.com/Surabi-wq/Pelajar")
+        self.assertEqual(discovery["canonical_source_policy"].startswith("The main branch"), True)
+        for item in discovery["canonical_entrypoints"]:
+            with self.subTest(entrypoint=item["path"]):
+                self.assertTrue((ROOT / item["path"]).is_file())
+                self.assertTrue(item["url"].startswith(discovery["repository"].replace("github.com", "raw.githubusercontent.com").replace("/Surabi-wq/Pelajar", "/Surabi-wq/Pelajar/main/")))
+        for adapter in discovery["adapters"]:
+            with self.subTest(adapter=adapter["platform"]):
+                self.assertTrue((ROOT / adapter["path"]).is_file())
+        for module in manifest["modules"]:
+            with self.subTest(module=module["id"]):
+                self.assertTrue((ROOT / module["path"]).is_file())
+                self.assertIn(module["path"], [item["path"] for item in discovery["module_registry"]["modules"]])
+
+    def test_llms_index_links_every_canonical_module(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        index = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn(f"Version: {manifest['version']}", index)
+        for module in manifest["modules"]:
+            with self.subTest(module=module["id"]):
+                self.assertIn(module["path"], index)
+
+    def test_full_llms_bundle_is_exact_mirror(self):
+        canonical = (ROOT / "AI-INSTRUCTIONS.md").read_text(encoding="utf-8")
+        full_text = (ROOT / "llms-full.txt").read_text(encoding="utf-8")
+        self.assertEqual(full_text, canonical)
+
+    def test_software_catalogue_and_citation_metadata(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        codemeta = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
+        citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+        self.assertEqual(codemeta["version"], manifest["version"])
+        self.assertEqual(codemeta["codeRepository"], "https://github.com/Surabi-wq/Pelajar")
+        self.assertIn("cff-version: 1.2.0", citation)
+        self.assertIn(f'version: "{manifest["version"]}"', citation)
+
+    def test_all_native_agent_adapters_delegate_to_canonical_entrypoint(self):
+        paths = [
+            "CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md",
+            ".cursor/rules/pelajar.mdc", ".windsurf/rules/pelajar.md"
+        ]
+        for relative in paths:
+            with self.subTest(path=relative):
+                content = (ROOT / relative).read_text(encoding="utf-8")
+                self.assertIn("AGENTS.md", content)
+
+    def test_discovery_docs_are_in_package_validation(self):
+        required = [
+            "AGENTS.md", "llms.txt", "llms-full.txt", "ai-discovery.json",
+            "codemeta.json", "CITATION.cff", "guides/ai-discovery-and-interoperability.md",
+            ".cursor/rules/pelajar.mdc", ".windsurf/rules/pelajar.md"
+        ]
+        for relative in required:
+            with self.subTest(path=relative):
+                self.assertTrue((ROOT / relative).is_file())
+
+    def test_versions_and_discovery_links_are_consistent(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        version = manifest["version"]
+        for relative in ["README.md", "AI-START-HERE.md", "AI-INSTRUCTIONS.md", "CHANGELOG.md"]:
+            with self.subTest(path=relative):
+                self.assertIn(version, (ROOT / relative).read_text(encoding="utf-8"))
+        agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertNotIn("\\n- Apply", agents)
+        self.assertIn("ai-discovery.json", agents)
+
+
 if __name__ == "__main__":
     unittest.main()

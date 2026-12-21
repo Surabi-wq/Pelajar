@@ -7,6 +7,13 @@
 - Added 23 manual validation scenarios and automated regression coverage for selection, history, malformed data, and CLI operations.
 - No automatic telemetry, provider calls, model-weight updates, or claims of model/premium-tier equivalence.
 
+### AI discoverability and cross-platform interoperability
+- Added structured `ai-discovery.json` with the canonical repository identity, raw entry points, all 28 module records, native agent adapters, and explicit retrieval limitations.
+- Rebuilt `llms.txt` as a complete compact index and added `llms-full.txt` as an exact mirror of the complete instruction bundle.
+- Added `codemeta.json` and `CITATION.cff` for software catalogues and citation workflows.
+- Added Cursor and Windsurf workspace rules while retaining the AGENTS.md, Claude Code, Gemini CLI, and GitHub Copilot adapters.
+- Added a cross-platform discovery guide and automated consistency tests for manifest coverage, links, metadata, mirrors, and version identity.
+
 ### Validation boundary
 - Historical scores are evaluator-supplied judgments and influence workflow selection only after a configurable minimum sample count.
 - Repository tests validate deterministic logic and packaging; live model/strategy effectiveness still requires controlled evaluation on target hosts.

@@ -35,11 +35,25 @@ For complex work, use `instructions/cross-model-cooperative-intelligence.md` onl
 - Complete instruction bundle: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-INSTRUCTIONS.md
 - Single-prompt setup: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-UNIVERSAL-PROMPT.md
 - Discovery index: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/llms.txt
+- Full LLM text bundle: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/llms-full.txt
+- Structured AI discovery metadata: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/ai-discovery.json
+
+## Machine-readable discovery and canonical source
+
+- Structured discovery metadata: [ai-discovery.json](ai-discovery.json).
+- Compact LLM index: [llms.txt](llms.txt).
+- Full LLM text mirror: [llms-full.txt](llms-full.txt).
+- Software catalogue metadata: [codemeta.json](codemeta.json).
+- Citation metadata: [CITATION.cff](CITATION.cff).
+- Cross-platform setup guide: [guides/ai-discovery-and-interoperability.md](guides/ai-discovery-and-interoperability.md).
+
+Use `main` as the canonical published branch. Pull-request branches are previews, not released canonical content. Confirm the version from `AI-MODULES.json` after retrieving it. Read selected modules in full; a search result, filename, or snippet is not equivalent to reading the file. If only one text field is available, use `AI-UNIVERSAL-PROMPT.md`; if multi-file retrieval is unavailable, use `AI-INSTRUCTIONS.md` or `llms-full.txt`.
 
 ## Loading and execution rules
 
 - Apply `instructions/cross-model-answer-quality.md` to every request as the 3.6.0 capability-adaptive quality contract: use one observable standard, adapt decomposition and verification to actual session capabilities, preserve long-input constraints, and use honest fallbacks without claiming model-tier equivalence. For controlled behavior testing, use `tests/cross-model-capability-validation.md`.
-- For complex, multi-part, high-impact, or context-heavy tasks—especially on constrained models—apply `instructions/legacy-model-capability-bridge.md` using separate PLAN → SOLVE → AUDIT → FINALIZE turns and explicit handoff artifacts where possible. The local `tools/capability_bridge.py` generates prompts only; it does not call a provider. Do not claim model-tier equivalence or independent review unless actually performed.\n- Apply `instructions/response-intelligence-engine.md` to substantive answers for theory, reasoning, evidence calibration, quantitative verification, and student misconception repair. This strengthens answer substance without replacing existing modules.
+- For complex, multi-part, high-impact, or context-heavy tasks—especially on constrained models—apply `instructions/legacy-model-capability-bridge.md` using separate PLAN → SOLVE → AUDIT → FINALIZE turns and explicit handoff artifacts where possible. The local `tools/capability_bridge.py` generates prompts only; it does not call a provider. Do not claim model-tier equivalence or independent review unless actually performed.
+- Apply `instructions/response-intelligence-engine.md` to substantive answers for theory, reasoning, evidence calibration, quantitative verification, and student misconception repair. This strengthens answer substance without replacing existing modules.
 - Apply `instructions/visual-response-standard.md` as the cross-cutting presentation layer: select purposeful visuals, preserve data integrity, provide renderer-compatible fallbacks, and treat generated visual payloads as untrusted.
 - Apply `instructions/adaptive-academic-intelligence.md` when bounded self-correction, scientific reasoning, misconception repair, or adaptive depth materially improves a substantive answer. Do not expose private chain-of-thought or claim guaranteed correctness.
 - Apply `instructions/intelligent-learning-retention.md` for study plans, review schedules, and retention strategies.

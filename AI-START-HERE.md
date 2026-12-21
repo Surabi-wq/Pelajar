@@ -4,6 +4,12 @@
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
+## Machine-readable discovery
+
+For automated repository discovery, use [llms.txt](llms.txt) as the compact index, [ai-discovery.json](ai-discovery.json) as structured metadata, and [AI-MODULES.json](AI-MODULES.json) as the authoritative module registry. [llms-full.txt](llms-full.txt) mirrors the complete consolidated bundle for systems that prefer one large text resource. Use [the interoperability guide](guides/ai-discovery-and-interoperability.md) for platform-specific loading and verification.
+
+The public `main` branch is canonical. Pull-request branches are previews. Always confirm the current version from the retrieved manifest instead of relying on cached context.
+
 ## Fastest compatible setup
 1. If the AI can only accept one instruction or cannot reliably open multiple repository files, use the copy-ready [Universal AI Prompt](AI-UNIVERSAL-PROMPT.md). It is written in plain, direct language and does not require special tools.
 2. If the AI can retrieve repository files, continue with the modular setup below.

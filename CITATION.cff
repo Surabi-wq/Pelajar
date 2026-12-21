@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Pelajar, cite the repository using this metadata."
+title: "Pelajar: Universal AI Study and Learning Instruction Framework"
+type: software
+version: "4.0.0"
+repository-code: "https://github.com/Surabi-wq/Pelajar"
+url: "https://github.com/Surabi-wq/Pelajar"
+license: MIT
+abstract: >-
+  A provider-neutral, modular instruction framework for AI-assisted learning,
+  tutoring, academic reasoning, factual accuracy, study retention, and
+  cross-model workflow orchestration. Pelajar is an instruction framework,
+  not an AI model or universal installer.
+keywords:
+  - AI learning framework
+  - AI tutor
+  - AI agent instructions
+  - academic reasoning
+  - cross-model compatibility
+  - study retention

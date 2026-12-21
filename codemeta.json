@@ -1,0 +1,33 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Pelajar",
+  "alternateName": "Pelajar Universal AI Study & Learning System",
+  "description": "A modular, provider-neutral instruction framework for AI-assisted study, tutoring, academic reasoning, factual accuracy, learning retention, and workflow orchestration.",
+  "identifier": "https://github.com/Surabi-wq/Pelajar",
+  "codeRepository": "https://github.com/Surabi-wq/Pelajar",
+  "issueTracker": "https://github.com/Surabi-wq/Pelajar/issues",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "version": "4.0.0",
+  "programmingLanguage": [
+    "Python"
+  ],
+  "runtimePlatform": "Python 3.9 or newer; standard-library utilities",
+  "applicationCategory": "EducationalApplication",
+  "keywords": [
+    "AI learning framework",
+    "AI tutor instructions",
+    "universal AI prompt",
+    "AI agent instructions",
+    "study assistant",
+    "academic reasoning",
+    "cross-model compatibility",
+    "AI workflow orchestration",
+    "learning retention",
+    "homework accuracy"
+  ],
+  "readme": "README.md",
+  "releaseNotes": "CHANGELOG.md",
+  "softwareRequirements": "Python >=3.9 for local prompt tooling; AI host must support text instructions or repository retrieval.",
+  "url": "https://github.com/Surabi-wq/Pelajar"
+}

@@ -6,6 +6,24 @@
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
+## Machine-readable AI discovery and interoperability
+
+Pelajar publishes several complementary entry points so AI assistants, coding agents, search/indexing systems, and software catalogues can identify and retrieve the project:
+
+- [`AGENTS.md`](AGENTS.md) — canonical repository-wide agent entry point.
+- [`llms.txt`](llms.txt) — compact LLM-oriented project and module index.
+- [`llms-full.txt`](llms-full.txt) — full-text mirror of the consolidated instructions.
+- [`ai-discovery.json`](ai-discovery.json) — structured discovery metadata, adapter inventory, and raw URLs.
+- [`AI-MODULES.json`](AI-MODULES.json) — authoritative registry of 28 canonical instruction modules.
+- [`codemeta.json`](codemeta.json) and [`CITATION.cff`](CITATION.cff) — software catalogue and citation metadata.
+- [Cross-platform interoperability guide](guides/ai-discovery-and-interoperability.md) — setup, retrieval, and verification instructions.
+
+The repository also includes native instruction adapters for AGENTS-compatible agents, Claude Code, Gemini CLI, GitHub Copilot, Cursor, and Windsurf. These adapters point to the same canonical instructions rather than maintaining divergent copies.
+
+For AI systems with URL access, begin with the repository URL or raw [AGENTS.md](https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AGENTS.md). For one-field systems, import [AI-UNIVERSAL-PROMPT.md](AI-UNIVERSAL-PROMPT.md). For systems unable to retrieve multiple files, use [AI-INSTRUCTIONS.md](AI-INSTRUCTIONS.md) or [llms-full.txt](llms-full.txt).
+
+This improves machine readability and retrieval paths; it cannot force third-party providers to crawl or index the repository, nor guarantee that every model can access or follow it.
+
 ## AI-agent discovery and one-link access
 
 **For coding agents, start with [AGENTS.md](AGENTS.md).** It is the repository-wide agent entry point and explains how to discover, retrieve, and apply Pelajar's canonical instructions. Claude Code, Gemini, and GitHub Copilot also have native adapter files in the repository.

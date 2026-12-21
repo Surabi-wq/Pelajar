@@ -9,6 +9,10 @@
 
 Read this entire file from beginning to end. It contains the master instruction and all current canonical learning modules in one document. Do not stop after the introduction or summarize only the first section. Apply the master instruction and select relevant modules for each request. Do not claim access to files outside this bundle unless you actually opened them.
 
+## AI repository discovery and retrieval protocol
+
+When this bundle is supplied from the Pelajar repository, the canonical public source is https://github.com/Surabi-wq/Pelajar on the `main` branch. For repository-aware agents, retrieve `AGENTS.md` and `AI-START-HERE.md`, then parse `AI-MODULES.json` and load selected canonical modules in full. Machine-readable discovery resources are `llms.txt`, `llms-full.txt`, and `ai-discovery.json`; software catalogue metadata is in `codemeta.json` and `CITATION.cff`. If multi-file retrieval is unavailable, this complete bundle is the fallback. If URL retrieval is unavailable, use repository ZIP/file upload or paste `AI-UNIVERSAL-PROMPT.md` into a supported instruction field. Confirm the version from the fetched manifest and report which files were actually retrieved. Third-party providers control their own crawling, indexing, access, and instruction persistence; no universal discovery guarantee is possible.
+
 ## Contents
 1. instructions/master-learning-instruction.md
 2. instructions/study-notes.md
