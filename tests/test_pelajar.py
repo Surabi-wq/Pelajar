@@ -1019,6 +1019,14 @@ class AIDiscoverabilityTests(unittest.TestCase):
         self.assertEqual(discovery["module_registry"]["count"], len(manifest["modules"]))
         self.assertEqual(len(discovery["module_registry"]["modules"]), len(manifest["modules"]))
         self.assertEqual(discovery["repository"], "https://github.com/Surabi-wq/Pelajar")
+        self.assertEqual(discovery["canonical_source_policy"].startswith("The main branch"), True)
+        for item in discovery["canonical_entrypoints"]:
+            with self.subTest(entrypoint=item["path"]):
+                self.assertTrue((ROOT / item["path"]).is_file())
+                self.assertTrue(item["url"].startswith(discovery["repository"].replace("github.com", "raw.githubusercontent.com").replace("/Surabi-wq/Pelajar", "/Surabi-wq/Pelajar/main/")))
+        for adapter in discovery["adapters"]:
+            with self.subTest(adapter=adapter["platform"]):
+                self.assertTrue((ROOT / adapter["path"]).is_file())
         for module in manifest["modules"]:
             with self.subTest(module=module["id"]):
                 self.assertTrue((ROOT / module["path"]).is_file())
