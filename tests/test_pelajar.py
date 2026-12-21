@@ -564,7 +564,7 @@ class PromptBuilderTests(unittest.TestCase):
 
     def test_orchestration_module_is_registered_and_preserves_learning_system(self):
         manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["version"], "3.6.0")
+        self.assertEqual(manifest["version"], "3.7.0")
         module = next(item for item in manifest["modules"] if item["id"] == "universal-response-orchestration")
         self.assertEqual(module["path"], "instructions/universal-response-orchestration.md")
         content = (ROOT / "instructions" / "universal-response-orchestration.md").read_text(encoding="utf-8")
@@ -639,7 +639,7 @@ class PromptBuilderTests(unittest.TestCase):
 
     def test_homework_manifest_and_release_metadata_are_synchronized(self):
         manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["version"], "3.6.0")
+        self.assertEqual(manifest["version"], "3.7.0")
         module = next(item for item in manifest["modules"] if item["id"] == "homework")
         self.assertIn("independently check", module["description"])
         self.assertIn("source-grounded assignment responses", module["triggers"])
