@@ -531,7 +531,7 @@ class PromptBuilderTests(unittest.TestCase):
                 self.assertIn("Capability-aware execution", prompt)
                 self.assertIn("Long inputs and context limits", prompt)
         content = (ROOT / "instructions" / "cross-model-answer-quality.md").read_text(encoding="utf-8")
-        for phrase in ("task-specific capability envelope", "bounded self-review", "low-capability and tool-constrained fallback", "premium-model equivalence", "Observable answer-quality rubric"):
+        for phrase in ("task-specific capability envelope", "Bounded self-review", "Low-capability and tool-constrained fallback", "technically equivalent to a newer or paid model", "Observable answer-quality rubric"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, content)
 
@@ -589,7 +589,7 @@ class PromptBuilderTests(unittest.TestCase):
 
     def test_homework_manifest_and_release_metadata_are_synchronized(self):
         manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["version"], "3.5.0")
+        self.assertEqual(manifest["version"], "3.6.0")
         module = next(item for item in manifest["modules"] if item["id"] == "homework")
         self.assertIn("independently check", module["description"])
         self.assertIn("source-grounded assignment responses", module["triggers"])
