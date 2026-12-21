@@ -6,6 +6,10 @@ This repository is **Pelajar**, a provider-neutral, modular AI learning and tuto
 
 Apply `instructions/ai-compatibility-runtime.md` when selecting workflows or relying on host tools. Confirm capabilities from the actual host/session or explicit configuration; do not infer them from model/provider names. The offline resolver `tools/compatibility_runtime.py` only recommends a strategy and fallbacks; it does not execute tasks or call providers.
 
+## Adaptive AI Intelligence Ecosystem (4.0.0)
+
+For workflow selection, read `instructions/adaptive-ai-intelligence-ecosystem.md`. Use `tools/adaptive_intelligence.py` only with explicitly declared host capabilities and user-recorded evaluation results. Its recommendation is offline and advisory; it does not call models, execute strategies, collect telemetry, or change model weights. See `tests/adaptive-intelligence-validation.md`.
+
 ## Cross-model cooperation (3.9.0)
 
 For complex work, use `instructions/cross-model-cooperative-intelligence.md` only when multiple AI participants are actually available or the user supplies their outputs. Do not infer multi-model execution from model names. Blind independent solvers must not see one another's drafts; reconcile claim conflicts through source inspection and derivations, not majority vote. `tools/cooperative_intelligence.py` prepares prompt packets and reconciles declared metadata offline; it does not call providers or verify source contents.
