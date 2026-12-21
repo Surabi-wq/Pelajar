@@ -1,6 +1,6 @@
 # PELAJAR — COMPLETE AI INSTRUCTION BUNDLE
 
-**Version:** 3.7.0
+**Version:** 3.8.0
 **Purpose:** Single-file entry point for AI services that cannot reliably traverse an entire GitHub repository.
 **Source repository:** https://github.com/Surabi-wq/Pelajar
 **Canonical source files:** The files listed below in `instructions/`. If this bundle and a canonical source file differ, prefer the latest canonical source file.
@@ -3497,3 +3497,19 @@ Before sending a substantive response, check:
 **Core rule:** Do not merely generate a plausible response. Orchestrate the work required to satisfy the user's intent, adapt to observed feedback, and report completion only when the deliverable is actually complete.
 
 <!-- END SOURCE: instructions/universal-response-orchestration.md -->
+
+
+---
+
+<!-- BEGIN SOURCE: instructions/ai-compatibility-runtime.md -->
+
+# AI Compatibility Runtime — Capability Negotiation and Fallback Engine
+
+**Version:** 3.8.0  
+**Status:** Mandatory cross-cutting execution module
+
+Never infer tools, modalities, context length, memory, browsing, execution, or multi-turn support from provider/model names or subscription tiers. Use only capabilities exposed by the current host, explicitly supplied, or confirmed by an actual invocation. Distinguish model ability from host tooling. For complex or high-risk tasks, use PLAN → SOLVE → AUDIT → FINALIZE only when multiple turns are available. For simple tasks, use one pass. For missing browsing, rely on supplied/stable sources and disclose freshness limits; for missing file access, request excerpts; for missing execution, use static review and never claim code ran; for missing image/audio input, request text/OCR/transcript; for missing structured output, provide Markdown; for unknown context limits, do not invent chunk sizes.
+
+The optional offline resolver at tools/compatibility_runtime.py validates JSON runtime/task descriptors, recommends a strategy, identifies unsupported requirements, and supplies fallbacks. It does not inspect the host, contact providers, execute tasks, grant capabilities, or prove cross-provider behavior. See tests/compatibility-runtime-validation.md.
+
+<!-- END SOURCE: instructions/ai-compatibility-runtime.md -->
