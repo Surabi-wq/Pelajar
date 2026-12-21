@@ -17,7 +17,7 @@ For each task:
 2. Enumerate only strategies that the current host can actually perform.
 3. Exclude any strategy whose declared requirements are not present in the supplied capability list.
 4. Compare compatible strategies using verified historical outcomes for the same task type.
-5. Require a configurable minimum sample count before allowing historical performance to influence selection.
+5. Require a configurable minimum sample count before allowing historical performance to influence selection. High-risk tasks require twice the configured minimum; critical tasks require three times the minimum.
 6. With insufficient evidence, choose the declared safe default or a conservative compatible fallback and label the decision as cold-start.
 7. Explain the sample size, score, uncertainty, and reason for the recommendation.
 
@@ -52,7 +52,7 @@ If history is missing, malformed, too small, or mismatched to the task category,
 
 ## 7. Local usage
 
-Create a task descriptor containing `schema_version`, `task_id`, `task_type`, `required_capabilities`, `available_capabilities`, and strategy candidates. Each candidate has an `id`, a `requires` array, and an optional `safe_default` flag.
+Create a task descriptor containing `schema_version`, `task_id`, `task_type`, `required_capabilities`, `available_capabilities`, and strategy candidates. Each candidate has an `id`, a `requires` array, and an optional `safe_default` flag. The task may declare `risk` as low, medium, high, or critical (default: medium). Missing task-required capabilities block recommendation even if a weaker fallback candidate is otherwise compatible.
 
 ```bash
 python tools/adaptive_intelligence.py recommend --task-file task.json --history-file outcomes.json
