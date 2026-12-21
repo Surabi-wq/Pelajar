@@ -877,6 +877,13 @@ class CooperativeIntelligenceTests(unittest.TestCase):
             with self.subTest(profile=profile):
                 self.assertIn("# Mandatory module: Cross-Model Cooperative Intelligence", pelajar.read_prompt(profile))
 
+    def test_cooperative_manifest_and_release_metadata(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["version"], "3.9.0")
+        module = next(item for item in manifest["modules"] if item["id"] == "cross-model-cooperative-intelligence")
+        self.assertEqual(module["path"], "instructions/cross-model-cooperative-intelligence.md")
+        self.assertTrue((ROOT / "tools" / "cooperative_intelligence.py").is_file())
+
     def test_manual_validation_matrix_exists(self):
         matrix = (ROOT / "tests" / "cooperative-intelligence-validation.md").read_text(encoding="utf-8")
         for case in ("CCI-01", "CCI-09", "CCI-18", "CCI-20"):
