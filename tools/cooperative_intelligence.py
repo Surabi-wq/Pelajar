@@ -92,7 +92,7 @@ def _validate_evidence(item: Any, where: str) -> dict:
     evidence_id = _nonempty(item.get("evidence_id"), f"{where}.evidence_id")
     source_id = _nonempty(item.get("source_id"), f"{where}.source_id")
     source_type = item.get("source_type")
-    if source_type not in VALID_EVIDENCE_TYPES:
+    if not isinstance(source_type, str) or source_type not in VALID_EVIDENCE_TYPES:
         raise ValueError(f"{where}.source_type must be one of {sorted(VALID_EVIDENCE_TYPES)}")
     description = _nonempty(item.get("description"), f"{where}.description")
     return {"evidence_id": evidence_id, "source_id": source_id,
@@ -134,7 +134,7 @@ def reconcile(bundle: dict) -> dict:
             claim_id = _nonempty(claim.get("claim_id"), f"{cwhere}.claim_id")
             claim_text = _nonempty(claim.get("text"), f"{cwhere}.text")
             stance = claim.get("stance")
-            if stance not in VALID_STANCES:
+            if not isinstance(stance, str) or stance not in VALID_STANCES:
                 raise ValueError(f"{cwhere}.stance must be support or refute")
             evidence = claim.get("evidence", [])
             if not isinstance(evidence, list):
