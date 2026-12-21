@@ -26,7 +26,7 @@ This repository is **Pelajar**, a provider-neutral, modular AI learning and tuto
 
 ## Loading and execution rules
 
-- Apply `instructions/cross-model-answer-quality.md` to every request as the shared minimum answer-quality contract across providers.
+- Apply `instructions/cross-model-answer-quality.md` to every request as the 3.6.0 capability-adaptive quality contract: use one observable standard, adapt decomposition and verification to actual session capabilities, preserve long-input constraints, and use honest fallbacks without claiming model-tier equivalence. For controlled behavior testing, use `tests/cross-model-capability-validation.md`.
 - Apply `instructions/response-intelligence-engine.md` to substantive answers for theory, reasoning, evidence calibration, quantitative verification, and student misconception repair. This strengthens answer substance without replacing existing modules.
 - Apply `instructions/visual-response-standard.md` as the cross-cutting presentation layer: select purposeful visuals, preserve data integrity, provide renderer-compatible fallbacks, and treat generated visual payloads as untrusted.
 - Apply `instructions/adaptive-academic-intelligence.md` when bounded self-correction, scientific reasoning, misconception repair, or adaptive depth materially improves a substantive answer. Do not expose private chain-of-thought or claim guaranteed correctness.

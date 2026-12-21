@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "Pelajar",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "loading_strategy": "universal_prompt_or_master_then_relevant_modules",
   "entrypoint": "AI-START-HERE.md",
   "canonical_master": "instructions/master-learning-instruction.md",
@@ -63,9 +63,12 @@
       "triggers": [
         "all user requests",
         "cross-provider answer consistency",
-        "minimum answer quality and constrained-model fallback"
+        "capability-aware task decomposition and effort allocation",
+        "context-limited and tool-constrained execution",
+        "evidence grounding and bounded verification",
+        "manual cross-model capability evaluation"
       ],
-      "description": "Mandatory cross-model quality floor: request understanding, complete coverage, clear explanation, evidence discipline, low-capability fallback, and final quality gate. Preserves existing learning methods and references."
+      "description": "Mandatory 3.6.0 cross-model intelligence standard: one observable answer-quality contract with capability-aware execution, context-preserving decomposition, task-specific reasoning and verification, honest fallbacks, and controlled evaluation. Improves process consistency without claiming underlying model or premium-tier equivalence."
     },
     {
       "id": "universal-compatibility",
