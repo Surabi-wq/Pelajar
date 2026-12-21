@@ -35,6 +35,7 @@ class PromptBuilderTests(unittest.TestCase):
             "universal-response-orchestration": "# Mandatory module: Universal Response Orchestration",
             "capability-bridge": "# Mandatory module: Legacy-Model Capability Bridge",
             "compatibility-runtime": "# Mandatory module: AI Compatibility Runtime",
+            "cooperative-intelligence": "# Mandatory module: Cross-Model Cooperative Intelligence",
         }
         for key in pelajar.MODULES:
             if key in mandatory_modules:
@@ -58,6 +59,8 @@ class PromptBuilderTests(unittest.TestCase):
                 self.assertIn("# Mandatory module: Visual Response & Communication Standard", prompt)
                 self.assertIn("# Mandatory module: Universal Response Orchestration", prompt)
                 self.assertIn("# Mandatory module: Legacy-Model Capability Bridge", prompt)
+                self.assertIn("# Mandatory module: AI Compatibility Runtime", prompt)
+                self.assertIn("# Mandatory module: Cross-Model Cooperative Intelligence", prompt)
 
     def test_response_calibration_is_mandatory_for_every_profile(self):
         for profile in pelajar.PROFILES:
@@ -552,7 +555,7 @@ class PromptBuilderTests(unittest.TestCase):
 
     def test_cross_model_manifest_release_metadata_is_synchronized(self):
         manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["version"], "3.8.0")
+        self.assertEqual(manifest["version"], "3.9.0")
         module = next(item for item in manifest["modules"] if item["id"] == "cross-model-answer-quality")
         self.assertIn("capability-aware", module["description"])
         self.assertIn("context-limited and tool-constrained execution", module["triggers"])
@@ -567,7 +570,7 @@ class PromptBuilderTests(unittest.TestCase):
 
     def test_orchestration_module_is_registered_and_preserves_learning_system(self):
         manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["version"], "3.8.0")
+        self.assertEqual(manifest["version"], "3.9.0")
         module = next(item for item in manifest["modules"] if item["id"] == "universal-response-orchestration")
         self.assertEqual(module["path"], "instructions/universal-response-orchestration.md")
         content = (ROOT / "instructions" / "universal-response-orchestration.md").read_text(encoding="utf-8")
@@ -593,7 +596,7 @@ class PromptBuilderTests(unittest.TestCase):
 
     def test_capability_bridge_manifest_and_release_metadata(self):
         manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["version"], "3.8.0")
+        self.assertEqual(manifest["version"], "3.9.0")
         module = next(item for item in manifest["modules"] if item["id"] == "legacy-model-capability-bridge")
         self.assertEqual(module["path"], "instructions/legacy-model-capability-bridge.md")
         self.assertIn("stages", module["description"])
@@ -678,7 +681,7 @@ class PromptBuilderTests(unittest.TestCase):
 
     def test_homework_manifest_and_release_metadata_are_synchronized(self):
         manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["version"], "3.8.0")
+        self.assertEqual(manifest["version"], "3.9.0")
         module = next(item for item in manifest["modules"] if item["id"] == "homework")
         self.assertIn("independently check", module["description"])
         self.assertIn("source-grounded assignment responses", module["triggers"])
@@ -740,6 +743,152 @@ class CompatibilityRuntimeTests(unittest.TestCase):
         for profile in pelajar.PROFILES:
             with self.subTest(profile=profile):
                 self.assertIn("# Mandatory module: AI Compatibility Runtime", pelajar.read_prompt(profile))
+
+
+class CooperativeIntelligenceTests(unittest.TestCase):
+    def setUp(self):
+        self.task = {"schema_version": "1.0", "task_id": "test-001", "task": "Explain a testable claim."}
+
+    def test_prepare_generates_five_role_packets(self):
+        import cooperative_intelligence as ci
+        result = ci.prepare(self.task)
+        self.assertEqual(len(result["assignments"]), 5)
+        roles = [item["role"] for item in result["assignments"]]
+        self.assertEqual(roles, ["solver_a", "solver_b", "verifier", "critic", "synthesizer"])
+        self.assertIn("only the original task", result["assignments"][0]["independence_boundary"])
+
+    def test_prepare_supports_minimum_role_selection(self):
+        import cooperative_intelligence as ci
+        result = ci.prepare({**self.task, "roles": ["solver_a", "verifier"]})
+        self.assertEqual([item["role"] for item in result["assignments"]], ["solver_a", "verifier"])
+
+    def test_prepare_rejects_missing_task_id(self):
+        import cooperative_intelligence as ci
+        with self.assertRaises(ValueError):
+            ci.prepare({"schema_version": "1.0", "task": "Explain"})
+
+    def test_reconcile_flags_support_and_refutation_as_contested(self):
+        import cooperative_intelligence as ci
+        bundle = {"schema_version": "1.0", "task_id": "t1", "responses": [
+            {"response_id": "r1", "contributor_id": "a", "role": "solver_a",
+             "claims": [{"claim_id": "c1", "text": "Claim X", "stance": "support", "evidence": []}]},
+            {"response_id": "r2", "contributor_id": "b", "role": "solver_b",
+             "claims": [{"claim_id": "c1", "text": "Claim X", "stance": "refute", "evidence": []}]}
+        ]}
+        self.assertEqual(ci.reconcile(bundle)["claims"][0]["status"], "contested")
+
+    def test_agreement_without_sources_is_not_verification(self):
+        import cooperative_intelligence as ci
+        bundle = {"schema_version": "1.0", "task_id": "t1", "responses": [
+            {"response_id": "r1", "contributor_id": "a", "role": "solver_a",
+             "claims": [{"claim_id": "c1", "text": "Claim X", "stance": "support", "evidence": []}]},
+            {"response_id": "r2", "contributor_id": "b", "role": "solver_b",
+             "claims": [{"claim_id": "c1", "text": "Claim X", "stance": "support", "evidence": []}]}
+        ]}
+        self.assertEqual(ci.reconcile(bundle)["claims"][0]["status"], "agreement_unverified")
+
+    def test_two_distinct_declared_sources_are_corroborated_not_proven(self):
+        import cooperative_intelligence as ci
+        bundle = {"schema_version": "1.0", "task_id": "t1", "responses": [
+            {"response_id": "r1", "contributor_id": "a", "role": "solver_a",
+             "claims": [{"claim_id": "c1", "text": "Claim X", "stance": "support",
+              "evidence": [{"evidence_id": "e1", "source_id": "s1", "source_type": "primary", "description": "Source one"}]}]},
+            {"response_id": "r2", "contributor_id": "b", "role": "solver_b",
+             "claims": [{"claim_id": "c1", "text": "Claim X", "stance": "support",
+              "evidence": [{"evidence_id": "e2", "source_id": "s2", "source_type": "secondary", "description": "Source two"}]}]}
+        ]}
+        result = ci.reconcile(bundle)
+        self.assertEqual(result["claims"][0]["status"], "evidence_corroborated")
+        self.assertIn("not that the claim is proven true", result["claims"][0]["evidence_limit"])
+
+    def test_repeated_source_id_does_not_count_twice(self):
+        import cooperative_intelligence as ci
+        bundle = {"schema_version": "1.0", "task_id": "t1", "responses": [
+            {"response_id": "r1", "contributor_id": "a", "role": "solver_a",
+             "claims": [{"claim_id": "c1", "text": "Claim X", "stance": "support",
+              "evidence": [{"evidence_id": "e1", "source_id": "same", "source_type": "primary", "description": "Same source"}]}]},
+            {"response_id": "r2", "contributor_id": "b", "role": "solver_b",
+             "claims": [{"claim_id": "c1", "text": "Claim X", "stance": "support",
+              "evidence": [{"evidence_id": "e2", "source_id": "same", "source_type": "primary", "description": "Same source"}]}]}
+        ]}
+        self.assertEqual(ci.reconcile(bundle)["claims"][0]["status"], "provisionally_supported")
+
+    def test_conflicting_text_variants_are_preserved(self):
+        import cooperative_intelligence as ci
+        bundle = {"schema_version": "1.0", "task_id": "t1", "responses": [
+            {"response_id": "r1", "contributor_id": "a", "role": "solver_a",
+             "claims": [{"claim_id": "c1", "text": "Claim X", "stance": "support", "evidence": []}]},
+            {"response_id": "r2", "contributor_id": "b", "role": "solver_b",
+             "claims": [{"claim_id": "c1", "text": "Claim Y", "stance": "support", "evidence": []}]}
+        ]}
+        result = ci.reconcile(bundle)["claims"][0]
+        self.assertTrue(result["text_collision"])
+        self.assertEqual(len(result["claim_text_variants"]), 2)
+        self.assertEqual(result["status"], "contested")
+
+    def test_rejects_duplicate_response_and_evidence_ids(self):
+        import cooperative_intelligence as ci
+        response = {"response_id": "r", "contributor_id": "a", "role": "solver",
+          "claims": [{"claim_id": "c", "text": "X", "stance": "support",
+          "evidence": [{"evidence_id": "e", "source_id": "s", "source_type": "primary", "description": "D"}]}]}
+        with self.assertRaises(ValueError):
+            ci.reconcile({"schema_version": "1.0", "task_id": "t", "responses": [response, response]})
+
+    def test_rejects_invalid_evidence_type(self):
+        import cooperative_intelligence as ci
+        bundle = {"schema_version": "1.0", "task_id": "t", "responses": [
+          {"response_id": "r", "contributor_id": "a", "role": "solver",
+           "claims": [{"claim_id": "c", "text": "X", "stance": "support",
+           "evidence": [{"evidence_id": "e", "source_id": "s", "source_type": "magic", "description": "D"}]}]}]}
+        with self.assertRaises(ValueError):
+            ci.reconcile(bundle)
+
+    def test_cli_prepare_writes_assignments_json(self):
+        with tempfile.TemporaryDirectory() as directory:
+            task = Path(directory) / "task.json"
+            output = Path(directory) / "assignments.json"
+            task.write_text(json.dumps(self.task), encoding="utf-8")
+            result = subprocess.run([sys.executable, str(ROOT / "tools" / "cooperative_intelligence.py"),
+                "prepare", "--task-file", str(task), "--output", str(output)],
+                capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(len(json.loads(output.read_text(encoding="utf-8"))["assignments"]), 5)
+
+    def test_cli_reconcile_writes_claim_ledger(self):
+        with tempfile.TemporaryDirectory() as directory:
+            responses = Path(directory) / "responses.json"
+            output = Path(directory) / "reconciled.json"
+            data = {"schema_version": "1.0", "task_id": "t", "responses": [
+                {"response_id": "r", "contributor_id": "a", "role": "solver",
+                 "claims": [{"claim_id": "c", "text": "X", "stance": "support", "evidence": []}]}]}
+            responses.write_text(json.dumps(data), encoding="utf-8")
+            result = subprocess.run([sys.executable, str(ROOT / "tools" / "cooperative_intelligence.py"),
+                "reconcile", "--responses-file", str(responses), "--output", str(output)],
+                capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(output.read_text(encoding="utf-8"))["claims"][0]["status"], "agreement_unverified")
+
+    def test_empty_response_bundle_is_rejected(self):
+        import cooperative_intelligence as ci
+        with self.assertRaises(ValueError):
+            ci.reconcile({"schema_version": "1.0", "task_id": "t", "responses": []})
+
+    def test_profile_packager_includes_cooperative_module(self):
+        for profile in pelajar.PROFILES:
+            with self.subTest(profile=profile):
+                self.assertIn("# Mandatory module: Cross-Model Cooperative Intelligence", pelajar.read_prompt(profile))
+
+    def test_cooperative_manifest_and_release_metadata(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["version"], "3.9.0")
+        module = next(item for item in manifest["modules"] if item["id"] == "cross-model-cooperative-intelligence")
+        self.assertEqual(module["path"], "instructions/cross-model-cooperative-intelligence.md")
+        self.assertTrue((ROOT / "tools" / "cooperative_intelligence.py").is_file())
+
+    def test_manual_validation_matrix_exists(self):
+        matrix = (ROOT / "tests" / "cooperative-intelligence-validation.md").read_text(encoding="utf-8")
+        for case in ("CCI-01", "CCI-09", "CCI-18", "CCI-20"):
+            self.assertIn(case, matrix)
 
 
 if __name__ == "__main__":
