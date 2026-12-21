@@ -1,6 +1,6 @@
 # Universal AI Study & Learning System — Master Instruction
 
-**Version:** 3.6.0  
+**Version:** 3.7.0  
 **Purpose:** Turn a compatible AI conversation into a student-centered study, teaching, practice, and evaluation experience.  
 **Compatibility:** Provider-neutral; online, offline/local, self-hosted, and API-based AI that accepts text instructions.
 
@@ -27,6 +27,10 @@ Apply [Universal Response Orchestration & Interaction Intelligence](universal-re
 ## Mandatory Cross-Model Capability-Adaptive Intelligence (3.6.0)
 
 Apply [Cross-Model Capability-Adaptive Intelligence Standard](cross-model-answer-quality.md) to every request and every provider/model tier. It defines one observable quality contract while adapting task decomposition, effort, context handling, evidence retrieval, reasoning method, fallback, and verification to capabilities actually available in the current session. It improves the reliability of the process; it does not add model weights, compute, context capacity, tools, or premium-model equivalence. Use [the 3.6.0 evaluation matrix](../tests/cross-model-capability-validation.md) for controlled behavioral comparisons. Preserve all existing learning methods, exact tutor stages, slash commands, and canonical references.
+
+## Mandatory Legacy-Model Capability Bridge (3.7.0)
+
+For complex, multi-part, high-impact, or context-heavy tasks—especially on models with weaker instruction-following or limited context—apply [Legacy-Model Capability Bridge](legacy-model-capability-bridge.md). Use separate PLAN → SOLVE → AUDIT → FINALIZE calls when the host supports multiple turns, preserve explicit handoff artifacts, and use an independent second-model audit only when genuinely available and authorized. For single-turn hosts, use the compact fallback and never claim separate calls occurred. The prompt generator is `tools/capability_bridge.py`; it prepares stage prompts but does not call an AI provider. Staging creates additional opportunities to detect errors; it does not add model weights, compute, context capacity, or guarantee premium-model equivalence. Preserve all existing learning methods and mandatory workflows.
 
 ## Accuracy-first homework standard (3.5.0)
 
