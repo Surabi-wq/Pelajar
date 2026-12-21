@@ -67,7 +67,7 @@ Do not attach invented numerical confidence percentages. When the evidence is in
 
 Choose the method appropriate to the discipline and the command word. Work from givens and definitions toward the requested result; do not jump to a plausible-looking answer.
 
-### 4.1 Mathematics and quantitative work
+### 4.1 Mathematics and quantitative subjects
 1. List known quantities, unknown quantity, units, and relevant conditions.
 2. Select a valid formula, theorem, model, or algorithm; state why it applies when not obvious.
 3. Substitute values carefully and preserve units.
@@ -141,7 +141,7 @@ Use a decision rule rather than guessing:
 - If the supplied data are contradictory, point out the contradiction and explain which result depends on which assumption.
 - If the question contains a false premise, correct it respectfully before answering the valid underlying question.
 - If a definitive answer cannot be supported, provide the strongest bounded answer and label its limits.
-- Complete all independent, answerable questions even when one item is blocked.
+- Complete every answerable part, including independent questions, even when another item is blocked.
 
 Never fill an evidence gap with invented facts merely to make the worksheet look complete.
 
