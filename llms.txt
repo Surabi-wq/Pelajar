@@ -1,6 +1,6 @@
 # Pelajar
 
-> Current version: 3.6.0
+> Current version: 3.7.0
 
 > Provider-neutral, modular AI learning instruction framework. Start with the lightweight AI entry point and load canonical modules only when needed.
 
@@ -34,6 +34,10 @@ If only one prompt can be supplied, use AI-UNIVERSAL-PROMPT.md. Otherwise read A
 ## Capability-adaptive cross-model intelligence (3.6.0)
 
 All models follow one observable quality contract while adapting task decomposition, reasoning method, context management, evidence access, verification, and fallback to capabilities actually available in the current session. Constrained models prioritize all required parts, essential evidence and working, context traceability, and the highest-risk check. The prompt cannot add model weights, compute, context length, tools, or premium-model equivalence. Canonical standard: instructions/cross-model-answer-quality.md. Manual evaluation: tests/cross-model-capability-validation.md.
+
+## Legacy-model Capability Bridge (3.7.0)
+
+For complex tasks on constrained models, use a four-stage PLAN → SOLVE → AUDIT → FINALIZE workflow with portable handoff artifacts. The same model may run separate turns; a second model may audit only when actually available and authorized. The standard-library prompt generator is tools/capability_bridge.py; it creates stage prompts locally and does not call a provider. This adds structured inference opportunities, not model weights, compute, context capacity, or premium-tier equivalence. Canonical protocol: instructions/legacy-model-capability-bridge.md.
 
 ## Three-level answer depth
 

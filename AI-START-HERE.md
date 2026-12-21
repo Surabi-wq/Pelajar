@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 3.6.0
+**Current version:** 3.7.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
@@ -14,6 +14,10 @@ For every assignment, load [homework-mode.md](instructions/homework-mode.md). Co
 ## Capability-adaptive quality across AI models (3.6.0)
 
 Apply [Cross-Model Capability-Adaptive Intelligence Standard](instructions/cross-model-answer-quality.md) to every request. All models follow the same observable quality contract, while execution adapts to their actual session capabilities: context, task complexity, evidence access, file/modality support, execution tools, and output format. For constrained models, decompose long tasks, preserve a compact ledger of required parts and verified facts, complete all answerable items, and verify the highest-risk result before optional elaboration. This improves process consistency, not raw model intelligence or premium-tier equivalence. Evaluate behavior with [the 18-scenario cross-model matrix](tests/cross-model-capability-validation.md); repository CI does not substitute for real provider testing.
+
+## Legacy-model Capability Bridge (3.7.0)
+
+When a task is complex, multi-part, high-impact, or likely to exceed a constrained model's context, use [Legacy-Model Capability Bridge](instructions/legacy-model-capability-bridge.md). The default staged workflow is PLAN → SOLVE → AUDIT → FINALIZE, using separate turns and explicit handoff artifacts. The provider-neutral prompt generator is [tools/capability_bridge.py](tools/capability_bridge.py). It creates stage prompts locally and does not make API calls. A staged workflow can improve discipline and error detection; it cannot grant premium model weights, compute, tools, or context capacity. For simple tasks, retain one-pass execution.
 
 ## Visual response and communication standard (3.0.0)
 

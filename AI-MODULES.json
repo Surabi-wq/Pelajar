@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "Pelajar",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "loading_strategy": "universal_prompt_or_master_then_relevant_modules",
   "entrypoint": "AI-START-HERE.md",
   "canonical_master": "instructions/master-learning-instruction.md",
@@ -69,6 +69,18 @@
         "manual cross-model capability evaluation"
       ],
       "description": "Mandatory 3.6.0 cross-model intelligence standard: one observable answer-quality contract with capability-aware execution, context-preserving decomposition, task-specific reasoning and verification, honest fallbacks, and controlled evaluation. Improves process consistency without claiming underlying model or premium-tier equivalence."
+    },
+    {
+      "id": "legacy-model-capability-bridge",
+      "path": "instructions/legacy-model-capability-bridge.md",
+      "triggers": [
+        "complex multi-part tasks on constrained or older models",
+        "multi-stage plan-solve-audit-finalize workflows",
+        "context-limited tasks requiring explicit handoff artifacts",
+        "independent second-model review when available",
+        "staged inference prompt generation"
+      ],
+      "description": "Mandatory 3.7.0 capability-compensation workflow: converts demanding single-pass tasks into portable, bounded plan/solve/audit/finalize stages, with context-preserving handoffs and a provider-neutral prompt generator. Adds structured inference opportunities without claiming new model weights, compute, context, or premium-tier equivalence."
     },
     {
       "id": "universal-compatibility",

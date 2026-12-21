@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 3.6.0  
+**Version:** 3.7.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -28,6 +28,32 @@ For constrained models, the standard adds practical safeguards for task decompos
 
 Canonical standard: [instructions/cross-model-answer-quality.md](instructions/cross-model-answer-quality.md).  
 Evaluation matrix: [tests/cross-model-capability-validation.md](tests/cross-model-capability-validation.md). Automated CI checks repository packaging; real behavioral gains require controlled tests on the target AI providers.
+
+## Legacy-Model Capability Bridge (3.7.0)
+
+Pelajar 3.7.0 adds a practical multi-stage workflow for constrained or older models. Complex tasks can be separated into PLAN, SOLVE, AUDIT, and FINALIZE calls, with explicit handoff artifacts that preserve the original request, source evidence, numbered requirements, and unresolved items. The same model can perform the stages in separate turns; a second model can provide an independent audit only when actually available and authorized.
+
+The standard-library prompt generator `tools/capability_bridge.py` creates stage-specific prompts locally without requiring a provider SDK or API key. It does not call an AI model; users copy each generated prompt into a compatible AI and save its output for the next stage. See [the bridge protocol](instructions/legacy-model-capability-bridge.md) and [the CLI examples](#capability-bridge-cli).
+
+This approach creates additional structured inference opportunities and may improve observable accuracy, coverage, and error detection. It does not add model weights, training, compute, context capacity, or guarantee premium-tier equivalence. Actual behavioral improvement must be measured using controlled tests.
+
+### Capability Bridge CLI
+
+```bash
+# Stage 1: plan
+python tools/capability_bridge.py --stage plan --task-file task.txt --context-file sources.txt --output plan-prompt.txt
+
+# Stage 2: solve (save the model's Stage 1 output as plan.txt)
+python tools/capability_bridge.py --stage solve --task-file task.txt --context-file sources.txt --plan-file plan.txt --output solve-prompt.txt
+
+# Stage 3: audit (save Stage 2 output as draft.txt)
+python tools/capability_bridge.py --stage audit --task-file task.txt --context-file sources.txt --plan-file plan.txt --draft-file draft.txt --output audit-prompt.txt
+
+# Stage 4: finalize (save Stage 3 output as audit.txt)
+python tools/capability_bridge.py --stage finalize --task-file task.txt --context-file sources.txt --plan-file plan.txt --draft-file draft.txt --audit-file audit.txt --output final-prompt.txt
+```
+
+The script prepares prompts only. It never claims that a model call, review, or verification has occurred.
 
 ## Response Intelligence & Academic Reasoning (3.1.0)
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.7.0] — 2026-12-21
+
+### Major upgrade — Legacy-Model Capability Bridge
+- Added a mandatory four-stage PLAN → SOLVE → AUDIT → FINALIZE protocol for complex tasks, with explicit handoff artifacts and bounded review.
+- Added a provider-neutral standard-library CLI (`tools/capability_bridge.py`) that generates stage-specific prompts from task, source, plan, draft, and audit files without calling a model API.
+- Integrated the bridge into all prompt profiles through the mandatory quality-module packager, master instruction, universal prompt, quick start, complete bundle, manifest, agent guidance, README, and changelog.
+- Added a 16-scenario manual benchmark for single-pass versus staged behavior on the same model, including context limits, source contradictions, audit false positives, and independent-review honesty.
+- Added regression tests for stage requirements, role separation, module loading, manifest metadata, and missing handoff artifacts.
+
+### Capability and validation boundary
+- Multiple structured calls can provide additional opportunities for planning and error detection, but do not add model weights, training, compute, context capacity, tools, or guarantee premium-tier equivalence.
+- The CLI generates prompts only; it does not contact an AI provider or claim that stages were executed.
+- Repository CI validates deterministic packaging and tests. Behavioral gains require controlled manual runs on target models; report per-scenario gains and regressions.
+
 ## [3.6.0] — 2026-12-21
 
 ### Major upgrade — Cross-Model Capability-Adaptive Intelligence
