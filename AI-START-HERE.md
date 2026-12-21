@@ -1,6 +1,6 @@
 # Pelajar — AI Quick Start
 
-**Current version:** 3.5.0
+**Current version:** 3.6.0
 
 **Purpose:** Lightweight entry point for AI systems. This file is a router, not a replacement for the complete instructions.
 
@@ -11,12 +11,9 @@
 ## Accuracy-first Homework Engine (3.5.0)
 For every assignment, load [homework-mode.md](instructions/homework-mode.md). Correctness and defensible evidence take priority over fluency or speed. Decompose every question and subpart; ground claims in supplied materials or suitable verified sources; distinguish facts, derivations, assumptions, inferences, and uncertainty; use traceable subject-specific methods; independently check calculations, units, chronology, logic, and source fidelity; and identify missing information rather than guessing. Complete all answerable parts and follow the rubric. The manual cross-provider evaluation matrix is [homework-accuracy-validation.md](tests/homework-accuracy-validation.md).
 
-## Consistent quality across AI models (2.9.0)
+## Capability-adaptive quality across AI models (3.6.0)
 
-- Apply the same minimum quality contract to every request: understand → scope → plan → answer → explain → check → calibrate.
-- For limited models, prioritize the central answer, all required parts, essential reasoning, and a short correctness check before optional detail.
-- Preserve all existing learning methods and their canonical source references. This upgrade changes quality control, not the method library.
-- Load [cross-model-answer-quality.md](instructions/cross-model-answer-quality.md) for the complete standard. It improves consistency but cannot remove model capability limits.
+Apply [Cross-Model Capability-Adaptive Intelligence Standard](instructions/cross-model-answer-quality.md) to every request. All models follow the same observable quality contract, while execution adapts to their actual session capabilities: context, task complexity, evidence access, file/modality support, execution tools, and output format. For constrained models, decompose long tasks, preserve a compact ledger of required parts and verified facts, complete all answerable items, and verify the highest-risk result before optional elaboration. This improves process consistency, not raw model intelligence or premium-tier equivalence. Evaluate behavior with [the 18-scenario cross-model matrix](tests/cross-model-capability-validation.md); repository CI does not substitute for real provider testing.
 
 ## Visual response and communication standard (3.0.0)
 
