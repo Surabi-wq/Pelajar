@@ -584,32 +584,32 @@ class PromptBuilderTests(unittest.TestCase):
             with self.subTest(profile=profile):
                 prompt = pelajar.read_prompt(profile)
                 self.assertIn("# Mandatory module: Legacy-Model Capability Bridge", prompt)
-                self.assertIn("STAGE 1 — PLAN", prompt)
-                self.assertIn("STAGE 2 — SOLVE", prompt)
-                self.assertIn("STAGE 3 — AUDIT", prompt)
-                self.assertIn("STAGE 4 — FINALIZE", prompt)
+                self.assertIn("Stage 1 — PLAN", prompt)
+                self.assertIn("Stage 2 — SOLVE", prompt)
+                self.assertIn("Stage 3 — AUDIT", prompt)
+                self.assertIn("Stage 4 — FINALIZE", prompt)
 
     def test_capability_bridge_manifest_and_release_metadata(self):
         manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["version"], "3.7.0")
         module = next(item for item in manifest["modules"] if item["id"] == "legacy-model-capability-bridge")
         self.assertEqual(module["path"], "instructions/legacy-model-capability-bridge.md")
-        self.assertIn("staged", module["description"])
+        self.assertIn("stages", module["description"])
         self.assertTrue((ROOT / "tools" / "capability_bridge.py").is_file())
 
     def test_capability_bridge_stage_prompts_have_role_separation(self):
         task = "Calculate a percentage discount and explain it."
         plan = capability_bridge.build_stage_prompt("plan", task, "Price after discount is 80.")
-        self.assertIn("STAGE 1 — PLAN", plan)
+        self.assertIn("Stage 1 — PLAN", plan)
         self.assertIn("Numbered inventory", plan)
         solve = capability_bridge.build_stage_prompt("solve", task, "Price after discount is 80.", plan="1. Determine rate.")
-        self.assertIn("STAGE 2 — SOLVE", solve)
+        self.assertIn("Stage 2 — SOLVE", solve)
         self.assertIn("PLAN ARTIFACT", solve)
         draft = "Original price is 100."
         audit = capability_bridge.build_stage_prompt("audit", task, "Price after discount is 80.", plan="1. Determine rate.", draft=draft)
-        self.assertIn("STAGE 3 — AUDIT", audit)
+        self.assertIn("Stage 3 — AUDIT", audit)
         final = capability_bridge.build_stage_prompt("finalize", task, "Price after discount is 80.", plan="1. Determine rate.", draft=draft, audit="No arithmetic defect found.")
-        self.assertIn("STAGE 4 — FINALIZE", final)
+        self.assertIn("Stage 4 — FINALIZE", final)
         self.assertIn("AUDIT ARTIFACT", final)
 
     def test_capability_bridge_rejects_missing_handoff_artifacts(self):
@@ -633,7 +633,7 @@ class PromptBuilderTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertTrue(output_file.is_file())
-            self.assertIn("STAGE 1 — PLAN", output_file.read_text(encoding="utf-8"))
+            self.assertIn("Stage 1 — PLAN", output_file.read_text(encoding="utf-8"))
             self.assertIn("ORIGINAL USER TASK", output_file.read_text(encoding="utf-8"))
 
     def test_capability_bridge_cli_fails_when_required_handoff_is_missing(self):
