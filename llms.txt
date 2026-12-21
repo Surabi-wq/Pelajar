@@ -1,6 +1,6 @@
 # Pelajar
 
-> Current version: 3.5.0
+> Current version: 3.6.0
 
 > Provider-neutral, modular AI learning instruction framework. Start with the lightweight AI entry point and load canonical modules only when needed.
 
@@ -14,7 +14,8 @@
 - Visual response and communication standard: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/visual-response-standard.md
 - Response intelligence and academic reasoning engine: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/response-intelligence-engine.md
 - Universal response orchestration standard: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/universal-response-orchestration.md
-- Cross-model answer quality standard: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/cross-model-answer-quality.md
+- Capability-adaptive cross-model intelligence standard (3.6.0): https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/cross-model-answer-quality.md
+- Cross-model capability evaluation matrix: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/tests/cross-model-capability-validation.md
 - Universal compatibility rules: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/universal-compatibility.md
 - Quick start for AI agents: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-START-HERE.md
 - Mandatory response calibration: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/response-calibration.md
@@ -29,6 +30,10 @@
 
 If only one prompt can be supplied, use AI-UNIVERSAL-PROMPT.md. Otherwise read AI-START-HERE.md first. Apply the master instruction, then load only the task-specific module(s) listed in AI-MODULES.json. Do not load the complete bundle unless full offline/import access is required or the runtime cannot follow separate file links. Preserve all canonical module content. If URL retrieval is unavailable, use the repository archive or import the complete bundle through the host application's supported mechanism.
 
+
+## Capability-adaptive cross-model intelligence (3.6.0)
+
+All models follow one observable quality contract while adapting task decomposition, reasoning method, context management, evidence access, verification, and fallback to capabilities actually available in the current session. Constrained models prioritize all required parts, essential evidence and working, context traceability, and the highest-risk check. The prompt cannot add model weights, compute, context length, tools, or premium-model equivalence. Canonical standard: instructions/cross-model-answer-quality.md. Manual evaluation: tests/cross-model-capability-validation.md.
 
 ## Three-level answer depth
 
