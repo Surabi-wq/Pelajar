@@ -4,7 +4,7 @@
 - Added outcome-based workflow strategy selection using explicitly declared host capabilities and task-matched evaluation history.
 - Added a standard-library offline utility for recommendations, explicit evaluation recording, and transparent reports.
 - Added a minimum verified-sample gate, conservative prior, weighted quality rubric, cold-start fallback, and capability compatibility filtering.
-- Added 20 manual validation scenarios and automated regression coverage for selection, history, malformed data, and CLI operations.
+- Added 23 manual validation scenarios and automated regression coverage for selection, history, malformed data, and CLI operations.
 - No automatic telemetry, provider calls, model-weight updates, or claims of model/premium-tier equivalence.
 
 ### Validation boundary
