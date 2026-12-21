@@ -17,8 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "instructions" / "master-learning-instruction.md"
-MANDATORY_QUALITY_MODULES = (("student-friendly-output.md", "Student-Friendly Output"), ("slash-command-execution.md", "Slash Command Execution"), ("cross-model-answer-quality.md", "Cross-Model Answer Quality"), ("visual-response-standard.md", "Visual Response & Communication Standard"), ("response-intelligence-engine.md", "Response Intelligence & Academic Reasoning"), ("adaptive-academic-intelligence.md", "Adaptive Academic Intelligence"), ("universal-response-orchestration.md", "Universal Response Orchestration"), ("legacy-model-capability-bridge.md", "Legacy-Model Capability Bridge"))
-ENTRYPOINTS = [ROOT / "AI-UNIVERSAL-PROMPT.md", ROOT / "AI-START-HERE.md", ROOT / "AI-MODULES.json", ROOT / "AI-INSTRUCTIONS.md", ROOT / "llms.txt", ROOT / "tools" / "capability_bridge.py"]
+MANDATORY_QUALITY_MODULES = (("student-friendly-output.md", "Student-Friendly Output"), ("slash-command-execution.md", "Slash Command Execution"), ("cross-model-answer-quality.md", "Cross-Model Answer Quality"), ("visual-response-standard.md", "Visual Response & Communication Standard"), ("response-intelligence-engine.md", "Response Intelligence & Academic Reasoning"), ("adaptive-academic-intelligence.md", "Adaptive Academic Intelligence"), ("universal-response-orchestration.md", "Universal Response Orchestration"), ("legacy-model-capability-bridge.md", "Legacy-Model Capability Bridge"), ("ai-compatibility-runtime.md", "AI Compatibility Runtime"))
+ENTRYPOINTS = [ROOT / "AI-UNIVERSAL-PROMPT.md", ROOT / "AI-START-HERE.md", ROOT / "AI-MODULES.json", ROOT / "AI-INSTRUCTIONS.md", ROOT / "llms.txt", ROOT / "tools" / "capability_bridge.py", ROOT / "tools" / "compatibility_runtime.py"]
 MODULES = {
     "notes": "study-notes.md",
     "tutor": "ai-tutor.md",
@@ -45,6 +45,7 @@ MODULES = {
     "intelligent-learning-retention": "intelligent-learning-retention.md",
     "universal-response-orchestration": "universal-response-orchestration.md",
     "capability-bridge": "legacy-model-capability-bridge.md",
+    "compatibility-runtime": "ai-compatibility-runtime.md",
 }
 PROFILES = {
     "core": ["response-calibration", "universal-compatibility"],
@@ -78,7 +79,7 @@ def read_prompt(profile: str, selected: list[str] | None = None) -> str:
         sections.append(f"\n\n---\n\n# Mandatory module: {title}\n\n" + mandatory_path.read_text(encoding="utf-8").strip())
     names = PROFILES[profile] if selected is None else list(dict.fromkeys(selected))
     for name in names:
-        if name in ("response-calibration", "universal-compatibility", "student-friendly-output", "slash-command-execution", "cross-model-answer-quality", "visual-response", "response-intelligence", "adaptive-academic-intelligence", "universal-response-orchestration", "capability-bridge"):
+        if name in ("response-calibration", "universal-compatibility", "student-friendly-output", "slash-command-execution", "cross-model-answer-quality", "visual-response", "response-intelligence", "adaptive-academic-intelligence", "universal-response-orchestration", "capability-bridge", "compatibility-runtime"):
             continue
         if name not in MODULES:
             raise ValueError(f"Unknown module '{name}'. Choose from: {', '.join(MODULES)}")
