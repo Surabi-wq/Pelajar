@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import pelajar  # noqa: E402
 import capability_bridge  # noqa: E402
 import compatibility_runtime  # noqa: E402
+import adaptive_intelligence  # noqa: E402
 
 
 class PromptBuilderTests(unittest.TestCase):
@@ -36,6 +37,7 @@ class PromptBuilderTests(unittest.TestCase):
             "capability-bridge": "# Mandatory module: Legacy-Model Capability Bridge",
             "compatibility-runtime": "# Mandatory module: AI Compatibility Runtime",
             "cooperative-intelligence": "# Mandatory module: Cross-Model Cooperative Intelligence",
+            "adaptive-intelligence": "# Mandatory module: Adaptive AI Intelligence Ecosystem",
         }
         for key in pelajar.MODULES:
             if key in mandatory_modules:
@@ -555,7 +557,7 @@ class PromptBuilderTests(unittest.TestCase):
 
     def test_cross_model_manifest_release_metadata_is_synchronized(self):
         manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["version"], "3.9.0")
+        self.assertEqual(manifest["version"], "4.0.0")
         module = next(item for item in manifest["modules"] if item["id"] == "cross-model-answer-quality")
         self.assertIn("capability-aware", module["description"])
         self.assertIn("context-limited and tool-constrained execution", module["triggers"])
@@ -888,6 +890,105 @@ class CooperativeIntelligenceTests(unittest.TestCase):
     def test_manual_validation_matrix_exists(self):
         matrix = (ROOT / "tests" / "cooperative-intelligence-validation.md").read_text(encoding="utf-8")
         for case in ("CCI-01", "CCI-09", "CCI-18", "CCI-20"):
+            self.assertIn(case, matrix)
+
+
+class AdaptiveIntelligenceTests(unittest.TestCase):
+    def setUp(self):
+        self.task = {"schema_version": "1.0", "task_id": "t1", "task_type": "research",
+                     "required_capabilities": ["web"], "available_capabilities": ["web"],
+                     "strategies": [{"id": "quick", "requires": [], "safe_default": True},
+                                    {"id": "deep", "requires": ["web"], "safe_default": False},
+                                    {"id": "code", "requires": ["python"], "safe_default": False}]}
+        self.scores = {"correctness": 4, "completeness": 4, "evidence_quality": 4,
+                       "constraint_adherence": 4, "uncertainty_calibration": 4}
+
+    def record(self, strategy, status="verified", scores=None, task_type="research", suffix="x"):
+        return {"schema_version": "1.0", "task_id": suffix, "task_type": task_type,
+                "strategy_id": strategy, "status": status, "evaluator": "reviewer",
+                "scores": scores or self.scores}
+
+    def test_filters_strategies_by_declared_capabilities(self):
+        result = adaptive_intelligence.recommend(self.task, [])
+        self.assertEqual([x["strategy_id"] for x in result["estimates"]], ["quick", "deep"])
+
+    def test_no_compatible_strategy_returns_blocked(self):
+        task = dict(self.task, available_capabilities=[], strategies=[{"id": "web", "requires": ["web"]}])
+        result = adaptive_intelligence.recommend(task, [])
+        self.assertEqual(result["status"], "blocked")
+        self.assertEqual(result["missing_capabilities"], ["web"])
+
+    def test_cold_start_uses_safe_default(self):
+        result = adaptive_intelligence.recommend(self.task, [])
+        self.assertEqual(result["status"], "cold_start")
+        self.assertEqual(result["recommendation"], "quick")
+
+    def test_history_requires_minimum_verified_sample(self):
+        history = [self.record("deep", suffix=str(i)) for i in range(2)]
+        result = adaptive_intelligence.recommend(self.task, history, min_samples=3)
+        self.assertEqual(result["status"], "cold_start")
+
+    def test_verified_history_informs_selection(self):
+        history = [self.record("deep", suffix=str(i)) for i in range(3)]
+        result = adaptive_intelligence.recommend(self.task, history, min_samples=3)
+        self.assertEqual(result["status"], "evidence_informed")
+        self.assertEqual(result["recommendation"], "deep")
+
+    def test_unverified_and_failed_records_are_excluded(self):
+        history = [self.record("deep", status="unverified", suffix="a"),
+                   self.record("deep", status="failed", suffix="b"),
+                   self.record("deep", status="incomplete", suffix="c")]
+        result = adaptive_intelligence.recommend(self.task, history, min_samples=1)
+        self.assertEqual(result["status"], "cold_start")
+
+    def test_wrong_task_type_does_not_influence_selection(self):
+        history = [self.record("deep", task_type="writing", suffix=str(i)) for i in range(5)]
+        result = adaptive_intelligence.recommend(self.task, history, min_samples=3)
+        self.assertEqual(result["status"], "cold_start")
+
+    def test_invalid_scores_rejected(self):
+        bad = dict(self.record("quick"), scores=dict(self.scores, correctness=True))
+        with self.assertRaises(ValueError):
+            adaptive_intelligence.validate_result(bad)
+
+    def test_duplicate_strategy_ids_rejected(self):
+        task = dict(self.task, strategies=[{"id": "x", "requires": []}, {"id": "x", "requires": []}])
+        with self.assertRaises(ValueError):
+            adaptive_intelligence.validate_task(task)
+
+    def test_history_report_counts_excluded_records(self):
+        result = adaptive_intelligence.report([self.record("quick"), self.record("quick", status="failed", suffix="b")])
+        self.assertEqual(result["groups"][0]["verified_sample_count"], 1)
+        self.assertEqual(result["groups"][0]["excluded_record_count"], 1)
+
+    def test_manifest_and_packager_include_adaptive_module(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["version"], "4.0.0")
+        module = next(item for item in manifest["modules"] if item["id"] == "adaptive-ai-intelligence-ecosystem")
+        self.assertEqual(module["path"], "instructions/adaptive-ai-intelligence-ecosystem.md")
+        self.assertIn("# Mandatory module: Adaptive AI Intelligence Ecosystem", pelajar.read_prompt("core"))
+
+    def test_cli_recommend_and_record(self):
+        with tempfile.TemporaryDirectory() as directory:
+            task_file = Path(directory) / "task.json"
+            result_file = Path(directory) / "result.json"
+            history_file = Path(directory) / "history.json"
+            task_file.write_text(json.dumps(self.task), encoding="utf-8")
+            result_file.write_text(json.dumps(self.record("deep")), encoding="utf-8")
+            rec = subprocess.run([sys.executable, str(ROOT / "tools" / "adaptive_intelligence.py"),
+                "recommend", "--task-file", str(task_file), "--history-file", str(history_file)],
+                capture_output=True, text=True, check=False)
+            self.assertEqual(rec.returncode, 0, rec.stderr)
+            self.assertEqual(json.loads(rec.stdout)["status"], "cold_start")
+            add = subprocess.run([sys.executable, str(ROOT / "tools" / "adaptive_intelligence.py"),
+                "record", "--result-file", str(result_file), "--history-file", str(history_file)],
+                capture_output=True, text=True, check=False)
+            self.assertEqual(add.returncode, 0, add.stderr)
+            self.assertEqual(len(json.loads(history_file.read_text(encoding="utf-8"))["records"]), 1)
+
+    def test_manual_validation_matrix_exists(self):
+        matrix = (ROOT / "tests" / "adaptive-intelligence-validation.md").read_text(encoding="utf-8")
+        for case in ("AIE-01", "AIE-06", "AIE-18", "AIE-20"):
             self.assertIn(case, matrix)
 
 
