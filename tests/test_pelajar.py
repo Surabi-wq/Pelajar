@@ -1,6 +1,7 @@
 """Automated tests for the Pelajar prompt packager (standard library only)."""
 import json
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -618,6 +619,42 @@ class PromptBuilderTests(unittest.TestCase):
             capability_bridge.build_stage_prompt("audit", "Solve this", plan="plan")
         with self.assertRaises(ValueError):
             capability_bridge.build_stage_prompt("finalize", "Solve this", plan="plan", draft="draft")
+
+    def test_capability_bridge_cli_generates_a_real_stage_prompt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            task_file = Path(directory) / "task.txt"
+            output_file = Path(directory) / "plan-prompt.txt"
+            task_file.write_text("Explain photosynthesis in three steps.", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "tools" / "capability_bridge.py"),
+                 "--stage", "plan", "--task-file", str(task_file),
+                 "--output", str(output_file)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(output_file.is_file())
+            self.assertIn("STAGE 1 — PLAN", output_file.read_text(encoding="utf-8"))
+            self.assertIn("ORIGINAL USER TASK", output_file.read_text(encoding="utf-8"))
+
+    def test_capability_bridge_cli_fails_when_required_handoff_is_missing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            task_file = Path(directory) / "task.txt"
+            task_file.write_text("Solve this problem.", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "tools" / "capability_bridge.py"),
+                 "--stage", "solve", "--task-file", str(task_file)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("requires a non-empty plan artifact", result.stderr)
+
+    def test_capability_bridge_manual_evaluation_matrix_exists(self):
+        matrix = (ROOT / "tests" / "capability-bridge-validation.md").read_text(encoding="utf-8")
+        for scenario in ("CB-01", "CB-04", "CB-11", "CB-16"):
+            with self.subTest(scenario=scenario):
+                self.assertIn(scenario, matrix)
+        self.assertIn("single-pass baseline", matrix)
+        self.assertIn("does not add model weights", matrix)
 
     def test_capability_bridge_rejects_empty_task_and_unknown_stage(self):
         with self.assertRaises(ValueError):
