@@ -35,6 +35,8 @@ For complex work, use `instructions/cross-model-cooperative-intelligence.md` onl
 - Complete instruction bundle: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-INSTRUCTIONS.md
 - Single-prompt setup: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/AI-UNIVERSAL-PROMPT.md
 - Discovery index: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/llms.txt
+- Full LLM text bundle: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/llms-full.txt
+- Structured AI discovery metadata: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/ai-discovery.json
 
 ## Machine-readable discovery and canonical source
 
