@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.5.0] — 2026-12-21
+
+### Major upgrade — Accuracy-First Homework Engine
+- Rebuilt `instructions/homework-mode.md` as an evidence-grounded assignment engine, prioritizing correctness and defensibility over fluency, speed, or confident presentation.
+- Added structured assignment decomposition, evidence hierarchy and status labels, source fidelity, current-fact verification rules, and explicit separation of fact, source claim, assumption, derivation, inference, and uncertainty.
+- Added traceable discipline-specific solving and independent checks for mathematics, sciences, humanities, language, programming, and practical work.
+- Added safeguards for incomplete images, OCR uncertainty, ambiguous units, false premises, contradictory data, missing information, and source disagreement.
+- Added a 14-scenario cross-provider evaluation matrix and seven-dimension scoring rubric in `tests/homework-accuracy-validation.md`.
+- Updated manifest routing, master instruction, quick start, universal prompt, complete bundle, packager profile, documentation, and regression tests.
+
+### Preservation
+- No learning methods, curated source mappings, YouTube references, tutor styles or five-stage sequence, slash-command definitions, or retention workflows are replaced.
+- The homework engine is loaded for homework tasks; unrelated tasks do not receive unnecessary assignment-specific verbosity.
+- Automated CI checks repository packaging and tests. Behavioral improvements across external AI providers require running the manual evaluation matrix.
+
+
 ## [3.4.0] — 2026-12-20
 
 ### Major addition — Universal Response Orchestration & Interaction Intelligence
