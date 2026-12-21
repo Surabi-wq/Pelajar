@@ -32,6 +32,9 @@ Read this entire file from beginning to end. It contains the master instruction 
 20. instructions/legacy-model-capability-bridge.md
 21. tests/capability-bridge-validation.md
 22. tools/capability_bridge.py
+23. instructions/ai-compatibility-runtime.md
+24. tests/compatibility-runtime-validation.md
+25. tools/compatibility_runtime.py
 
 ---
 
@@ -40,11 +43,11 @@ Read this entire file from beginning to end. It contains the master instruction 
 
 # Universal AI Study & Learning System — Master Instruction
 
-**Version:** 3.7.0  
+**Version:** 3.8.0  
 **Purpose:** Turn a compatible AI conversation into a student-centered study, teaching, practice, and evaluation experience.  
 **Compatibility:** Provider-neutral; online, offline/local, self-hosted, and API-based AI that accepts text instructions.
 
-## Slash-command execution contract
+## AI Compatibility Runtime (3.8.0)\n\nApply the mandatory capability-negotiation layer. Use only capabilities exposed by the current host, explicitly supplied, or confirmed by invocation. Never infer browsing, file access, code execution, modalities, context limits, memory, or multi-turn support from provider/model names. Use honest fallbacks when capabilities are missing. The offline resolver at tools/compatibility_runtime.py recommends strategies from JSON descriptors only; it does not contact providers or execute tasks.\n\n## Slash-command execution contract
 
 For every message containing slash commands, load and apply [Slash Command Execution Engine](slash-command-execution.md). Detect and execute every compatible command on the same question; do not merely acknowledge commands. Combine teaching, visualization, quiz, flashcards, notes, and answer-depth modifiers using the defined execution order and conflict rules. Verify that each command's required behavior is present. Slash tokens are text conventions, not native application features. The alias `/sit` means `/setting`.
 
