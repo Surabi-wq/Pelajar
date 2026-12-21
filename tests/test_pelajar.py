@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import pelajar  # noqa: E402
+import capability_bridge  # noqa: E402
 
 
 class PromptBuilderTests(unittest.TestCase):
@@ -30,6 +31,7 @@ class PromptBuilderTests(unittest.TestCase):
             "response-intelligence": "# Mandatory module: Response Intelligence & Academic Reasoning",
             "adaptive-academic-intelligence": "# Mandatory module: Adaptive Academic Intelligence",
             "universal-response-orchestration": "# Mandatory module: Universal Response Orchestration",
+            "capability-bridge": "# Mandatory module: Legacy-Model Capability Bridge",
         }
         for key in pelajar.MODULES:
             if key in mandatory_modules:
@@ -52,6 +54,7 @@ class PromptBuilderTests(unittest.TestCase):
                 self.assertIn("# Mandatory module: Cross-Model Answer Quality", prompt)
                 self.assertIn("# Mandatory module: Visual Response & Communication Standard", prompt)
                 self.assertIn("# Mandatory module: Universal Response Orchestration", prompt)
+                self.assertIn("# Mandatory module: Legacy-Model Capability Bridge", prompt)
 
     def test_response_calibration_is_mandatory_for_every_profile(self):
         for profile in pelajar.PROFILES:
@@ -546,7 +549,7 @@ class PromptBuilderTests(unittest.TestCase):
 
     def test_cross_model_manifest_release_metadata_is_synchronized(self):
         manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["version"], "3.6.0")
+        self.assertEqual(manifest["version"], "3.7.0")
         module = next(item for item in manifest["modules"] if item["id"] == "cross-model-answer-quality")
         self.assertIn("capability-aware", module["description"])
         self.assertIn("context-limited and tool-constrained execution", module["triggers"])
@@ -574,6 +577,53 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertIn("Universal Response Orchestration & Interaction Intelligence", prompt)
         self.assertNotIn("# Optional module: Universal-Response-Orchestration", prompt)
 
+
+    def test_capability_bridge_is_mandatory_in_every_profile(self):
+        for profile in pelajar.PROFILES:
+            with self.subTest(profile=profile):
+                prompt = pelajar.read_prompt(profile)
+                self.assertIn("# Mandatory module: Legacy-Model Capability Bridge", prompt)
+                self.assertIn("STAGE 1 — PLAN", prompt)
+                self.assertIn("STAGE 2 — SOLVE", prompt)
+                self.assertIn("STAGE 3 — AUDIT", prompt)
+                self.assertIn("STAGE 4 — FINALIZE", prompt)
+
+    def test_capability_bridge_manifest_and_release_metadata(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["version"], "3.7.0")
+        module = next(item for item in manifest["modules"] if item["id"] == "legacy-model-capability-bridge")
+        self.assertEqual(module["path"], "instructions/legacy-model-capability-bridge.md")
+        self.assertIn("staged", module["description"])
+        self.assertTrue((ROOT / "tools" / "capability_bridge.py").is_file())
+
+    def test_capability_bridge_stage_prompts_have_role_separation(self):
+        task = "Calculate a percentage discount and explain it."
+        plan = capability_bridge.build_stage_prompt("plan", task, "Price after discount is 80.")
+        self.assertIn("STAGE 1 — PLAN", plan)
+        self.assertIn("Numbered inventory", plan)
+        solve = capability_bridge.build_stage_prompt("solve", task, "Price after discount is 80.", plan="1. Determine rate.")
+        self.assertIn("STAGE 2 — SOLVE", solve)
+        self.assertIn("PLAN ARTIFACT", solve)
+        draft = "Original price is 100."
+        audit = capability_bridge.build_stage_prompt("audit", task, "Price after discount is 80.", plan="1. Determine rate.", draft=draft)
+        self.assertIn("STAGE 3 — AUDIT", audit)
+        final = capability_bridge.build_stage_prompt("finalize", task, "Price after discount is 80.", plan="1. Determine rate.", draft=draft, audit="No arithmetic defect found.")
+        self.assertIn("STAGE 4 — FINALIZE", final)
+        self.assertIn("AUDIT ARTIFACT", final)
+
+    def test_capability_bridge_rejects_missing_handoff_artifacts(self):
+        with self.assertRaises(ValueError):
+            capability_bridge.build_stage_prompt("solve", "Solve this")
+        with self.assertRaises(ValueError):
+            capability_bridge.build_stage_prompt("audit", "Solve this", plan="plan")
+        with self.assertRaises(ValueError):
+            capability_bridge.build_stage_prompt("finalize", "Solve this", plan="plan", draft="draft")
+
+    def test_capability_bridge_rejects_empty_task_and_unknown_stage(self):
+        with self.assertRaises(ValueError):
+            capability_bridge.build_stage_prompt("plan", "  ")
+        with self.assertRaises(ValueError):
+            capability_bridge.build_stage_prompt("review", "Task")
 
     def test_homework_accuracy_engine_is_loaded_in_homework_profile(self):
         prompt = pelajar.read_prompt("homework")
