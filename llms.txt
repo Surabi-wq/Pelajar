@@ -107,3 +107,7 @@ Apply the response intelligence engine to substantive answers: decompose claims,
 - Canonical module: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/intelligent-learning-retention.md
 - Commands: `/study-plan`, `/review-plan`, and `/retention`.
 - Operationalizes retrieval practice, adjustable spacing, feedback, cumulative review, interleaving, and transfer without claiming guaranteed retention or persistent tracking.
+
+- Adaptive AI Intelligence Ecosystem: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/instructions/adaptive-ai-intelligence-ecosystem.md
+- Adaptive intelligence validation matrix: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/tests/adaptive-intelligence-validation.md
+- Adaptive strategy utility: https://raw.githubusercontent.com/Surabi-wq/Pelajar/main/tools/adaptive_intelligence.py
