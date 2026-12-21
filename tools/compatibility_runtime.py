@@ -50,9 +50,9 @@ def validate_config(config: dict) -> tuple[dict, dict]:
 def resolve(config: dict, task: dict) -> dict:
     runtime, caps = validate_config(config)
     complexity, risk = task.get("complexity", "moderate"), task.get("risk", "low")
-    if complexity not in VALID_COMPLEXITY:
+    if not isinstance(complexity, str) or complexity not in VALID_COMPLEXITY:
         raise ValueError(f"complexity must be one of: {', '.join(sorted(VALID_COMPLEXITY))}")
-    if risk not in VALID_RISK:
+    if not isinstance(risk, str) or risk not in VALID_RISK:
         raise ValueError(f"risk must be one of: {', '.join(sorted(VALID_RISK))}")
     requirements = task.get("requirements", [])
     if not isinstance(requirements, list) or any(not isinstance(item, str) or item not in TASK_REQUIREMENTS for item in requirements):
@@ -78,7 +78,7 @@ def resolve(config: dict, task: dict) -> dict:
     fallbacks = [{"capability": name, "action": fallback_text[name]} for name in missing]
     if needs_chunking:
         fallbacks.append({"capability": "context_capacity", "action": f"split input into ordered chunks no larger than {limit} characters; preserve a shared evidence ledger"})
-    if staged and not caps.get("multi_turn"):
+    if staged and not caps.get("multi_turn") and "multi_turn" not in missing:
         fallbacks.append({"capability": "multi_turn", "action": "perform one bounded self-review and disclose that separate turns were unavailable"})
     return {
         "schema_version": "1.0", "runtime": runtime["name"],
