@@ -2,7 +2,7 @@
 
 > A modular, provider-neutral learning instruction framework for compatible online, API-based, self-hosted, and offline/local AI systems.
 
-**Version:** 3.4.0  
+**Version:** 3.5.0  
 **Repository:** [Surabi-wq/Pelajar](https://github.com/Surabi-wq/Pelajar)  
 **License:** MIT
 
@@ -245,3 +245,13 @@ The adaptive academic intelligence engine adds a bounded self-correction workflo
 ## Intelligent Learning & Retention System (3.3.0)
 
 Pelajar now operationalizes study planning and memory retention through `/study-plan`, `/review-plan`, and `/retention`. The module turns retrieval practice, spaced review, cumulative practice, feedback, interleaving, and transfer into feasible schedules that adapt to observed learner performance. Review intervals are flexible suggestions rather than universal guarantees; no persistent tracking or reminders are claimed without real support. See [the canonical module](instructions/intelligent-learning-retention.md).
+
+
+## Accuracy-First Homework Engine (3.5.0)
+
+The homework system has been redesigned around factual correctness and defensible evidence—not simply more detailed answers. It now decomposes assignments into every question and subpart, ranks evidence sources, distinguishes facts from inference and uncertainty, grounds passage-based answers in the supplied passage, and uses traceable subject-specific solving methods. Quantitative answers receive independent checks where practical; science, humanities, language, programming, and visual/data assignments receive discipline-specific verification. Missing units, unreadable diagrams, false premises, contradictory data, and unsupported current claims are handled explicitly rather than guessed. The module preserves complete assignment coverage and rubric compliance while keeping simple answers concise.
+
+- Canonical engine: [instructions/homework-mode.md](instructions/homework-mode.md)
+- Fourteen-scenario cross-provider evaluation matrix and scoring rubric: [tests/homework-accuracy-validation.md](tests/homework-accuracy-validation.md)
+
+The matrix is a manual behavioral evaluation; repository CI does not claim to have tested external AI providers.
