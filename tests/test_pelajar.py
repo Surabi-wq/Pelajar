@@ -547,5 +547,40 @@ class PromptBuilderTests(unittest.TestCase):
         self.assertIn("Universal Response Orchestration & Interaction Intelligence", prompt)
         self.assertNotIn("# Optional module: Universal-Response-Orchestration", prompt)
 
+
+    def test_homework_accuracy_engine_is_loaded_in_homework_profile(self):
+        prompt = pelajar.read_prompt("homework")
+        self.assertIn("# Optional module: Homework", prompt)
+        for phrase in ("Evidence and factual-grounding protocol", "Evidence status", "Independent verification and contradiction check", "Correctness before confidence"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, prompt)
+
+    def test_homework_accuracy_engine_is_not_forced_into_unrelated_profiles(self):
+        for profile in ("core", "tutor", "practice", "methods"):
+            with self.subTest(profile=profile):
+                self.assertNotIn("# Optional module: Homework", pelajar.read_prompt(profile))
+
+    def test_homework_manifest_and_release_metadata_are_synchronized(self):
+        manifest = json.loads((ROOT / "AI-MODULES.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["version"], "3.5.0")
+        module = next(item for item in manifest["modules"] if item["id"] == "homework")
+        self.assertIn("independently check", module["description"])
+        self.assertIn("source-grounded assignment responses", module["triggers"])
+
+    def test_homework_accuracy_matrix_has_diverse_failure_scenarios(self):
+        matrix = (ROOT / "tests" / "homework-accuracy-validation.md").read_text(encoding="utf-8")
+        for scenario in ("HW-01", "HW-03", "HW-05", "HW-06", "HW-08", "HW-10", "HW-14"):
+            with self.subTest(scenario=scenario):
+                self.assertIn(scenario, matrix)
+        for phrase in ("Evidence fidelity", "Quantitative integrity", "Uncertainty handling", "Compare baseline prompt"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, matrix)
+
+    def test_homework_mode_preserves_command_words_and_academic_integrity(self):
+        content = (ROOT / "instructions" / "homework-mode.md").read_text(encoding="utf-8")
+        for phrase in ("State / name / list", "Calculate / solve", "Evaluate / justify / discuss", "Academic integrity", "Never fill an evidence gap", "complete every answerable part"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, content)
+
 if __name__ == "__main__":
     unittest.main()
