@@ -1,4 +1,4 @@
-## [4.0.0] — 2026-12-21
+## [Unreleased]\n\n### Fixed\n- Reject NaN, infinite, and excessively large benchmark case weights before score aggregation, preventing non-finite or invalid report scores.\n- Validate benchmark case titles as text so malformed datasets fail with a clear benchmark error instead of crashing Markdown report generation.\n\n## [4.0.0] — 2026-12-21
 
 ### Major upgrade — Adaptive AI Intelligence Ecosystem
 - Added outcome-based workflow strategy selection using explicitly declared host capabilities and task-matched evaluation history.
