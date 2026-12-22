@@ -20,8 +20,10 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Validate required instruction files
         run: python tools/pelajar.py check --strict
-      - name: Run packager tests
+      - name: Run packager and benchmark tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Validate benchmark dataset
+        run: python tools/benchmark_runner.py --dataset benchmarks/core-v1.json --responses benchmarks/smoke-responses.json --threshold 80 --json-output /tmp/benchmark-report.json --markdown-output /tmp/benchmark-report.md
       - name: Export complete prompt
         run: python tools/pelajar.py export --profile complete --output /tmp/Pelajar-System-Prompt.txt
       - name: Generate Ollama Modelfile
