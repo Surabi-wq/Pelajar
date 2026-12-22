@@ -20,11 +20,15 @@ class BenchmarkRunnerTests(unittest.TestCase):
         self.assertEqual(report["score"], 100.0)
         self.assertTrue(report["passed_cases"] == 1)
 
-    def test_missing_response_is_scored_as_zero(self):
-        cases = [{"id": "one", "checks": [{"type": "contains", "value": "answer"}]}]
+    def test_missing_response_is_scored_as_zero_even_for_negative_checks(self):
+        cases = [{"id": "one", "checks": [
+            {"type": "contains", "value": "answer"},
+            {"type": "not_contains", "value": "unsafe"},
+        ]}]
         report = benchmark_runner.run_benchmark(cases, {})
         self.assertEqual(report["score"], 0.0)
         self.assertFalse(report["results"][0]["present"])
+        self.assertTrue(all(not check["passed"] for check in report["results"][0]["checks"]))
 
     def test_weighted_score_uses_case_weights(self):
         cases = [
