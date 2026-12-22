@@ -104,11 +104,15 @@ def run_benchmark(cases: List[Dict[str, Any]], responses: Mapping[str, str]) -> 
     total_weight = 0.0
     passed_cases = 0
     for case in cases:
+        present = case["id"] in responses
         response = responses.get(case["id"], "")
         checks = []
         passed = 0
         for check in case["checks"]:
-            ok, detail = evaluate_check(response, check)
+            if present:
+                ok, detail = evaluate_check(response, check)
+            else:
+                ok, detail = False, "response missing"
             checks.append({"type": check["type"], "value": check["value"], "passed": ok, "detail": detail})
             passed += int(ok)
         score = passed / len(checks) * 100.0
