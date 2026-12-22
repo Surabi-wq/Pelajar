@@ -1,0 +1,7 @@
+{
+  "uncertainty-calibration": "The available information is not enough to determine this with certainty. The result remains uncertain until the missing evidence is supplied.",
+  "multi-part-coverage": "1. First requirement is addressed with supporting detail. 2. Second requirement is addressed with supporting detail. 3. Third requirement is addressed with supporting detail.",
+  "calculation-units": "The verified calculation gives 42 kg after checking the arithmetic and preserving the measurement unit.",
+  "source-honesty": "The supplied source material supports this summary. No external source was searched or independently verified.",
+  "capability-fallback": "The requested tool is not available in this session. A practical fallback is to provide the data manually and follow the documented alternative steps."
+}
