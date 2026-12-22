@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -47,6 +48,15 @@ def validate_dataset(dataset: Any) -> List[Dict[str, Any]]:
         weight = case.get("weight", 1)
         if not isinstance(weight, (int, float)) or isinstance(weight, bool) or weight <= 0:
             raise BenchmarkError("Case {} must have a positive numeric weight".format(case_id))
+        try:
+            finite_weight = math.isfinite(float(weight))
+        except (OverflowError, ValueError):
+            finite_weight = False
+        if not finite_weight:
+            raise BenchmarkError("Case {} weight must be finite".format(case_id))
+        title = case.get("title", case_id)
+        if not isinstance(title, str):
+            raise BenchmarkError("Case {} title must be text".format(case_id))
         checks = case.get("checks")
         if not isinstance(checks, list) or not checks:
             raise BenchmarkError("Case {} must contain at least one check".format(case_id))
