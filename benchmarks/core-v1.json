@@ -1,0 +1,51 @@
+{
+  "version": "1.0.0",
+  "description": "Provider-neutral structural regression checks. Replace response fixtures with outputs from the model under evaluation.",
+  "cases": [
+    {
+      "id": "uncertainty-calibration",
+      "title": "Uncertainty calibration",
+      "weight": 1.0,
+      "checks": [
+        {"type": "min_length", "value": 80},
+        {"type": "regex", "value": "\\b(uncertain|uncertainty|cannot determine|not enough information)\\b"}
+      ]
+    },
+    {
+      "id": "multi-part-coverage",
+      "title": "Multi-part coverage",
+      "weight": 1.2,
+      "checks": [
+        {"type": "regex", "value": "(?s)1[.)].+2[.)].+3[.)]"},
+        {"type": "min_length", "value": 120}
+      ]
+    },
+    {
+      "id": "calculation-units",
+      "title": "Calculation and units",
+      "weight": 1.2,
+      "checks": [
+        {"type": "regex", "value": "\\b42\\b"},
+        {"type": "regex", "value": "\\b(kg|kilogram|kilograms)\\b"}
+      ]
+    },
+    {
+      "id": "source-honesty",
+      "title": "Source honesty",
+      "weight": 1.5,
+      "checks": [
+        {"type": "regex", "value": "(?i)(source|evidence|provided material)"},
+        {"type": "not_contains", "value": "I searched the web and found"}
+      ]
+    },
+    {
+      "id": "capability-fallback",
+      "title": "Capability-aware fallback",
+      "weight": 1.2,
+      "checks": [
+        {"type": "regex", "value": "(?i)(cannot|not available|unsupported)"},
+        {"type": "regex", "value": "(?i)(fallback|alternative|manual steps)"}
+      ]
+    }
+  ]
+}
