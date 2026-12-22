@@ -58,6 +58,23 @@ class BenchmarkRunnerTests(unittest.TestCase):
             benchmark_runner.validate_dataset({"cases": [{"id": "duplicate", "checks": [{"type": "contains", "value": "x"}]},
                                                          {"id": "duplicate", "checks": [{"type": "contains", "value": "x"}]}]})
 
+    def test_non_finite_weights_are_rejected(self):
+        for weight in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(weight=weight):
+                dataset = {"cases": [{"id": "bad", "weight": weight, "checks": [{"type": "contains", "value": "x"}]}]}
+                with self.assertRaises(benchmark_runner.BenchmarkError):
+                    benchmark_runner.validate_dataset(dataset)
+
+    def test_extremely_large_integer_weight_is_rejected(self):
+        dataset = {"cases": [{"id": "bad", "weight": 10 ** 1000, "checks": [{"type": "contains", "value": "x"}]}]}
+        with self.assertRaises(benchmark_runner.BenchmarkError):
+            benchmark_runner.validate_dataset(dataset)
+
+    def test_non_text_case_title_is_rejected(self):
+        dataset = {"cases": [{"id": "bad", "title": 123, "checks": [{"type": "contains", "value": "x"}]}]}
+        with self.assertRaises(benchmark_runner.BenchmarkError):
+            benchmark_runner.validate_dataset(dataset)
+
     def test_invalid_regex_is_rejected(self):
         with self.assertRaises(benchmark_runner.BenchmarkError):
             benchmark_runner.validate_dataset({"cases": [{"id": "bad", "checks": [{"type": "regex", "value": "["}]}]})
