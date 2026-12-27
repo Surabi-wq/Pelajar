@@ -32,7 +32,7 @@ class ChangelogFormatTests(unittest.TestCase):
             "Unreleased section must contain a standalone subsection heading",
         )
         self.assertFalse(
-            any(r"\\n" in line for line in lines[heading_index : heading_index + 20]),
+            any(r"\n" in line for line in lines[heading_index : heading_index + 20]),
             "Unreleased section contains literal \\n escape sequences instead of real newlines",
         )
 
