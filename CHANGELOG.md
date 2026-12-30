@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Maintenance
+- Removed a repeated universal-compatibility sentence from the module preservation policy; the existing orchestration rule remains authoritative.
+- Added a regression test to prevent the redundant clause from returning.
+
+
 ## [3.7.0] — 2026-12-21
 
 ### Major upgrade — Legacy-Model Capability Bridge
